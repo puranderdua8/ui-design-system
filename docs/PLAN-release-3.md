@@ -6,7 +6,7 @@
 
 Done when all are true:
 
-1. **Any framework.** `@puranderdua/elements` works in plain HTML, React with Next.js, Vue and Angular, tested in CI in all four.
+1. **A shared core, React first.** Everything a component does lives in `tokens` and `elements`, which contain no framework code. `ui` is a thin React layer on top. Plain HTML and React with Next.js are tested in CI; a Vue and an Angular wrapper are written twice as a throwaway proof (S75, S127) and built for real only when someone needs one (spec 2.9).
 2. **Any product.** Seven templates (landing, story, shop, dashboard, article, settings, assistant) are built only from the system's own parts.
 3. **Dark mode, density and real motion** in five themes, with contrast proven in every theme and mode.
 4. **Nothing broke.** `@puranderdua/ui` 1.x kept its contract to the end; 2.0.0 has a guide and a codemod.
@@ -29,7 +29,7 @@ Done when all are true:
 | M30 Assistant parts      | S110–S112 | elements 0.6.0, ui 1.6.0                       | Streaming text announced once                 |
 | **Phase 3: Move, prove** |           |                                                |                                               |
 | M31 Port the 25          | S113–S120 | elements 0.7.0, ui 2.0.0-rc.1 (npm tag `next`) | **G3:** old tests pass, no Radix import       |
-| M32 Templates            | S121–S127 | elements 0.8.0                                 | Same screen in React, Vue and Angular         |
+| M32 Templates            | S121–S127 | elements 0.8.0                                 | Same screen in HTML and React; wrapper proof  |
 | M33 Site and Builder     | S128–S134 | none (site)                                    | The site runs on the release candidate        |
 | M34 Release 2.0.0        | S135–S139 | tokens 1.0.0, elements 1.0.0, ui 2.0.0         | **G4:** no open critical or serious finding   |
 
@@ -56,12 +56,13 @@ The maintainer decides every gate. The session brings the evidence and a recomme
 2. **1.x stays 1.x.** Until M31, every change to `packages/ui` is additive under [`versioning.md`](versioning.md). From S113 the ports live on `main` and are released only as `2.0.0-rc.*`; fixes for 1.x go to the branch `ui-1.x`.
 3. **One owner per exported name.** A name exported from `ui` is either today's React component or a wrapper around an element, never both. An element built before its port (Button, Field, Input) is tested but not exported from `ui` until M31.
 4. **Choose the kind first** (spec 2.2). Write it down before writing code.
-5. **Start with the test rig, not with Storybook.** A component is proven in the four consumer apps, then documented.
-6. **Prove a new check** by planting a fault, watching it fail, then removing the fault.
-7. **Look at it.** A session that changes something visible ends with screenshots at 375 px and 1280 px, light and dark, in the PR.
-8. **Kickoff check.** The first session of M26 and every later milestone starts by comparing its milestone's prompts with the decisions recorded since D-174, and proposes edits to this file before any code.
-9. **No invented results.** Research, measurements and test runs are written down only after they happened.
-10. The maintainer merges, publishes, tags and deploys. The AI never does.
+5. **Start with the test rig, not with Storybook.** A component is proven in the two consumer apps (plain HTML, Next.js), then documented.
+6. **Nothing from a framework in the core.** If a wrapper needs logic, the logic belongs in the element. `check-core` enforces it from S76.
+7. **Prove a new check** by planting a fault, watching it fail, then removing the fault.
+8. **Look at it.** A session that changes something visible ends with screenshots at 375 px and 1280 px, light and dark, in the PR.
+9. **Kickoff check.** The first session of M26 and every later milestone starts by comparing its milestone's prompts with the decisions recorded since D-174, and proposes edits to this file before any code.
+10. **No invented results.** Research, measurements and test runs are written down only after they happened.
+11. The maintainer merges, publishes, tags and deploys. The AI never does.
 
 ## How to run every session
 
@@ -75,13 +76,14 @@ End, from S66 (S65 ends with the prompt in the [runbook](release-3-runbook.md#st
 
 **If a session runs over 60 minutes:** stop, write what is left into the handoff's "Next", commit, and continue in a fresh session.
 
-**Pre-approved dependencies,** only in the session that names them, at exact versions: `lit`, `@lit/react`, `@lit-labs/ssr`, `@lit-labs/ssr-client`, `@lit-labs/ssr-react`, `@lit-labs/ssr-dom-shim`, `@custom-elements-manifest/analyzer`, `@storybook/web-components-vite`, `es-module-shims` (site and docs only). The consumer apps may install their own framework. Anything else needs asking first.
+**Pre-approved dependencies,** only in the session that names them, at exact versions: `lit`, `@lit/react`, `@lit-labs/ssr`, `@lit-labs/ssr-client`, `@lit-labs/ssr-react`, `@lit-labs/ssr-dom-shim`, `@custom-elements-manifest/analyzer`, `@storybook/web-components-vite`, `es-module-shims` (site and docs only). The throwaway Vue and Angular proofs may install their framework. Anything else needs asking first.
 
 ### Definition of Done (every release)
 
 Everything in the Release 2 list still applies (archived in `plans/release-2.md` from S64). From S78, add:
 
-- The four consumer apps pass against the packed tarballs, not the workspace.
+- Both consumer apps pass against the packed tarballs, not the workspace, and the HTML app has no React installed.
+- `check-core` passes: no framework import, type or dependency in `tokens` or `elements`.
 - The server-rendering checks pass in Chromium, Firefox and WebKit: complete HTML with JavaScript off, no console error, events and object properties work after load, streaming, page-to-page navigation.
 - `npx @puranderdua/elements check` passes on the site and every template (from S84).
 - Size budgets hold: the script and CSS of one element, of a template page and of the whole set are recorded, and none grows by more than 10% without a line in the CHANGELOG.
@@ -208,13 +210,13 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S75. Throwaway: build outside the repo and commit only the report. Read spec 2 and `docs/evidence/release-3-trial/`. Build three elements: Button and a text field as enhancers, Dialog as a shadow element. Use them from plain HTML, Next.js at the site's exact versions, Vue and Angular; server-render them in Next.js and Nuxt. Answer the six questions with evidence, yes or no:
+> S75. Throwaway: build outside the repo and commit only the report. Read spec 2 and `docs/evidence/release-3-trial/`. Build three elements: Button and a text field as enhancers, Dialog as a shadow element. Use them from plain HTML and from Next.js at the site's exact versions, server-rendered. Then write one throwaway wrapper each for Vue and Angular by following spec 2.9, to prove the core carries everything. Answer the six questions with evidence, yes or no:
 >
 > 1. Does a form submit with Enter and with the button, and reset?
 > 2. Do VoiceOver and NVDA read the label, the help text and the error?
 > 3. Is each element complete in the server's HTML, in Server Components and while streaming, with no hydration error and no layout jump?
 > 4. Do theme, dark mode, density and tone reach inside the shadow root?
-> 5. Do React, Vue and Angular give typed props and events?
+> 5. Does React give typed props and events, and could the Vue and Angular wrappers be written without changing the elements?
 > 6. Is Lit plus Dialog under 10 KB compressed?
 >
 > Also find out: can enhancer wrappers be Server Components; can apps avoid `serverExternalPackages`; does it work with the site's security headers and React Compiler. Write `docs/evidence/<date>-elements-trial.md` with a recommendation.
@@ -228,9 +230,9 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S76. Read spec 2.1, 2.4, 2.5 and D-170. Create `packages/tokens` (generated themes, modes, JSON, contrast pairs) and `packages/elements` (empty but buildable). `packages/ui` depends on tokens and copies its files, so every path in its `exports` map stays. In `packages/elements`, write CSS as native imports and build two outputs: the default with the CSS inlined, and `./native/*` untouched. Extend the release workflow to three packages by tag: `v*` stays ui, plus `tokens-v*` and `elements-v*`, each publishing only its own tarball; a version with a hyphen publishes under the npm tag `next`. Update `check-release-tag.sh`, `clean-install.sh` and `check-rsc.sh` to pack and install all three. Update `docs/releasing.md`.
+> S76. Read spec 2.1, 2.4, 2.5 and D-170. Create `packages/tokens` (generated themes, modes, JSON, contrast pairs) and `packages/elements` (empty but buildable). `packages/ui` depends on tokens and copies its files, so every path in its `exports` map stays. In `packages/elements`, write CSS as native imports and build two outputs: the default with the CSS inlined, and `./native/*` untouched. Extend the release workflow to three packages by tag: `v*` stays ui, plus `tokens-v*` and `elements-v*`, each publishing only its own tarball; a version with a hyphen publishes under the npm tag `next`. Add `scripts/check-core.mjs` to `pnpm check`: it fails when `tokens` or `elements` imports, types against or depends on React, Vue, Angular or any other framework. Update `check-release-tag.sh`, `clean-install.sh` and `check-rsc.sh` to pack and install all three. Update `docs/releasing.md`.
 
-**Done when:** an app on ui 1.1.0 builds the same with the new tarball; both outputs of a sample element work in three browsers, with the polyfill snippet for `./native` in WebKit; the tag guard rejects a wrong tag for each package.
+**Done when:** an app on ui 1.1.0 builds the same with the new tarball; `check-core` catches a planted React import in each core package; both outputs of a sample element work in three browsers, with the polyfill snippet for `./native` in WebKit; the tag guard rejects a wrong tag for each package.
 
 ### S77: Conventions and manifest (60 min)
 
@@ -244,7 +246,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S78. Read spec 2.6 and 7. Create `consumers/` (outside the pnpm workspace) with four small apps: plain HTML, Next.js, Vue, Angular. Each installs the packed tarballs and shows the same page. One Playwright file runs against all four in three browsers with axe. Add the server-rendering checks of spec 2.6 as a suite for Next.js. Add Storybook for elements with `@storybook/web-components-vite` (pre-approved), or show that today's Storybook can host both and keep one. Run the rig in CI only when `packages/tokens`, `packages/elements` or `packages/ui` change. Plant three faults (a missing server flag, a handler on a bare element, a template in a Server Component) and show the suite catches each.
+> S78. Read spec 2.6 and 7. Create `consumers/` (outside the pnpm workspace) with two small apps: plain HTML (tokens and elements only, no React) and Next.js (through `ui`). Each installs the packed tarballs and shows the same page. One Playwright file runs against both in three browsers with axe; adding a third app later must need only a folder and a URL. Add the server-rendering checks of spec 2.6 as a suite for Next.js. Add Storybook for elements with `@storybook/web-components-vite` (pre-approved), or show that today's Storybook can host both and keep one. Run the rig in CI only when `packages/tokens`, `packages/elements` or `packages/ui` change. Plant three faults (a missing server flag, a handler on a bare element, a template in a Server Component) and show the suite catches each.
 
 **Done when:** one command runs everything; the three planted faults were caught; CI time is recorded.
 
@@ -254,7 +256,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 > S79. Read spec 2.2 and 2.4. Build `ds-stack`, `ds-text` and `ds-badge` as style only, in `@layer ds.components`, sharing the values of today's Stack and Text. Types for their attributes come from the manifest. Agree how a heading keeps its real `<h2>` (the element wraps it, it never replaces it) and record it.
 
-**Done when:** a page with JavaScript off looks finished in all four apps; Stack and Text match today's React output in computed styles.
+**Done when:** a page with JavaScript off looks finished in both apps; Stack and Text match today's React output in computed styles.
 
 ### S80: Enhancer kind (60 min)
 
@@ -262,7 +264,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 > S80. Read spec 2.2 and D-097. Build `ds-field` and `ds-input` around a real `<label>` and `<input>`: ids, `aria-describedby`, the error, the required mark, all in the page. An id the author wrote wins and gives a warning, or state why not. The field must also work around a plain `<select>` and `<textarea>`.
 
-**Done when:** label, help text, error, autofill, submit, reset and the browser's own validation work in all four apps; without JavaScript the field is usable and labelled.
+**Done when:** label, help text, error, autofill, submit, reset and the browser's own validation work in both apps; without JavaScript the field is usable and labelled.
 
 ### S81: React wrappers, first elements release (60 min)
 
@@ -270,7 +272,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S81. Read spec 2.6 and 2.7 and the wrapper in the trial evidence. Generate React wrappers from the manifest into `packages/ui`, following all seven rules; the Lit server packages are imported by one internal file. Teach `tsup.config.ts`, `check-client-exports` and `check-rsc.sh` about them (D-065). Enhancer and style-only wrappers follow what S75 found. Then release prep for tokens 0.1.0, elements 0.1.0 and ui 1.2.0, with the Definition of Done. The wrapped Button is tested but not exported yet; the React Button stays the owner until M31.
+> S81. Read spec 2.6, 2.7 and 2.9 and the wrapper in the trial evidence. Split the generator in two: a part that reads the manifest and knows no framework, and a React template. Generate the React wrappers into `packages/ui`, following all seven rules; the Lit server packages are imported by one internal file. Teach `tsup.config.ts`, `check-client-exports` and `check-rsc.sh` about them (D-065). Enhancer and style-only wrappers follow what S75 found. Then release prep for tokens 0.1.0, elements 0.1.0 and ui 1.2.0, with the Definition of Done. The wrapped Button is tested but not exported yet; the React Button stays the owner until M31.
 
 **You do:** merge, then release in this order: tokens, elements, ui.
 **Done when:** the wrapped Button passes today's Button tests; the server-rendering suite passes through the wrappers; the PR is open.
@@ -281,7 +283,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S82. Kickoff check first (rule 8). Read spec 5.1. Add the three lines of guidance to every element and, through a side file, to the 25 React components, so the manifest describes the whole system from day one. Start from the usage notes in the stories. CI fails on a component without them. No line repeats a prop table.
+> S82. Kickoff check first (rule 9). Read spec 5.1. Add the three lines of guidance to every element and, through a side file, to the 25 React components, so the manifest describes the whole system from day one. Start from the usage notes in the stories. CI fails on a component without them. No line repeats a prop table.
 
 **Done when:** a planted component without guidance fails CI; you have read the lines for five components and they say something a prop table does not.
 
@@ -289,15 +291,15 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S83. Read spec 5.2. Add the `elements` command with `find`, `show`, `tokens`, `template` (lists none yet) and `init`. It reads only the manifest and token files in the package, with no network. `show` detects React, Vue, Angular or plain HTML from the project's `package.json`. `init` writes a marked block and is safe to run twice.
+> S83. Read spec 5.2. Add the `elements` command with `find`, `show`, `tokens`, `template` (lists none yet) and `init`. It reads only the manifest and token files in the package, with no network. `show` prints React when the project has React, otherwise HTML; a framework with its own wrapper is added as one more template. `init` writes a marked block and is safe to run twice.
 
-**Done when:** no answer is longer than 60 lines; twelve plain-language searches find the right component; it runs from the packed tarball in all four consumer apps.
+**Done when:** no answer is longer than 60 lines; twelve plain-language searches find the right component; it runs from the packed tarball in both consumer apps.
 
 ### S84: The checker (60 min)
 
 **Prompt:**
 
-> S84. Read spec 5.3. Add `check` with the six rules for JSX, Vue, Angular and HTML files. Use real parsers the project already has where you can; ask before adding one. Each finding has a file, a line, the rule and a fix. Allow a reasoned exception in a comment on the line above.
+> S84. Read spec 5.3. Add `check` with the six rules for JSX and HTML files, with the file reader separate from the rules so another file type can be added later. Use real parsers the project already has where you can; ask before adding one. Each finding has a file, a line, the rule and a fix. Allow a reasoned exception in a comment on the line above.
 
 **Done when:** one planted fault per rule and file type is caught; the site and the consumer apps have no false alarm; it finishes on the site in under five seconds.
 
@@ -339,9 +341,9 @@ Every session in this phase uses the `add-component` skill and the checklist in 
 
 **Prompt:**
 
-> S88. Kickoff check first (rule 8). Read spec 3.3 and 4.4. Complete `ds-button`: primary, secondary, tonal, ghost, danger; five sizes; pill; `loading` (keeps its width, stays focusable, is announced once); corners that tighten on press with a spring. It wraps a `<button>` or an `<a>`. Add `ds-icon-button`, which requires a label. New variants are also added to the React Button as new prop values, so 1.x users get them now.
+> S88. Kickoff check first (rule 9). Read spec 3.3 and 4.4. Complete `ds-button`: primary, secondary, tonal, ghost, danger; five sizes; pill; `loading` (keeps its width, stays focusable, is announced once); corners that tighten on press with a spring. It wraps a `<button>` or an `<a>`. Add `ds-icon-button`, which requires a label. New variants are also added to the React Button as new prop values, so 1.x users get them now.
 
-**Done when:** it submits and resets a form, works as a router link in three frameworks, and a double click on `loading` does nothing.
+**Done when:** it submits and resets a form, works as a Next.js router link, and a double click on `loading` does nothing.
 
 ### S89: Switch, Textarea, NumberStepper (60 min)
 
@@ -357,7 +359,7 @@ Every session in this phase uses the `add-component` skill and the checklist in 
 
 > S90. Read spec 2.6 and 4.2. One shadow element on the native `<dialog>` with placements centre, side and bottom. Escape, click outside (can be turned off), focus goes in and returns, page scroll is locked without a jump, long content scrolls inside. Opening from a link to its id works. Nested dialogs close one at a time.
 
-**Done when:** all of that is tested in three browsers and four apps; the name is announced on open; the sheet works with one thumb at 375 px.
+**Done when:** all of that is tested in three browsers and both apps; the name is announced on open; the sheet works with one thumb at 375 px.
 
 ### S91: Popover and Menu (60 min)
 
@@ -406,7 +408,7 @@ Every session in this phase uses the `add-component` skill and the checklist in 
 
 **Prompt:**
 
-> S96. Kickoff check first (rule 8). Read spec 4.1. AppShell, NavItem, Breadcrumbs, Pagination: style only. One piece of markup gives a bottom bar, a rail or a side navigation from the space it has (container queries), with landmarks, a skip link and `aria-current`. DOM order is visual order in all three.
+> S96. Kickoff check first (rule 9). Read spec 4.1. AppShell, NavItem, Breadcrumbs, Pagination: style only. One piece of markup gives a bottom bar, a rail or a side navigation from the space it has (container queries), with landmarks, a skip link and `aria-current`. DOM order is visual order in all three.
 
 **Done when:** the same markup passes at 375, 768 and 1280 px with JavaScript off; 200% zoom loses nothing.
 
@@ -473,7 +475,7 @@ Every session in this phase uses the `add-component` skill and the checklist in 
 
 **Prompt:**
 
-> S104. Kickoff check first (rule 8). Read spec 3.4 and 4.3. Create `motion.css` as its own import. Reveal and Parallax use CSS view timelines, the travel multiplier and the theme's springs.
+> S104. Kickoff check first (rule 9). Read spec 3.4 and 4.3. Create `motion.css` as its own import. Reveal and Parallax use CSS view timelines, the travel multiplier and the theme's springs.
 
 **Done when:** content is complete in print, with reduced motion and in a browser without scroll timelines (test with support switched off); there is no scroll listener.
 
@@ -524,7 +526,7 @@ Every session in this phase uses the `add-component` skill and the checklist in 
 
 **Prompt:**
 
-> S110. Kickoff check first (rule 8). Message has a sender, content, time, actions and states (sending, streaming, failed with retry). MessageList follows new text only while the reader is at the end, and otherwise offers "Jump to latest". Nothing here talks to a model.
+> S110. Kickoff check first (rule 9). Message has a sender, content, time, actions and states (sending, streaming, failed with retry). MessageList follows new text only while the reader is at the end, and otherwise offers "Jump to latest". Nothing here talks to a model.
 
 **Done when:** reading older messages is never interrupted; 500 messages scroll within the budget.
 
@@ -559,9 +561,9 @@ Every session here has the same shape. The prompt for each is:
 
 | Session  | Components                                                              | What is special                                                                                                                                                                                             | Done when                                                                         |
 | -------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| **S113** | Text, Heading, Container, Grid, Stack, Cluster, Section, Split, Sidebar | Kickoff check first (rule 8). Style only; agree the screenshot tolerance before starting. Keep D-034 refs and D-099 for Grid. A wrapper element must not break `col-span` or a flex parent                  | Computed styles match; screenshots are within the tolerance                       |
+| **S113** | Text, Heading, Container, Grid, Stack, Cluster, Section, Split, Sidebar | Kickoff check first (rule 9). Style only; agree the screenshot tolerance before starting. Keep D-034 refs and D-099 for Grid. A wrapper element must not break `col-span` or a flex parent                  | Computed styles match; screenshots are within the tolerance                       |
 | **S114** | Button, Link, Card, Banner                                              | Button takes over from S88 and S81. `asChild` and router links must still work. Banner video keeps its pause button                                                                                         | Next.js `Link` still navigates without a reload                                   |
-| **S115** | Label, Field, Fieldset, Input                                           | Takes over from S80. Keep D-097 (the Field's id wins) and `useFieldContext`                                                                                                                                 | Forms behave the same in all four apps                                            |
+| **S115** | Label, Field, Fieldset, Input                                           | Takes over from S80. Keep D-097 (the Field's id wins) and `useFieldContext`                                                                                                                                 | Forms behave the same in both apps                                                |
 | **S116** | Checkbox, RadioGroup, RadioCard                                         | Native inputs replace Radix. Arrow keys, the mixed state, names and form values stay                                                                                                                        | Submitted form data is identical to 1.x                                           |
 | **S117** | Select                                                                  | The hardest one; nothing else in this session. A real `<select>` holds the value and is what works without JavaScript; the list reuses Popover and Menu. Typing a letter, long lists, groups, right-to-left | The old tests pass in three browsers; a phone shows a usable list                 |
 | **S118** | Slider, Tabs, ToggleGroup                                               | Slider wraps `<input type="range">`; two thumbs if 1.x has them. Tabs without JavaScript show every panel with its heading                                                                                  | Old tests pass; `aria-valuetext` works                                            |
@@ -578,7 +580,7 @@ Every template session starts with: a written visual idea (one paragraph, what m
 
 **Prompt:**
 
-> S121. Kickoff check first (rule 8). Read spec 6. Create the app that renders, checks and screenshots every template in CI. Then the landing template: hero, proof, features, pricing, questions, closing action. No invented customers or numbers.
+> S121. Kickoff check first (rule 9). Read spec 6. Create the app that renders, checks and screenshots every template in CI. Then the landing template: hero, proof, features, pricing, questions, closing action. No invented customers or numbers.
 
 **Done when:** CI renders the template in 5 themes × 2 modes; it is complete with JavaScript off.
 
@@ -622,14 +624,14 @@ Every template session starts with: a written visual idea (one paragraph, what m
 
 **Done when:** approve, reject, stop and retry work by keyboard and are announced.
 
-### S127: Dashboard in three frameworks, release prep (60 min)
+### S127: Dashboard in React, wrapper proof, release prep (60 min)
 
 **Prompt:**
 
-> S127. Rebuild the dashboard in React, Vue and Angular from the HTML template, using only `show` and the docs. Every place you had to guess is a documentation bug: fix it. Then release prep for elements 0.8.0 with the Definition of Done.
+> S127. Rebuild the dashboard in React from the HTML template, using only `show` and the docs. Every place you had to guess is a documentation bug: fix it. Then repeat the proof of S75 with today's elements: a throwaway Vue and Angular wrapper for Button, Field, Table and Dialog, following spec 2.9 only. Correct the recipe where it was wrong; do not ship the wrappers. Then release prep for elements 0.8.0 with the Definition of Done.
 
 **You do:** the milestone review; merge; release.
-**Done when:** screenshots of the three match within the tolerance; one test file passes on all three.
+**Done when:** screenshots of the HTML and React dashboards match within the tolerance and one test file passes on both; both throwaway wrappers worked without a change to the elements.
 
 ## M33 Site and Builder
 
@@ -641,7 +643,7 @@ Site sessions follow the Release 2 rules: plain words in Guided, the value gramm
 
 **Prompt:**
 
-> S128. Kickoff check first (rule 8). Pin the site to ui 2.0.0-rc.1 by following our own migration guide; every gap in the guide is a bug to fix. The home page shows the templates live, in the theme and mode the visitor picks. Keep the Builder as the primary action.
+> S128. Kickoff check first (rule 9). Pin the site to ui 2.0.0-rc.1 by following our own migration guide; every gap in the guide is a bug to fix. The home page shows the templates live, in the theme and mode the visitor picks. Keep the Builder as the primary action.
 
 **Done when:** site e2e is green; the first screen shows what the system can make; first-load script is not larger than on 1.x, or the reason is recorded.
 
@@ -657,7 +659,7 @@ Site sessions follow the Release 2 rules: plain words in Guided, the value gramm
 
 **Prompt:**
 
-> S130 (S131). One page per component, generated from the manifest plus its guidance: live example, code in HTML, React, Vue and Angular, attributes, events, keyboard, do and don't. The code shown is the code that runs. S130 builds the page and the first group; S131 does the rest.
+> S130 (S131). One page per component, generated from the manifest plus its guidance: live example, code in React and HTML, attributes, events, keyboard, do and don't. The code shown is the code that runs. S130 builds the page and the first group; S131 does the rest.
 
 **Done when:** every component has a page; axe is clean in every theme and mode.
 
@@ -677,14 +679,14 @@ Site sessions follow the Release 2 rules: plain words in Guided, the value gramm
 
 **Done when:** the plain-words test passes; a Release 2 link opens unchanged.
 
-### S134: Builder exports for any framework (60 min)
+### S134: Builder exports (60 min)
 
 **Prompt:**
 
-> S134. "Use it" asks "What are you building with?" and gives the theme, the install steps and the agent files for that choice. The exported theme passes `check` and the contrast matrix.
+> S134. "Use it" asks "What are you building with?" (React, or anything else) and gives the theme, the install steps and the agent files for that choice. The exported theme passes `check` and the contrast matrix.
 
 **You do:** deploy; run the production checks.
-**Done when:** an agent with only the exported files builds a page in the right look, in two frameworks.
+**Done when:** an agent with only the exported files builds a page in the right look, once in React and once in plain HTML.
 
 ## M34 Release 2.0.0
 
@@ -726,4 +728,4 @@ Site sessions follow the Release 2 rules: plain words in Guided, the value gramm
 
 ## Parked
 
-From Release 2's later list: the Studio rebuild, any Google Font, the teaching aids. From this plan: everything in spec 9.
+From Release 2's later list: the Studio rebuild, any Google Font, the teaching aids. From this plan: everything in spec 9, and the Vue and Angular wrapper packages until someone needs one (spec 2.9).

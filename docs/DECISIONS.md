@@ -940,7 +940,7 @@ Phones, accessibility and the e2e suite (S59, spec 4.3, 4.11 and 5.4). **Order (
 
 ## Release 3: elements for every framework (2026-12-16)
 
-D-166, D-167 and D-168 are the maintainer's choices. The others are the planning session's recommendations; merging the pull request that adds them accepts them. The design is `docs/release-3-spec.md`.
+D-166, D-167, D-168, D-170 and D-174 are the maintainer's choices. The others are the planning session's recommendations; merging the pull request that adds them accepts them. The design is `docs/release-3-spec.md`.
 
 ### D-165
 
@@ -974,9 +974,11 @@ Every element is one of three kinds: style only, enhancer (wraps real HTML that 
 
 ### D-170
 
-Three packages: `@puranderdua/tokens`, `@puranderdua/elements` and `@puranderdua/ui`. This supersedes D-004 (no separate tokens package) and amends D-055: npm is still the only channel, now with three packages. `ui` stays, as React wrappers with today's names and props, and stays on 1.x until every component is ported. The ports are released only as `2.0.0-rc.*`; a `ui-1.x` branch carries fixes.
+The core is separate from the framework layer. `@puranderdua/tokens` (themes, modes, springs) and `@puranderdua/elements` (web components) hold everything a component does and contain no framework code. A framework gets a thin wrapper package on top. **Only React is written now:** `@puranderdua/ui`, with today's names and props. Vue and Angular wrappers are added when they are needed, as their own packages, from the same manifest (spec 2.9). `check-core` fails when a core package imports a framework, and throwaway Vue and Angular wrappers in S75 and S127 prove that the core is enough.
 
-**Why:** an Angular app must not install React to get a theme, and current users must not have to rewrite anything before 2.0.0.
+This supersedes D-004 (no separate tokens package) and amends D-055: npm is still the only channel, now with three packages. `ui` stays on 1.x until every component is ported. The ports are released only as `2.0.0-rc.*`; a `ui-1.x` branch carries fixes.
+
+**Why (the maintainer):** the core functionality must be abstracted so that Angular and Vue wrappers can be written when required, starting with React only. Maintaining wrappers nobody uses yet would cost a test run and a release each time.
 
 ### D-171
 

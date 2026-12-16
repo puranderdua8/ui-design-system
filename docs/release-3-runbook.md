@@ -121,7 +121,7 @@ Each gate is your decision. The session brings evidence and a recommendation; yo
 
 ### G1, at S75: are web components the way?
 
-Say **go** when all six questions have a yes, or a "no" with a fix you accept. Two are worth stopping for: forms that do not submit, and labels or errors a screen reader does not read. Angular without server rendering is acceptable; say so in the entry.
+Say **go** when all six questions have a yes, or a "no" with a fix you accept. Two are worth stopping for: forms that do not submit, and labels or errors a screen reader does not read. The throwaway Vue and Angular wrappers are evidence, not products: the question is whether they could be written without changing the elements.
 
 Say **no-go** otherwise. Then: keep M24, use `.module.css` for the React components, and have one session rewrite M25 and M27 to M31 before anything else.
 
@@ -172,7 +172,7 @@ Write what you heard, not what you expected, in `docs/evidence/<date>-screen-rea
 | The session is at 60 minutes and not done              | Stop. Remaining work goes to the handoff's "Next", commit, fresh session with the same number                                                       |
 | It is fixing the same failure for the third time       | Stop. Ask for a written list of what was tried and why each failed, put it under "Do not repeat", start fresh                                       |
 | It proposes to loosen a test or skip a check           | No. Either the test is wrong, which needs a reason in DECISIONS, or the code is                                                                     |
-| A later prompt no longer fits what was built           | Expected. Edit the plan in the milestone's first session (rule 8), not in the middle of another task                                                |
+| A later prompt no longer fits what was built           | Expected. Edit the plan in the milestone's first session (rule 9), not in the middle of another task                                                |
 | React error 418, or props missing in the server's HTML | Spec 2.6, rules 1 to 4, in that order                                                                                                               |
 | An element shows nothing in Safari only                | Spec 2.5: the npm build must not contain `with { type: "css" }`; the script-tag page needs the polyfill snippet                                     |
 | Styles do not reach inside an element                  | Spec 2.4: utility classes stop at the shadow root. Use a `--ds-*` variable or a `::part()`                                                          |
@@ -180,6 +180,10 @@ Write what you heard, not what you expected, in `docs/evidence/<date>-screen-rea
 | CI is green but the live site is old                   | Deploys are manual (D-094). Redeploy, then `pnpm smoke:prod`                                                                                        |
 | Lit releases a new version of a server package         | Its own PR. Merge only if the server-rendering suite passes                                                                                         |
 | You want to stop for some weeks                        | Stop at a milestone's end, after its release. The handoff is all you need to come back                                                              |
+
+## Adding Vue or Angular later
+
+Nothing to do until someone needs it. Then follow [spec 2.9](release-3-spec.md#29-the-line-between-core-and-wrapper): one generator template, one consumer app, one new package with its own [npm setup](#new-npm-packages-once-at-s76-and-s81). Plan it as its own small milestone.
 
 ## Keeping track
 

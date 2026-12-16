@@ -4,24 +4,26 @@ The design behind [`PLAN-release-3.md`](PLAN-release-3.md). Session prompts name
 
 ## 1. Outcome
 
-A design system that can build a simple site, an online shop, a B2B dashboard, an interactive product or a heavily animated page, in React, Vue, Angular or plain HTML, with contrast proven at build time.
+A design system that can build a simple site, an online shop, a B2B dashboard, an interactive product or a heavily animated page, with contrast proven at build time. Everything a component does lives in a core with no framework in it. React gets the first wrapper; Vue, Angular and others can get one when it is needed.
 
-| Measure                                | Today (1.0.0)       | Target at S139                                   |
-| -------------------------------------- | ------------------- | ------------------------------------------------ |
-| Component families                     | 25                  | About 70                                         |
-| Frameworks tested in CI                | 1: React            | 4: plain HTML, React with Next.js, Vue, Angular  |
-| Themes × modes with proven contrast    | 4                   | 10                                               |
-| Kinds of product with a template       | 0                   | 7 templates across 5 kinds                       |
-| Start-of-session reading for an agent  | About 50,000 tokens | Under 6,000                                      |
-| Runtime dependencies of `ui`           | 13                  | No more than 3, with Radix gone                  |
-| Content missing when JavaScript is off | Not recorded        | None on any template                             |
-| CSS for a full page, compressed        | Not recorded        | Under 25 KB                                      |
-| Response to a click or key press       | 200 ms budget       | 200 ms budget, every template                    |
-| Accessibility                          | WCAG 2.2 AA         | Same, plus a screen-reader pass on every overlay |
+| Measure                                | Today (1.0.0)       | Target at S139                                    |
+| -------------------------------------- | ------------------- | ------------------------------------------------- |
+| Component families                     | 25                  | About 70                                          |
+| Core works without a framework         | No: React only      | Yes: tested in plain HTML with no React installed |
+| Themes × modes with proven contrast    | 4                   | 10                                                |
+| Kinds of product with a template       | 0                   | 7 templates across 5 kinds                        |
+| Start-of-session reading for an agent  | About 50,000 tokens | Under 6,000                                       |
+| Runtime dependencies of `ui`           | 13                  | No more than 3, with Radix gone                   |
+| Content missing when JavaScript is off | Not recorded        | None on any template                              |
+| CSS for a full page, compressed        | Not recorded        | Under 25 KB                                       |
+| Response to a click or key press       | 200 ms budget       | 200 ms budget, every template                     |
+| Accessibility                          | WCAG 2.2 AA         | Same, plus a screen-reader pass on every overlay  |
 
 ## 2. Architecture
 
 ### 2.1 Packages
+
+Two core packages and one wrapper (D-170). The core never knows which framework is above it.
 
 | Package                 | Holds                                                                                                         | Depends on      |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------- | --------------- |
@@ -107,7 +109,7 @@ Shadow elements are rendered on the server from the first release, as declarativ
 
 Each server-rendered shadow element carries its own copy of its styles in the HTML, in an inline `<style>`. Two consequences: keep items that repeat (badges, table cells) style only, and a site's content security policy must allow inline styles (ours does).
 
-**Other frameworks.** Lit lists integrations for Nuxt 3, Astro and Eleventy, and none for Angular. Neither Nuxt nor Angular was in the trial; S75 covers both.
+**Other frameworks.** Lit lists integrations for Nuxt 3, Astro and Eleventy, and none for Angular. Server rendering there is worked out together with that framework's wrapper, not before.
 
 ### 2.7 How the React package gets there
 
@@ -121,17 +123,40 @@ If S75 ends in no-go, the components stay in React with CSS Modules (`.module.cs
 
 Read at version 1.2.7 (MIT). We learn from the patterns and write new code; if any code is copied, its licence notice goes with it.
 
-| CapsuleUI                                                     | Here                                                                |
-| ------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Styles elements by tag and attribute from a normal stylesheet | **Keep:** it is why the style-only kind works without script        |
-| One vocabulary for `variant`, `size`, `color`                 | **Keep**, checked by types                                          |
-| Editor autocomplete data per component                        | **Keep**, generated from the manifest                               |
-| Choice of tag prefix                                          | **Keep** as a build option                                          |
-| Copies source into the project, so fixes never arrive         | **Change:** versioned npm packages (D-055)                          |
-| Button is a host with `role="button"` and never submits       | **Change:** a real `<button>` stays in the page                     |
-| No tests, no type declarations                                | **Change:** three browsers, four consumer apps, types per framework |
-| No reduced-motion or forced-colours rules                     | **Change:** both are in the per-component checklist                 |
-| Unstyled, no proof of contrast                                | **Change:** our themes and contrast matrix                          |
+| CapsuleUI                                                     | Here                                                                   |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Styles elements by tag and attribute from a normal stylesheet | **Keep:** it is why the style-only kind works without script           |
+| One vocabulary for `variant`, `size`, `color`                 | **Keep**, checked by types                                             |
+| Editor autocomplete data per component                        | **Keep**, generated from the manifest                                  |
+| Choice of tag prefix                                          | **Keep** as a build option                                             |
+| Copies source into the project, so fixes never arrive         | **Change:** versioned npm packages (D-055)                             |
+| Button is a host with `role="button"` and never submits       | **Change:** a real `<button>` stays in the page                        |
+| No tests, no type declarations                                | **Change:** three browsers, two consumer apps, types from the manifest |
+| No reduced-motion or forced-colours rules                     | **Change:** both are in the per-component checklist                    |
+| Unstyled, no proof of contrast                                | **Change:** our themes and contrast matrix                             |
+
+### 2.9 The line between core and wrapper
+
+| Belongs in the core (`tokens`, `elements`)                    | Belongs in a wrapper (`ui`)                          |
+| ------------------------------------------------------------- | ---------------------------------------------------- |
+| Looks, states, sizes, themes, motion                          | The framework's names for props and events           |
+| Behaviour, keyboard, focus, form participation, accessibility | Passing objects as properties and text as attributes |
+| Default strings, warnings, the rules for controlled values    | Refs, slots and children in the framework's own form |
+| Types, described in the manifest                              | Server rendering and hydration for that framework    |
+
+**The test:** if a bug could appear in React and not in plain HTML, the fix goes in the wrapper. Any other fix goes in the core. A wrapper has no styles, no state of its own and no accessibility code.
+
+Two checks keep the line: `check-core` fails when a core package imports or depends on a framework, and the plain HTML consumer app has no React installed.
+
+**Adding a wrapper later** (`@puranderdua/vue`, `@puranderdua/angular`):
+
+1. Decide it is needed. Vue, Angular and Svelte can already [use the elements directly](https://custom-elements-everywhere.com/); a wrapper adds typed names, two-way binding in the framework's own style, and server rendering.
+2. Write one template for the generator. The part that reads the manifest is shared (S81).
+3. Add a consumer app for the framework to `consumers/`; the existing test file must pass unchanged.
+4. Work out server rendering for it, or say in its README that shadow elements appear once the script runs.
+5. Give it its own package, tag and version. It depends on `elements`, never on `ui`.
+
+If step 2 needs a change to an element, the core was not finished. Fix the core.
 
 ## 3. Foundations
 
@@ -227,7 +252,8 @@ A component is finished when every line is true:
 - [ ] Targets are at least 24 px in every density.
 - [ ] JavaScript off: content is readable (style only, enhancer) or server-rendered (shadow).
 - [ ] Server-rendering checks pass (shadow).
-- [ ] The consumer test passes in plain HTML, Next.js, Vue and Angular.
+- [ ] The consumer test passes in plain HTML and in Next.js.
+- [ ] No logic in the wrapper: everything it does is mapping (2.9).
 - [ ] React wrapper, generated; a story with a usage and accessibility note; exported; CHANGELOG line.
 - [ ] Looked at by a person or in a screenshot at 375 px and 1280 px, light and dark.
 
@@ -237,7 +263,7 @@ One agent, a few short skills, one command that gives facts, one command that ch
 
 ### 5.1 Manifest
 
-The build writes a [Custom Elements Manifest](https://custom-elements-manifest.open-wc.org/) from the source. The same file produces the React wrappers, the Vue and Angular types, editor autocomplete, the gallery and the command line's answers. A component without its three lines of guidance fails CI. It ships in the npm package, so the facts match the installed version.
+The build writes a [Custom Elements Manifest](https://custom-elements-manifest.open-wc.org/) from the source. The same file produces the React wrappers (and later any other), types, editor autocomplete, the gallery and the command line's answers. A component without its three lines of guidance fails CI. It ships in the npm package, so the facts match the installed version.
 
 ### 5.2 Command line
 
@@ -323,7 +349,7 @@ Written as plain HTML with elements, then shown in each framework: landing, stor
 
 ## 7. Order of verification
 
-Cheap checks first: types, `check`, unit and axe, then layout in three browsers, then the four consumer apps, then server rendering. Then someone looks at the result. A fresh-context review happens once per milestone.
+Cheap checks first: types, `check`, unit and axe, then layout in three browsers, then the two consumer apps, then server rendering. Then someone looks at the result. A fresh-context review happens once per milestone.
 
 ## 8. Risks
 
@@ -342,7 +368,8 @@ Cheap checks first: types, `check`, unit and axe, then layout in three browsers,
 ## 9. Left out on purpose
 
 - Specialist AI agents, and an MCP server until a tool without a command line needs one.
-- React Native, and hand-written wrapper packages for Vue, Angular or Svelte.
+- React Native.
+- Vue, Angular and other wrapper packages, **for now**. The core is built so they can be added when someone needs one (2.9).
 - A general chart library: for more than lines and bars we supply colours and axis tokens to a library of your choice.
 - Copy-in component source (D-055 stays).
 - A rich text editor, an editable data grid and a scheduling calendar. Each is a product of its own.
