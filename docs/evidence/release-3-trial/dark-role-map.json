@@ -1,0 +1,298 @@
+{
+  "$description": "Dark mode: the roles that change, pointed at other steps of the same theme. Anything not listed keeps its light alias (the brand and inverse tones are dark surfaces in both modes).",
+  "text": {
+    "$type": "color",
+    "primary": {
+      "$value": "{color.neutral.50}"
+    },
+    "muted": {
+      "$value": "{color.neutral.300}"
+    },
+    "link": {
+      "$value": "{color.brand.200}"
+    },
+    "link-hover": {
+      "$value": "{color.brand.100}"
+    },
+    "accent": {
+      "$value": "{color.accent.300}"
+    }
+  },
+  "accent": {
+    "$type": "color",
+    "border": {
+      "$value": "{color.accent.400}"
+    },
+    "bg": {
+      "$value": "{color.accent.800}"
+    },
+    "fg": {
+      "$value": "{color.accent.100}"
+    }
+  },
+  "surface": {
+    "$type": "color",
+    "canvas": {
+      "$value": "{color.neutral.950}"
+    },
+    "subtle": {
+      "$value": "{color.neutral.900}"
+    },
+    "raised": {
+      "$value": "{color.neutral.900}"
+    },
+    "muted": {
+      "$value": "{color.neutral.800}"
+    },
+    "inverse": {
+      "$value": "{color.neutral.900}"
+    }
+  },
+  "border": {
+    "$type": "color",
+    "default": {
+      "$value": "{color.neutral.800}"
+    },
+    "strong": {
+      "$value": "{color.neutral.600}"
+    },
+    "control": {
+      "$value": "{color.neutral.400}"
+    }
+  },
+  "input": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.950}"
+    },
+    "border": {
+      "$value": "{color.neutral.400}"
+    },
+    "border-hover": {
+      "$value": "{color.neutral.200}"
+    },
+    "placeholder": {
+      "$value": "{color.neutral.400}"
+    },
+    "fg": {
+      "$value": "{color.neutral.50}"
+    }
+  },
+  "feedback": {
+    "$type": "color",
+    "danger": {
+      "fg": {
+        "$value": "{color.red.300}"
+      },
+      "border": {
+        "$value": "{color.red.300}"
+      },
+      "bg": {
+        "$value": "{color.red.950}"
+      }
+    },
+    "success": {
+      "fg": {
+        "$value": "{color.green.300}"
+      },
+      "border": {
+        "$value": "{color.green.300}"
+      },
+      "bg": {
+        "$value": "{color.green.950}"
+      }
+    },
+    "warning": {
+      "fg": {
+        "$value": "{color.amber.300}"
+      },
+      "border": {
+        "$value": "{color.amber.300}"
+      },
+      "bg": {
+        "$value": "{color.amber.950}"
+      }
+    },
+    "info": {
+      "fg": {
+        "$value": "{color.blue.300}"
+      },
+      "border": {
+        "$value": "{color.blue.300}"
+      },
+      "bg": {
+        "$value": "{color.blue.950}"
+      }
+    }
+  },
+  "action": {
+    "$type": "color",
+    "primary": {
+      "bg": {
+        "$value": "{color.brand.300}"
+      },
+      "bg-hover": {
+        "$value": "{color.brand.200}"
+      },
+      "bg-active": {
+        "$value": "{color.brand.100}"
+      },
+      "fg": {
+        "$value": "{color.brand.900}"
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$value": "{color.neutral.900}"
+      },
+      "bg-hover": {
+        "$value": "{color.neutral.800}"
+      },
+      "bg-active": {
+        "$value": "{color.neutral.700}"
+      },
+      "fg": {
+        "$value": "{color.brand.100}"
+      },
+      "border": {
+        "$value": "{color.brand.400}"
+      }
+    },
+    "tonal": {
+      "bg": {
+        "$value": "{color.brand.800}"
+      },
+      "fg": {
+        "$value": "{color.brand.100}"
+      }
+    },
+    "danger": {
+      "bg": {
+        "$value": "{color.red.300}"
+      },
+      "bg-hover": {
+        "$value": "{color.red.200}"
+      },
+      "bg-active": {
+        "$value": "{color.red.100}"
+      },
+      "fg": {
+        "$value": "{color.red.950}"
+      }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "ring": {
+      "$value": "{color.brand.300}"
+    }
+  },
+  "menu": {
+    "$type": "color",
+    "highlight-bg": {
+      "$value": "{color.accent.300}"
+    },
+    "highlight-fg": {
+      "$value": "{color.accent.900}"
+    }
+  },
+  "disabled": {
+    "$type": "color",
+    "bg": {
+      "$value": "{color.neutral.800}"
+    },
+    "fg": {
+      "$value": "{color.neutral.500}"
+    },
+    "border": {
+      "$value": "{color.neutral.700}"
+    }
+  },
+  "viz": {
+    "1": {
+      "$value": "{color.viz.dark.1}"
+    },
+    "2": {
+      "$value": "{color.viz.dark.2}"
+    },
+    "3": {
+      "$value": "{color.viz.dark.3}"
+    },
+    "4": {
+      "$value": "{color.viz.dark.4}"
+    },
+    "5": {
+      "$value": "{color.viz.dark.5}"
+    },
+    "6": {
+      "$value": "{color.viz.dark.6}"
+    },
+    "$type": "color",
+    "grid": {
+      "$value": "{color.neutral.800}"
+    },
+    "axis": {
+      "$value": "{color.neutral.600}"
+    }
+  },
+  "on-raised": {
+    "$type": "color",
+    "text-primary": {
+      "$value": "{color.neutral.50}"
+    },
+    "text-muted": {
+      "$value": "{color.neutral.300}"
+    },
+    "link": {
+      "$value": "{color.brand.200}"
+    },
+    "link-hover": {
+      "$value": "{color.brand.100}"
+    },
+    "text-accent": {
+      "$value": "{color.accent.300}"
+    },
+    "accent-border": {
+      "$value": "{color.accent.400}"
+    },
+    "focus-ring": {
+      "$value": "{color.brand.300}"
+    },
+    "border-control": {
+      "$value": "{color.neutral.400}"
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.brand.300}"
+        },
+        "bg-hover": {
+          "$value": "{color.brand.200}"
+        },
+        "bg-active": {
+          "$value": "{color.brand.100}"
+        },
+        "fg": {
+          "$value": "{color.brand.900}"
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "{color.neutral.900}"
+        },
+        "bg-hover": {
+          "$value": "{color.neutral.800}"
+        },
+        "bg-active": {
+          "$value": "{color.neutral.700}"
+        },
+        "fg": {
+          "$value": "{color.brand.100}"
+        },
+        "border": {
+          "$value": "{color.brand.400}"
+        }
+      }
+    }
+  }
+}

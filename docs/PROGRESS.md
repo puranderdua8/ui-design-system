@@ -5,10 +5,10 @@
 ## Current state
 
 - **Release:** 2, **the Builder** (D-131): the site becomes a guided, plain-language tool for building a design system. Plan: `docs/PLAN.md` (sessions specified up to launch, S36–S63). Design: `docs/builder-spec.md`. Release 1 is done (package 1.0.0, H20 merged in #73) and archived in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
-- **Current milestone:** **M13 Groundwork** (S36–S37) is done: S36 merged (#74), S37 on branch `s37-analytics-privacy`.
-- **Next session:** **S59** (Phones, accessibility, e2e suite; S58 Style guide and print is done on branch `s58-style-guide`). T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open).
+- **Current milestone:** **M17 Guided builder v1.** S36 to S60 are merged (#99); what is left is S61, T1, S62 and S63.
+- **Next session:** **S61** (fix B01, B02 and B06, and prepare patch 1.0.1). It does not wait for T1. T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open).
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
-- **Dark mode** (R26, R27, R29 and the rest of R28, handed over in D-103) is now Release 3 (D-118, D-145).
+- **After Release 2:** Release 3 is planned (D-165 to D-174): `docs/PLAN-release-3.md`, `docs/release-3-spec.md`, `docs/release-3-runbook.md`. It starts with S64, after S63. Sessions before S64 do not read those files. **Dark mode** (R26, R27, R29 and the rest of R28, handed over in D-103) is in its milestone M24.
 
 ## Brand (filled in S1)
 
@@ -967,6 +967,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Findings in short: B01 project file export/import has no UI although error messages point to it; B02 one colour-picker drag fills the 100-step undo history; B03 two drags of one slider are one undo step; B04 `/build` size 315 KB vs 271.8 KB, not attributed; B05 spec 4.8 still says preview after the panel (D-164).
 - Not done: a screen-reader pass, a real phone, the suite against a real deployment, T0.
 - Next: T1 (maintainer), then S61 and S62 fix B01–B05 and the T1 findings.
+
+### Release 3 plan — 2026-12-16
+
+- Docs only, on branch `release-3-plan`; no code changed. Start and end times not recorded.
+- Done: `docs/PLAN-release-3.md` (S64 to S139 with prompts, gates, releases), `docs/release-3-spec.md` (design), `docs/release-3-runbook.md` (how the maintainer executes it), `docs/evidence/release-3-trial/` (what was tried, versions, working code, a dark role map). B06 and B07 added to the Builder review register.
+- Decisions: D-165 to D-174.
+- Gotchas: (1) B06 is in the published 1.0.0: fields on inverse and brand Sections show white text on white. (2) `@lit/react` drops props from the server's HTML, with no error, unless `globalThis.litSsrReactEnabled` is set. (3) npm adds a trusted publisher only to a package that already exists, so the two new packages need one manual publish each.
+- Not tried yet: Firefox, Safari itself, a screen reader, Nuxt, Vue and Angular with the new elements. S75 covers them.
+- Next: S61.
 
 ## Retro (Release 1)
 

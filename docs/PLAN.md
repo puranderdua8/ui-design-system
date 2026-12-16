@@ -334,6 +334,10 @@ Archived the Release 1 plan, wrote this file, `builder-spec.md`, D-104 to D-145 
 **Prompt:**
 
 > S61 (S62). Fix the critical and serious findings of the S60 register and the T1 findings, most severe first. Each fix has a test where one is possible. Set each row to fixed (with evidence), accepted (with a D-number) or parked. If critical or serious rows remain after S62, write the next fix session into this file instead of launching.
+>
+> S61 starts with B01, B02 and B06, and does not wait for T1. B06 is a bug in the published package, so S61 also prepares patch 1.0.1 (CHANGELOG and version).
+
+**You do:** after S61, release 1.0.1.
 
 **Launch gate:** no open critical or serious finding from S60 or T1.
 
@@ -362,8 +366,10 @@ The order of M18 to M21 is decided after launch by what T1 and the analytics sho
 
 ## After Release 2
 
-| Release | Adds                                                                                                                              |
-| ------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| 3       | Dark mode per theme (`mode: dark` sources, a mode toggle, the Builder's reserved mode slot); R26 to R29 from the Release 1 review |
-| 4       | Textarea, Switch, Dialog, Toast, Tooltip; component style choices; "developer mode" (full type control)                           |
-| 5       | Navigation (Navbar, Breadcrumb, Pagination)                                                                                       |
+Release 3 is planned: web components for every framework, dark mode, about 45 new component families, real motion and templates. It starts with S64, when S63 is done.
+
+- [`PLAN-release-3.md`](PLAN-release-3.md): milestones, gates and one prompt per session (S64 to S139). It becomes this file in S64.
+- [`release-3-spec.md`](release-3-spec.md): the design.
+- [`release-3-runbook.md`](release-3-runbook.md): how to execute it, step by step, for the maintainer.
+
+It replaces the earlier outline of Releases 3 (dark mode), 4 (more components) and 5 (navigation), and takes over the gallery from M21. The Studio rebuild, extra fonts and teaching aids (M18 to M20) are parked (D-165).
