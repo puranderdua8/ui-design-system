@@ -61,6 +61,52 @@ test.describe("keyboard operation", () => {
     await expect(trigger).toBeFocused();
   });
 
+  test("Slider moves with arrow keys and jumps with Home and End", async ({
+    page,
+  }) => {
+    const thumb = page.getByRole("slider", { name: "Text size" });
+    await thumb.focus();
+    await expect(thumb).toHaveAttribute("aria-valuenow", "16");
+    await expect(thumb).toHaveAttribute("aria-valuetext", "16 pixels");
+    await page.keyboard.press("ArrowRight");
+    await expect(thumb).toHaveAttribute("aria-valuenow", "17");
+    await page.keyboard.press("End");
+    await expect(thumb).toHaveAttribute("aria-valuenow", "24");
+    await page.keyboard.press("Home");
+    await expect(thumb).toHaveAttribute("aria-valuenow", "12");
+    await expect(
+      page.getByRole("slider", { name: "Lowest price" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("slider", { name: "Highest price" }),
+    ).toBeVisible();
+  });
+
+  test("RadioCard is chosen by clicking anywhere on the card", async ({
+    page,
+  }) => {
+    const crisp = page.getByRole("radio", { name: "Crisp" });
+    await expect(crisp).toBeChecked();
+    await page.getByRole("radio", { name: "Warm" }).click();
+    await expect(page.getByRole("radio", { name: "Warm" })).toBeChecked();
+    await expect(crisp).not.toBeChecked();
+  });
+
+  test("ToggleGroup keeps one pressed, or several", async ({ page }) => {
+    const left = page.getByRole("radio", { name: "Left" });
+    await expect(left).toBeChecked();
+    await page.getByRole("radio", { name: "Right" }).click();
+    await expect(page.getByRole("radio", { name: "Right" })).toBeChecked();
+    await expect(left).not.toBeChecked();
+
+    const bold = page.getByRole("button", { name: "Bold" });
+    const italic = page.getByRole("button", { name: "Italic" });
+    await expect(bold).toHaveAttribute("aria-pressed", "true");
+    await italic.click();
+    await expect(italic).toHaveAttribute("aria-pressed", "true");
+    await expect(bold).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("Select closes with Escape", async ({ page }) => {
     const trigger = page.getByRole("combobox", { name: "Produce" });
     await trigger.focus();
@@ -135,7 +181,10 @@ test.describe("validation form", () => {
     await page.getByRole("button", { name: "Sign up" }).click();
 
     await expect(page.locator("form").getByRole("alert")).toHaveCount(0);
-    await expect(page.getByRole("status")).toContainText("Thanks");
+    // A Slider's value is an <output> (role status), so pick the form's message.
+    await expect(
+      page.getByRole("status").filter({ hasText: "Thanks" }),
+    ).toBeVisible();
   });
 
   test("the form is axe clean with errors showing", async ({ page }) => {

@@ -93,6 +93,13 @@ const actions: CategoryContent = {
         "asChild merges the link styles onto next/link, so navigation stays client-side.",
       demo: "actions/link-next",
     },
+    {
+      title: "AlertDialog",
+      purpose: "Asks for a decision before something is changed or lost.",
+      description:
+        "Focus moves to Cancel and returns to the trigger on close. A click outside does not dismiss it; Escape or Cancel does. Name the confirm button for what it does.",
+      demo: "actions/alert-dialog",
+    },
   ],
 };
 
@@ -129,6 +136,29 @@ const forms: CategoryContent = {
         "Built on Radix Select. The list takes a container, so it can render inside a themed scope.",
       demo: "forms/select-states",
       fill: true,
+    },
+    {
+      title: "Slider",
+      purpose: "A handle to drag, for a value that sits on a scale.",
+      description:
+        "Arrow keys move one step, Page Up and Page Down ten, Home and End jump to the ends. aria-valuetext says the value in words, and a range slider names each handle.",
+      demo: "forms/slider",
+      fill: true,
+    },
+    {
+      title: "RadioCard",
+      purpose: "A picture choice where the whole card is the target.",
+      description:
+        "A radio with a label, a line of help and a picture. The chosen card has a heavier border and a check mark, so the state is not colour alone.",
+      demo: "forms/radio-card",
+      fill: true,
+    },
+    {
+      title: "ToggleGroup",
+      purpose: "A row of buttons that switch options on and off.",
+      description:
+        "type single keeps one pressed at a time; type multiple lets several be pressed. Arrow keys move between items.",
+      demo: "forms/toggle-group",
     },
     {
       title: "Form with validation",

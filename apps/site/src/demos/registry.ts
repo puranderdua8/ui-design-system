@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { Demo as AlertDialogDemo } from "@/demos/actions/alert-dialog";
 import { Demo as ButtonAsLink } from "@/demos/actions/button-as-link";
 import { Demo as ButtonDisabled } from "@/demos/actions/button-disabled";
 import { Demo as ButtonVariants } from "@/demos/actions/button-variants";
@@ -14,9 +15,12 @@ import { Demo as CardRaised } from "@/demos/display/card-raised";
 import { Demo as TabsDemo } from "@/demos/display/tabs";
 import { Demo as CheckboxStates } from "@/demos/forms/checkbox-states";
 import { Demo as InputStates } from "@/demos/forms/input-states";
+import { Demo as RadioCardDemo } from "@/demos/forms/radio-card";
 import { Demo as RadioGroupDemo } from "@/demos/forms/radio-group";
 import { Demo as SelectStates } from "@/demos/forms/select-states";
 import { Demo as SignupForm } from "@/demos/forms/signup-form";
+import { Demo as SliderDemo } from "@/demos/forms/slider";
+import { Demo as ToggleGroupDemo } from "@/demos/forms/toggle-group";
 import { Demo as ClusterDemo } from "@/demos/layout/cluster";
 import { Demo as ContainerDemo } from "@/demos/layout/container";
 import { Demo as GridDemo } from "@/demos/layout/grid";
@@ -44,10 +48,14 @@ export const demos = {
   "actions/link-standalone": LinkStandalone,
   "actions/link-external": LinkExternal,
   "actions/link-next": LinkNext,
+  "actions/alert-dialog": AlertDialogDemo,
   "forms/input-states": InputStates,
   "forms/checkbox-states": CheckboxStates,
   "forms/radio-group": RadioGroupDemo,
   "forms/select-states": SelectStates,
+  "forms/slider": SliderDemo,
+  "forms/radio-card": RadioCardDemo,
+  "forms/toggle-group": ToggleGroupDemo,
   "forms/signup-form": SignupForm,
   "display/card-grid": CardGrid,
   "display/card-raised": CardRaised,

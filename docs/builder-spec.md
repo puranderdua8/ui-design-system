@@ -113,7 +113,7 @@ Header at launch: **Build · Components · About**, and "Showing examples in: [M
 - **Each open step has the same anatomy:** a plain question, one sentence on what the decision is, one on where it shows up, the choices, an optional "Fine-tune", and a "Why it matters" line shown beside or below, never over the controls.
 - **Buttons say where they go:** "Next: Typography", not "Next". "Use it" is always available in the top bar.
 - **Top bar:** project name (rename in place), view switch `Guided | Studio`, Undo / Redo, "Try another combination", a status pill ("Readable" / "2 things to fix"), "Use it".
-- **Wide container:** panel on the left, preview pinned on the right, each scrolling on its own. **Narrow container / phone:** preview pinned on top (collapsible), the same list below.
+- **Wide container:** panel on the left, preview pinned on the right, each scrolling on its own. **Narrow container / phone:** preview pinned on top (collapsible, "Hide the preview"), the same list below. In both layouts the preview comes first in the page and the skip link goes to the steps (4.8).
 - The parts of the preview that the open step affects are outlined.
 - Returning visitors land on their last project with the step they left open.
 
@@ -157,7 +157,7 @@ Today's four panels are hosted at `/build/studio` unchanged from launch, so expe
 ### 4.8 Preview
 
 - Tabs: **Landing page · Sign-up form · Settings screen · Article · All components**, built only from package components. Width switch Phone / Tablet / Desktop (works because package layout follows the container).
-- **Accessibility rules for the preview:** it is one labelled region placed after the panel in DOM order; a skip link passes it; examples contain no `main`, `nav` or `header` landmarks and their headings start below the tool's; example links and forms never navigate or submit.
+- **Accessibility rules for the preview:** it is one labelled region placed first in the page, so the reading order matches the phone layout (D-164, the one exception to D-064); a skip link, "Skip to the steps", goes past it to the panel; examples contain no `main`, `nav` or `header` landmarks and their headings start below the tool's; example links and forms never navigate or submit.
 - A slot for Light / Dark is reserved, hidden until Release 3.
 
 ### 4.9 Projects, undo and sharing
