@@ -3,7 +3,7 @@ import { controlSizeClasses } from "@/lib/control";
 
 // Plain module, no "use client": Server Components can call this (D-065, H3).
 export const selectTriggerVariants = cva(
-  "flex w-full min-w-0 items-center justify-between gap-ds-gap-xs ds-border bg-ds-input font-ds-body text-ds-text rounded-ds-control whitespace-nowrap ds-transition ds-focus-ring " +
+  "flex w-full min-w-0 items-center justify-between gap-ds-gap-xs ds-field-roles ds-border bg-ds-input font-ds-body text-ds-text rounded-ds-control whitespace-nowrap ds-transition ds-focus-ring " +
     "border-ds-input-border hover:border-ds-input-border-hover " +
     "data-[placeholder]:text-ds-placeholder " +
     "aria-invalid:enabled:border-ds-danger-border " +

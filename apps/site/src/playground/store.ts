@@ -67,15 +67,38 @@ const onStorage = (event: StorageEvent) => {
   store.reload();
 };
 
+/**
+ * A gesture is over: the next change in the same group is a new undo step (B02, B03).
+ * Pointer up ends a mouse or touch drag, key up ends a key press or a held key, blur
+ * ends a drag that was cut short, and `change` ends a colour picker (its dialog closes
+ * without a pointer event reaching the page).
+ */
+const endGroup = (): void => store.endGroup();
+const gestureEnds = [
+  "pointerup",
+  "pointercancel",
+  "keyup",
+  "focusout",
+  "change",
+];
+
 let subscribers = 0;
 export const subscribe = (listener: () => void): (() => void) => {
-  if (subscribers === 0) window.addEventListener("storage", onStorage);
+  if (subscribers === 0) {
+    window.addEventListener("storage", onStorage);
+    for (const type of gestureEnds)
+      window.addEventListener(type, endGroup, true);
+  }
   subscribers += 1;
   const unsubscribe = store.subscribe(listener);
   return () => {
     unsubscribe();
     subscribers -= 1;
-    if (subscribers === 0) window.removeEventListener("storage", onStorage);
+    if (subscribers === 0) {
+      window.removeEventListener("storage", onStorage);
+      for (const type of gestureEnds)
+        window.removeEventListener(type, endGroup, true);
+    }
   };
 };
 

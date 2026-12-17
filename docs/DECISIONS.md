@@ -1003,3 +1003,9 @@ Working rules for Release 3: a rewritten `docs/HANDOFF.md` of at most 40 lines r
 Release 2 is finished and launched (S61, T1, S62, S63) before S64 starts. Until then `docs/PLAN.md` stays the Release 2 plan (D-054) and sessions do not read the Release 3 files.
 
 **Why:** three sessions and one test round are left, and the Builder is still hidden from everyone.
+
+### D-175
+
+Patch 1.0.1 fixes B06 (field text white on white inside an inverse, brand or gradient surface) with two recipes in `theme.css`, `.ds-field-roles` and `.ds-field-primary`, not with a new token. A field keeps its light fill, so it hands text, muted text and control border (and, for a checked mark on the fill, the primary action colour) back to the `on-raised` roles, which are already checked. The focus ring is not handed back, because it sits outside the field on the tone surface. The contrast matrix gains eight pairs on `input.bg` (`text.primary`, `text.muted`, `border.control`, `action.primary.bg` and their `on-raised` forms). S70 replaces this with an `input.fg` role (the register row for B06 says so).
+
+**Why:** a new themeable token needs a default alias (D-095) and is public API, which a patch must not add (`docs/versioning.md`). The `on-raised` roles are the base look and every theme already defines them. Checkbox, Slider and a pressed ToggleGroup item were checked and read on every tone, so they are unchanged.

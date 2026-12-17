@@ -456,6 +456,8 @@ export const builderContent = {
     play: "Play",
     rename: "Rename",
     duplicate: "Duplicate",
+    /** Saves the design system as a file on this device (project file). */
+    saveFile: "Save file",
     delete: "Delete",
     keepIt: "Keep it",
     cancel: "Cancel",
@@ -515,6 +517,12 @@ export const builderContent = {
       renameLabel: "New name",
       deleteConfirm: "Delete it",
       list: "Your projects",
+      /** The file picker: opens a project file saved with "Save file". */
+      openFileLabel: "Open a project file",
+      openFileHint:
+        "Choose a file you saved with Save file. It is added to your list. Nothing you have is replaced.",
+      /** `{name}` is the name of the design system that was added. */
+      fileAdded: "Added {name} to your list.",
     },
     /** The "Showing examples in" group that lists your projects. */
     examplesGroup: "Your design systems",
@@ -627,7 +635,7 @@ export const builderContent = {
     linkCopyFailed:
       "Your browser would not copy it. Select the link and copy it yourself.",
     linkTooBig:
-      "This design system is too big for a link. Download your project file instead.",
+      "This design system is too big for a link. Use Save file instead.",
     guideTitle: "Show it",
     guideLead:
       "A page with your colours, fonts, shapes and sample parts that you can print.",
@@ -814,11 +822,11 @@ export const builderContent = {
     },
     storageBlocked: {
       message: "Your browser is not letting us save your work.",
-      fix: "Allow site data for this page, or download your project file to keep it.",
+      fix: "Allow site data for this page, or use Save file to keep it.",
     },
     storageFull: {
       message: "There is no more room to save your work on this device.",
-      fix: "Delete a project you do not need, or download your project file.",
+      fix: "Delete a project you do not need, or use Save file to keep a copy.",
     },
     linkBroken: {
       message: "This link did not open.",
@@ -826,7 +834,19 @@ export const builderContent = {
     },
     fileInvalid: {
       message: "That file is not a design system we can read.",
-      fix: "Choose a project file that you downloaded from this tool.",
+      fix: "Choose a project file that you saved with Save file.",
+    },
+    fileTooLarge: {
+      message: "That file is too big to be one of ours.",
+      fix: "Choose a project file that you saved with Save file.",
+    },
+    fileNewer: {
+      message: "That file was saved by a newer version of this tool.",
+      fix: "Reload this page to get the newest version, then open it again.",
+    },
+    fileFull: {
+      message: "There is no room in your list for another design system.",
+      fix: "Delete one you do not need, then open the file again.",
     },
     stateInvalid: {
       message: "We could not apply your choices.",
@@ -834,7 +854,7 @@ export const builderContent = {
     },
     deleteProject: {
       message: "Delete this project?",
-      fix: "You can not get it back, so download it first if you might need it.",
+      fix: "You can not get it back, so use Save file first if you might need it.",
     },
   },
 } as const;

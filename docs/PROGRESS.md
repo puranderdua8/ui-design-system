@@ -6,7 +6,7 @@
 
 - **Release:** 2, **the Builder** (D-131): the site becomes a guided, plain-language tool for building a design system. Plan: `docs/PLAN.md` (sessions specified up to launch, S36–S63). Design: `docs/builder-spec.md`. Release 1 is done (package 1.0.0, H20 merged in #73) and archived in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M17 Guided builder v1.** S36 to S60 are merged (#99); what is left is S61, T1, S62 and S63.
-- **Next session:** **S61** (fix B01, B02 and B06, and prepare patch 1.0.1). It does not wait for T1. T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open).
+- **Next session:** S61 is done on branch `s61-fix-review` (B01, B02, B03, B06 fixed; patch 1.0.1 prepared, not released). Next are T1 and S62 (the rest of the register and the T1 findings). T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open).
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **After Release 2:** Release 3 is planned (D-165 to D-174): `docs/PLAN-release-3.md`, `docs/release-3-spec.md`, `docs/release-3-runbook.md`. It starts with S64, after S63. Sessions before S64 do not read those files. **Dark mode** (R26, R27, R29 and the rest of R28, handed over in D-103) is in its milestone M24.
 
@@ -114,7 +114,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S59 Phones, accessibility, e2e suite              | M17       | ◐      |
 | S60 Independent review                            | M17       | ☑      |
 | T1 Second usability round (maintainer)            | M17       | ☐      |
-| S61, S62 Fix review and T1 findings               | M17       | ☐      |
+| S61, S62 Fix review and T1 findings               | M17       | ◐ S61  |
 | S63 Product home, About and launch                | M17       | ☐      |
 
 ## Log
@@ -976,6 +976,18 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Gotchas: (1) B06 is in the published 1.0.0: fields on inverse and brand Sections show white text on white. (2) `@lit/react` drops props from the server's HTML, with no error, unless `globalThis.litSsrReactEnabled` is set. (3) npm adds a trusted publisher only to a package that already exists, so the two new packages need one manual publish each.
 - Not tried yet: Firefox, Safari itself, a screen reader, Nuxt, Vue and Angular with the new elements. S75 covers them.
 - Next: S61.
+
+### S61 — Fix review (B01, B02, B03, B06) and prepare 1.0.1 — 2026-12-17
+
+- Branch `s61-fix-review` cut from `main` (1278a58). Started 11:28, ended about 11:45 (local).
+- Done:
+  - **B06** (published 1.0.0 bug): `.ds-field-roles` and `.ds-field-primary` in `theme.css`, used by Input, Select, RadioCard, ToggleGroup items and the radio dot; eight field pairs added to `contrast-pairs.json` (all four themes pass); rendered test in `layout.spec.ts` on canvas, inverse, brand and gradient (field text was 1:1 before the fix, checked by reverting). Checkbox, Slider and a pressed ToggleGroup item checked, unchanged. `packages/ui` is 1.0.1 and CHANGELOG has the entry. **Not tagged, not published.**
+  - **B02, B03**: `endGroup()` (history, projects store, `store.ts`; listeners on pointer-up, pointer-cancel, key-up, focus-out and `change`); the colour picker passes a group (`colour-brand`, `colour-highlight`); the text size slider in Typography passes `fine-tune-typeScale`. Also fixed: leaving the colour field, or pressing Undo, re-committed the same colour as a new step.
+  - **B01**: "Save file" on every row of the chooser and in Use it, "Open a project file" in the chooser (adds a new project, never overwrites; size cap before reading; too-large, newer, not-a-project and list-full messages). Strings that said "download your project file" now say "Save file".
+  - Tests: unit (history, store, file name), `build-undo-file.spec.ts` (B01, B02, B03, text size), `layout.spec.ts` (B06).
+- Decisions: D-175.
+- Gotchas: (1) the site reads the pairs file from the pinned npm package (1.0.0), so `engine.test.ts` compared 206 pairs with the repo's 214; `scripts/contrast.mjs` now accepts `CONTRAST_PAIRS_FILE` and the test gives it the package's copy. (2) The site stays pinned to 1.0.0 until you publish 1.0.1; then a session pins it (see below). (3) Playwright `fill` on the colour field gave two undo steps before the blur fix, which is how the blur bug was found.
+- Next, you: merge the PR, then release 1.0.1 as in `docs/releasing.md` (tag `v1.0.1` from `main`, approve `npm-publish`). Then the site pin moves to 1.0.1 and the site is redeployed (first thing in S62, or a one-line PR). T1, then S62: B04, B05, B07 and the T1 findings.
 
 ## Retro (Release 1)
 

@@ -5,6 +5,7 @@ import {
   canRedo,
   canUndo,
   createHistory,
+  endGroup as endHistoryGroup,
   record,
   redo as redoHistory,
   undo as undoHistory,
@@ -191,6 +192,18 @@ export const createProjectsStore = (
       const history = record(historyFor(), next, group);
       histories.set(project.id, history);
       commit(withProjectState(ensure(), project.id, history.present));
+    },
+
+    /**
+     * The gesture is over (pointer up, key up, blur, `change`): the next change in the
+     * same group is a new undo step. Does not notify; nothing visible changes.
+     */
+    endGroup: (): void => {
+      if (!data) return;
+      const project = currentProject(data);
+      const existing = histories.get(project.id);
+      if (existing?.group !== undefined)
+        histories.set(project.id, endHistoryGroup(existing));
     },
 
     undo: (): void => {

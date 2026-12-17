@@ -246,6 +246,7 @@ export const TypographyStep = ({ state, vars }: TypographyStepProps) => {
                     typeScale:
                       next === undefined || next === 1 ? undefined : next,
                   }),
+                  "fine-tune-typeScale",
                 )
               }
               formatValue={(value) => `${Math.round(value * 100)}%`}

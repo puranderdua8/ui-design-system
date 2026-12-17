@@ -12,7 +12,8 @@ export type History = {
   /**
    * Set while one gesture (a slider drag) is in progress. A change with the same
    * `group` replaces the present instead of adding a step, so the whole drag is one
-   * undo. Any undo, redo or change without a group ends it.
+   * undo. Any undo, redo or change without a group ends it, and so does `endGroup`
+   * (the gesture's pointer-up, key-up, blur or `change`), so two drags are two steps.
    */
   group?: string;
 };
@@ -37,6 +38,16 @@ export const record = (
     present: next,
     future: [],
     ...(group !== undefined ? { group } : {}),
+  };
+};
+
+/** Ends the open group: the next change with the same `group` starts a new step. */
+export const endGroup = (history: History): History => {
+  if (history.group === undefined) return history;
+  return {
+    past: history.past,
+    present: history.present,
+    future: history.future,
   };
 };
 
