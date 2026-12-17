@@ -6,7 +6,7 @@
 
 - **Release:** 2, **the Builder** (D-131): the site becomes a guided, plain-language tool for building a design system. Plan: `docs/PLAN.md` (sessions specified up to launch, S36–S63). Design: `docs/builder-spec.md`. Release 1 is done (package 1.0.0, H20 merged in #73) and archived in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M17 Guided builder v1.** S36 to S60 are merged (#99); what is left is S61, T1, S62 and S63.
-- **Next session:** S61 is done on branch `s61-fix-review` (B01, B02, B03, B06 fixed; patch 1.0.1 prepared, not released). Next are T1 and S62 (the rest of the register and the T1 findings). T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open).
+- **Next session:** S62 has fixed what it could without T1: the register (`docs/audits/2026-11-18-builder-review.md`) has no open row (B01 to B03, B05 to B07 fixed, B04 accepted in D-176). The T1 findings are not in yet (`docs/research/` has no T1 file), so S62's T1 half is still to do after T1 runs. T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open). Then S63.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **After Release 2:** Release 3 is planned (D-165 to D-174): `docs/PLAN-release-3.md`, `docs/release-3-spec.md`, `docs/release-3-runbook.md`. It starts with S64, after S63. Sessions before S64 do not read those files. **Dark mode** (R26, R27, R29 and the rest of R28, handed over in D-103) is in its milestone M24.
 
@@ -85,37 +85,37 @@ S12: Storybook and release docs are done; the optional Penpot board was not made
 
 Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
-| Session                                           | Milestone | Status |
-| ------------------------------------------------- | --------- | ------ |
-| S36 Release 2 kickoff                             | M13       | ☑      |
-| S37 Analytics and privacy note                    | M13       | ☑      |
-| S38 Playground quick wins                         | M14       | ☑      |
-| S39 Export quick win                              | M14       | ☑      |
-| S40 Components quick wins                         | M14       | ☑      |
-| T0 First usability round (maintainer)             | M14       | ☐      |
-| S41 RadioCard and Slider                          | M15       | ☑      |
-| S42 ToggleGroup and AlertDialog                   | M15       | ☑      |
-| S43 1.0.0 release prep                            | M15       | ☑      |
-| S44 Content file and plain-language rules         | M16       | ☑      |
-| S45 State v2, projects and history                | M16       | ☑      |
-| S46 Presets, three questions and shuffle          | M16       | ☑      |
-| S47 Explain and fix                               | M16       | ☑      |
-| S48 Value grammar, share link, project file       | M16       | ☑      |
-| S49 CSS-variables and DTCG-file formats           | M16       | ☑      |
-| S50 Site on 1.0.0, neutral chrome, examples scope | M17       | ☑      |
-| S51 Builder shell                                 | M17       | ☑      |
-| S52 Preview pages                                 | M17       | ☑      |
-| S53 Start and Colour                              | M17       | ☑      |
-| S54 Typography                                    | M17       | ☑      |
-| S55 Shape, Spacing, Depth and motion, shuffle     | M17       | ☑      |
-| S56 Check                                         | M17       | ☑      |
-| S57 Use it and the shared view                    | M17       | ☑      |
-| S58 Style guide and print                         | M17       | ☑      |
-| S59 Phones, accessibility, e2e suite              | M17       | ◐      |
-| S60 Independent review                            | M17       | ☑      |
-| T1 Second usability round (maintainer)            | M17       | ☐      |
-| S61, S62 Fix review and T1 findings               | M17       | ◐ S61  |
-| S63 Product home, About and launch                | M17       | ☐      |
+| Session                                           | Milestone | Status                                        |
+| ------------------------------------------------- | --------- | --------------------------------------------- |
+| S36 Release 2 kickoff                             | M13       | ☑                                             |
+| S37 Analytics and privacy note                    | M13       | ☑                                             |
+| S38 Playground quick wins                         | M14       | ☑                                             |
+| S39 Export quick win                              | M14       | ☑                                             |
+| S40 Components quick wins                         | M14       | ☑                                             |
+| T0 First usability round (maintainer)             | M14       | ☐                                             |
+| S41 RadioCard and Slider                          | M15       | ☑                                             |
+| S42 ToggleGroup and AlertDialog                   | M15       | ☑                                             |
+| S43 1.0.0 release prep                            | M15       | ☑                                             |
+| S44 Content file and plain-language rules         | M16       | ☑                                             |
+| S45 State v2, projects and history                | M16       | ☑                                             |
+| S46 Presets, three questions and shuffle          | M16       | ☑                                             |
+| S47 Explain and fix                               | M16       | ☑                                             |
+| S48 Value grammar, share link, project file       | M16       | ☑                                             |
+| S49 CSS-variables and DTCG-file formats           | M16       | ☑                                             |
+| S50 Site on 1.0.0, neutral chrome, examples scope | M17       | ☑                                             |
+| S51 Builder shell                                 | M17       | ☑                                             |
+| S52 Preview pages                                 | M17       | ☑                                             |
+| S53 Start and Colour                              | M17       | ☑                                             |
+| S54 Typography                                    | M17       | ☑                                             |
+| S55 Shape, Spacing, Depth and motion, shuffle     | M17       | ☑                                             |
+| S56 Check                                         | M17       | ☑                                             |
+| S57 Use it and the shared view                    | M17       | ☑                                             |
+| S58 Style guide and print                         | M17       | ☑                                             |
+| S59 Phones, accessibility, e2e suite              | M17       | ◐                                             |
+| S60 Independent review                            | M17       | ☑                                             |
+| T1 Second usability round (maintainer)            | M17       | ☐                                             |
+| S61, S62 Fix review and T1 findings               | M17       | ◐ S61, S62 (register done; T1 findings to do) |
+| S63 Product home, About and launch                | M17       | ☐                                             |
 
 ## Log
 
@@ -988,6 +988,18 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-175.
 - Gotchas: (1) the site reads the pairs file from the pinned npm package (1.0.0), so `engine.test.ts` compared 206 pairs with the repo's 214; `scripts/contrast.mjs` now accepts `CONTRAST_PAIRS_FILE` and the test gives it the package's copy. (2) The site stays pinned to 1.0.0 until you publish 1.0.1; then a session pins it (see below). (3) Playwright `fill` on the colour field gave two undo steps before the blur fix, which is how the blur bug was found.
 - Next, you: merge the PR, then release 1.0.1 as in `docs/releasing.md` (tag `v1.0.1` from `main`, approve `npm-publish`). Then the site pin moves to 1.0.1 and the site is redeployed (first thing in S62, or a one-line PR). T1, then S62: B04, B05, B07 and the T1 findings.
+
+### S62 — Fix review (B04, B05, B07) — 2026-12-17
+
+- Branch `s62-fix-review-rest` cut from `origin/main` (4886a5a, the 1.0.1 pin, #108). Ended about 14:39 (local); start not recorded.
+- Done:
+  - **B05:** spec 4.8 and 4.3 now say the preview is first in the page and the skip link goes to the steps (D-164).
+  - **B07:** gallery examples for Slider, RadioCard and ToggleGroup (Forms) and AlertDialog (Actions); the index says 25 components. New e2e: Slider keys and value text, RadioCard click, ToggleGroup single and multiple, AlertDialog (focus on Cancel, outside click ignored, Escape returns focus, axe).
+  - **B04:** measured and attributed as far as the build allows, then accepted (D-176): `/build/start` 309.4 KB gzip, `/playground` 265.4 KB, same script, same session. The `/playground` files are the site layout's (the same 18 as `/`); `/build/start` adds 8 files, 44.0 KB. Loading three steps on demand saved 3.6 KB, less than the spread between builds, so it was reverted.
+- Decisions: D-176.
+- Gotchas: (1) A Slider's value is an `<output>`, which is `role="status"`, so the signup form test now picks its message by text. (2) Slider demo is a client file (`"use client"`) because its `formatValue` is a function. (3) Firefox crashes inside axe with an alert dialog open (same as `e2e/axe.ts`), so the new AlertDialog test skips axe in Firefox. (4) Page weight varies by about 10 KB between builds of the same code, so a single figure is not a trend. (5) The remaining 44 KB are not attributed to modules (minified chunks, no analyser).
+- Not done: the T1 findings (no T1 file exists yet). Launch gate: no critical or serious row is open in the S60 register; T1 findings can still add some.
+- Next: T1 (maintainer), then the T1 findings (S62 part 2), then S63. Re-measure `/build` size at S63.
 
 ## Retro (Release 1)
 

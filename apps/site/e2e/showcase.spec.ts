@@ -83,6 +83,36 @@ test.describe("Link examples", () => {
   });
 });
 
+test.describe("AlertDialog example", () => {
+  test("opens on Cancel, ignores outside clicks, and returns focus", async ({
+    page,
+  }) => {
+    await page.goto("/components/actions");
+    await page.waitForLoadState("networkidle");
+    const trigger = page.getByRole("button", { name: "Delete project" });
+    await trigger.click();
+    const dialog = page.getByRole("alertdialog", {
+      name: "Delete this project?",
+    });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Keep it" })).toBeFocused();
+    // Radix hides the rest of the page while the dialog is open, so the skip
+    // link trips aria-hidden-focus and the dialog itself has no landmark.
+    // Firefox does not run axe here: it crashes the page (see e2e/axe.ts).
+    if (page.context().browser()?.browserType().name() !== "firefox") {
+      const results = await new AxeBuilder({ page })
+        .disableRules(["region", "aria-hidden-focus"])
+        .analyze();
+      expect(results.violations).toEqual([]);
+    }
+    await page.mouse.click(2, 2);
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+});
+
 test.describe("index and navigation", () => {
   test("every category card has a component count and no 'Coming in'", async ({
     page,
@@ -103,7 +133,7 @@ test.describe("index and navigation", () => {
       await expect(card).not.toContainText("Coming in");
       await expect(card).toContainText(/\d+ components/);
     }
-    await expect(page.getByText("21 components in")).toBeVisible();
+    await expect(page.getByText("25 components in")).toBeVisible();
   });
 
   test("the current page is marked in the header", async ({ page }) => {
