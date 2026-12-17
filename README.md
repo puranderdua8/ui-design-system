@@ -67,7 +67,9 @@ Release 1, done ([plan](docs/plans/release-1.md)):
 
 Releases went out as npm minors 0.2.0 → 0.9.0; 0.7.0 added the Corporate, Nature and Quirky themes, 0.8.0 the accent colour role and 0.9.0 the hardening with its breaking changes. 1.0.0 removes the names 0.9.0 deprecated and is the first stable release (see the [CHANGELOG](CHANGELOG.md), the [migration guide](docs/migration-0.8-to-1.0.md) and [CONTRIBUTING](CONTRIBUTING.md)). The playground is site-only.
 
-Release 2, in progress ([plan](docs/PLAN.md), [design](docs/builder-spec.md)): **the Builder**. The site becomes a guided, plain-language tool for building a design system: pick a look, choose colours, type, shape and spacing as named options beside a live preview of real pages, get readability problems explained and fixed, then leave with a share link, a printable style guide and one file per stack. It starts with quick wins on today's playground and component pages, and adds RadioCard, Slider, ToggleGroup and AlertDialog to package 1.0.0. Dark mode per theme follows as Release 3.
+Release 2, in progress ([plan](docs/PLAN.md), [design](docs/builder-spec.md)): **the Builder**. The site becomes a guided, plain-language tool for building a design system: pick a look, choose colours, type, shape and spacing as named options beside a live preview of real pages, get readability problems explained and fixed, then leave with a share link, a printable style guide and one file per stack. It starts with quick wins on today's playground and component pages, and adds RadioCard, Slider, ToggleGroup and AlertDialog to package 1.0.0.
+
+Release 3, planned ([plan](docs/PLAN-release-3.md), [design](docs/release-3-spec.md), [runbook](docs/release-3-runbook.md)): **elements for every framework**. The components become web components that work in React, Vue, Angular and plain HTML, styled with plain CSS, with dark mode, density, real motion, about 45 new component families and seven page templates. `@puranderdua/ui` 1.x keeps working unchanged until 2.0.0.
 
 ## Develop
 

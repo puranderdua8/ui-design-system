@@ -937,3 +937,69 @@ The style guide and print (S58, spec 4.6 item 2). **Page:** `/build/guide` (`com
 Phones, accessibility and the e2e suite (S59, spec 4.3, 4.11 and 5.4). **Order (a deliberate exception to D-064, chosen by the maintainer):** in the Guided panel the preview is now first in the page and the steps follow it, so a phone shows the preview pinned on top and the list below and a screen reader reads what the eye sees. Wide (from 56rem of container width) the two sit in two grid columns, steps on the left and the preview on the right, placed by grid line; this is the one place the visual order differs from the page order in wide view, and the two columns are independent regions with their own landmark names. The skip link at the top now says "Skip to the steps" and goes to `#steps`. **Phone:** the preview bar is sticky on top, capped at 40% of the screen height, and has a button that folds it away (`aria-expanded`, text from the content file). The page's `scroll-padding-top` follows the bar's height, so a control that gets focus is never scrolled under it (2.4.11). **Suite:** `build.spec.ts` is the Builder's spec (steps, shell, projects, phone layout, 320px and 200% zoom on every Builder page including the style guide and a shared link, axe in each); `build-perf.spec.ts` measures a slider drag and a colour pick from the pointer or input event to the second animation frame after the preview changes, asserts the median against the 200 ms budget and reports the worst, and records `/build/start`'s first-load JavaScript (gzip). `playground.spec.ts` stays, because `/playground` is still a live route until the launch session; it is removed with the route. Firefox runs everything except axe on Builder pages (`e2e/axe.ts`, unchanged). No screenshot suite (D-102, D-145).
 
 **Why:** a pinned preview that comes after a long list cannot sit on top of it, and reordering with CSS is what D-064 exists to prevent; moving the preview first fixes both with one exception that is easy to test. A median guards the budget without failing on a busy machine.
+
+## Release 3: elements for every framework (2026-12-16)
+
+D-166, D-167, D-168, D-170 and D-174 are the maintainer's choices. The others are the planning session's recommendations; merging the pull request that adds them accepts them. The design is `docs/release-3-spec.md`.
+
+### D-165
+
+Release 3 is "elements for every framework": dark mode, density, motion, about 45 new component families, seven templates, an AI layer and the move to web components, in milestones M23 to M34 (S64 to S139). It replaces the outlined Releases 3, 4 and 5 (D-118 keeps its order: dark mode still comes after the Builder). The gallery (M21) moves into M33; the Studio rebuild, extra fonts and teaching aids (M18 to M20) are parked.
+
+**Why:** dark mode, new components and navigation all change the same tokens and the same package; one plan avoids building about 45 components in React first and again as elements later.
+
+### D-166
+
+Components become framework-neutral web components built with Lit, reusable in React, Vue, Angular or plain HTML. The move is gradual: new components are born as elements, the 25 existing ones are ported afterwards, and each component changes once. This supersedes "React 19 only" for new components and D-049's shadcn adoption for them; both still hold for existing components until M31.
+
+**Why (the maintainer):** one set of components for every app, whatever its framework.
+
+### D-167
+
+Elements import their stylesheets with the browser's own CSS module imports (`with { type: "css" }`). Safari is covered without changing the source: the npm build inlines the CSS, the script-tag route loads `es-module-shims` only where the import fails, a small helper covers stylesheets loaded on demand. Tailwind stays out of `packages/elements` and becomes optional in `ui` 2.0.0. The site's own pages use `.module.css` files.
+
+**Why:** plain CSS works in every framework, and a shadow root already keeps it private. Safari Technology Preview 255 has the import, so the cover is temporary.
+
+### D-168
+
+Shadow elements are server-rendered with Lit's server packages in production, under the seven rules of spec 2.6: client wrappers, hydration support first, the server flag, events through the wrapper, no data loading in elements, no `@lit-labs/nextjs`, exact versions behind one file. The server-rendering suite (S78) runs on every change.
+
+**Why:** it passed in Chrome and WebKitGTK on the site's own versions of Next.js and React once those rules were followed, and failed without them. Lit labels the packages experimental, which is why the versions are pinned and tested.
+
+### D-169
+
+Every element is one of three kinds: style only, enhancer (wraps real HTML that stays in the page) or shadow (Lit renders private markup). Buttons, links, fields, tables and headings are never in a shadow root. Nothing that matters on first paint may depend on JavaScript.
+
+**Why:** a native form ignores a submit button inside a shadow root, label and description ids do not cross its boundary, and Lit cannot server-render light-DOM elements correctly.
+
+### D-170
+
+The core is separate from the framework layer. `@puranderdua/tokens` (themes, modes, springs) and `@puranderdua/elements` (web components) hold everything a component does and contain no framework code. A framework gets a thin wrapper package on top. **Only React is written now:** `@puranderdua/ui`, with today's names and props. Vue and Angular wrappers are added when they are needed, as their own packages, from the same manifest (spec 2.9). `check-core` fails when a core package imports a framework, and throwaway Vue and Angular wrappers in S75 and S127 prove that the core is enough.
+
+This supersedes D-004 (no separate tokens package) and amends D-055: npm is still the only channel, now with three packages. `ui` stays on 1.x until every component is ported. The ports are released only as `2.0.0-rc.*`; a `ui-1.x` branch carries fixes.
+
+**Why (the maintainer):** the core functionality must be abstracted so that Angular and Vue wrappers can be written when required, starting with React only. Maintaining wrappers nobody uses yet would cost a test run and a release each time.
+
+### D-171
+
+New overlays use the native `<dialog>` and `popover` with CSS anchor positioning, and stay in place in the DOM. `ScopedPortal` (D-091, D-098) remains for Select and AlertDialog until they are ported in M31.
+
+**Why:** Radix is React-only, and an overlay that stays in place keeps its theme, mode, density and direction with no portal.
+
+### D-172
+
+No animation library is a dependency. The system ships springs, durations and CSS scroll effects, and one worked example each for Motion and GSAP. One expressive flagship theme is added; Base, Corporate, Nature and Quirky keep their look.
+
+**Why:** scroll-driven animation now works in every major browser, and a library chosen here would be forced on every app.
+
+### D-173
+
+Working rules for Release 3: a rewritten `docs/HANDOFF.md` of at most 40 lines replaces reading PROGRESS; a few short skills, no specialist agents; a second agent only reviews, with a fresh context, once per milestone; fix sessions get a letter (`S83b`). All sessions up to S139 have a prompt from the start, which amends the rolling wave of D-142. From M26 on, the first session of each milestone checks its prompts against the decisions made since and edits the plan before any code.
+
+**Why:** the maintainer asked for exact execution steps; the kickoff check keeps late prompts from becoming false precision. Today a session reads about 50,000 tokens before it starts.
+
+### D-174
+
+Release 2 is finished and launched (S61, T1, S62, S63) before S64 starts. Until then `docs/PLAN.md` stays the Release 2 plan (D-054) and sessions do not read the Release 3 files.
+
+**Why:** three sessions and one test round are left, and the Builder is still hidden from everyone.
