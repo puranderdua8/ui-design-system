@@ -20,6 +20,7 @@ import {
   Link,
   RadioGroup,
   RadioGroupItem,
+  RadioCard,
   Section,
   Select,
   SelectContent,
@@ -35,6 +36,8 @@ import {
   TabsTrigger,
   Text,
   ThemeScope,
+  ToggleGroup,
+  ToggleGroupItem,
   type SectionTone,
 } from "../../src";
 import "./fixture.css";
@@ -360,6 +363,86 @@ const cases: Record<string, ReactNode> = {
           </Stack>
         </Section>
       ))}
+    </>
+  ),
+  // B06: every field on every tone. A field keeps its light fill, so its text,
+  // its checked mark and its boundary must read on that fill, not on the tone.
+  "field-tones": (
+    <>
+      {(["canvas", "inverse", "brand", "gradient"] as const).map((t) => {
+        const fields = (
+          <Stack gap="sm" align="start">
+            <Input
+              aria-label={`Name ${t}`}
+              defaultValue="Typed text"
+              data-testid={`finput-${t}`}
+            />
+            <Select defaultValue="a">
+              <SelectTrigger
+                aria-label={`Letter ${t}`}
+                data-testid={`fselect-${t}`}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="a">Option a</SelectItem>
+              </SelectContent>
+            </Select>
+            <ToggleGroup
+              type="single"
+              defaultValue="b"
+              aria-label={`Toggle ${t}`}
+            >
+              <ToggleGroupItem value="a" data-testid={`ftoggle-off-${t}`}>
+                Off item
+              </ToggleGroupItem>
+              <ToggleGroupItem value="b" data-testid={`ftoggle-on-${t}`}>
+                On item
+              </ToggleGroupItem>
+            </ToggleGroup>
+            <RadioGroup defaultValue="a" aria-label={`Cards ${t}`}>
+              <RadioCard
+                value="a"
+                label="Card label"
+                description="Card description"
+                data-testid={`fcard-${t}`}
+              />
+              <RadioGroupItem
+                value="b"
+                aria-label={`dot ${t}`}
+                data-testid={`fdot-off-${t}`}
+              />
+            </RadioGroup>
+            <RadioGroup defaultValue="a" aria-label={`Dot ${t}`}>
+              <RadioGroupItem
+                value="a"
+                aria-label={`checked dot ${t}`}
+                data-testid={`fdot-${t}`}
+              />
+            </RadioGroup>
+            <Checkbox
+              defaultChecked
+              aria-label={`checked ${t}`}
+              data-testid={`fcheck-${t}`}
+            />
+          </Stack>
+        );
+        return t === "gradient" ? (
+          <Banner
+            key={t}
+            tone="gradient"
+            height="tall"
+            aria-label="gradient banner"
+            data-testid="ftone-gradient"
+          >
+            {fields}
+          </Banner>
+        ) : (
+          <Section key={t} tone={t} padding="sm" data-testid={`ftone-${t}`}>
+            {fields}
+          </Section>
+        );
+      })}
     </>
   ),
   // A raised and an outline Card inside every tone (S26, D-080): the raised one

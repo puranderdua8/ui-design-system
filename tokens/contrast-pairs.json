@@ -1,5 +1,5 @@
 {
-  "description": "WCAG pairs checked for every theme by scripts/contrast.mjs. fg and bg are semantic colour tokens. min is \"text\" (4.5:1, WCAG 1.4.3) or \"ui\" (3:1, WCAG 1.4.11). Not checked on purpose: disabled.* (exempt), border.default and border.strong (decorative), overlay.scrim (has alpha). Add a pair whenever a component puts one of these colours on another. Pairs are fixed fg/bg checks (also used for the raised surface and form feedback); tone-dependent checks live in contexts and roles below.",
+  "description": "WCAG pairs checked for every theme by scripts/contrast.mjs. fg and bg are semantic colour tokens. min is \"text\" (4.5:1, WCAG 1.4.3) or \"ui\" (3:1, WCAG 1.4.11). Not checked on purpose: disabled.* (exempt), border.default and border.strong (decorative), overlay.scrim (has alpha). Add a pair whenever a component puts one of these colours on another. Pairs are fixed fg/bg checks (also used for the raised surface, form feedback and the fill of a field: .ds-field-roles and .ds-field-primary in theme.css hand a field the on-raised roles, so those are checked on input.bg here, B06);tone-dependent checks live in contexts and roles below.",
   "pairs": [
     { "fg": "text.primary", "bg": "surface.canvas", "min": "text" },
     { "fg": "text.primary", "bg": "surface.subtle", "min": "text" },
@@ -76,6 +76,15 @@
     { "fg": "input.border-hover", "bg": "surface.canvas", "min": "ui" },
     { "fg": "input.border-hover", "bg": "surface.subtle", "min": "ui" },
     { "fg": "input.placeholder", "bg": "input.bg", "min": "text" },
+    { "fg": "text.primary", "bg": "input.bg", "min": "text" },
+    { "fg": "text.muted", "bg": "input.bg", "min": "text" },
+    { "fg": "border.control", "bg": "input.bg", "min": "ui" },
+    { "fg": "action.primary.bg", "bg": "input.bg", "min": "ui" },
+
+    { "fg": "on-raised.text-primary", "bg": "input.bg", "min": "text" },
+    { "fg": "on-raised.text-muted", "bg": "input.bg", "min": "text" },
+    { "fg": "on-raised.border-control", "bg": "input.bg", "min": "ui" },
+    { "fg": "on-raised.action.primary.bg", "bg": "input.bg", "min": "ui" },
 
     { "fg": "menu.highlight-fg", "bg": "menu.highlight-bg", "min": "text" },
     { "fg": "menu.highlight-bg", "bg": "surface.raised", "min": "ui" },

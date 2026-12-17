@@ -26,6 +26,16 @@ export const writeProjectFile = (project: Pick<Project, "name" | "state">) =>
     2,
   )}\n`;
 
+/** A safe file name for a project: lower-case letters, digits and dashes. */
+export const projectFileName = (name: string): string => {
+  const slug = sanitiseName(name)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 40);
+  return `${slug || "design-system"}.design-system.json`;
+};
+
 export type ReadProjectFile =
   | { kind: "ok"; name: string; state: PlaygroundState }
   /** Written by a newer site: not read, so nothing is guessed. */

@@ -407,7 +407,15 @@ describe("contrast", () => {
         join(repo, "scripts/contrast.mjs"),
         join(packageDist, "themes/base.json"),
       ],
-      { encoding: "utf8" },
+      {
+        encoding: "utf8",
+        // The engine reads the pairs of the pinned package; give the script the same
+        // copy, so this test holds while the repo is ahead of the pin (1.0.1).
+        env: {
+          ...process.env,
+          CONTRAST_PAIRS_FILE: join(packageDist, "contrast-pairs.json"),
+        },
+      },
     );
     const expected = script
       .split("\n")

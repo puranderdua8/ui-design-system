@@ -419,6 +419,80 @@ test.describe("surface tones (F02)", () => {
     });
   }
 
+  // B06: text typed into a field was white on white inside an inverse or brand tone.
+  for (const tone of ["canvas", "inverse", "brand", "gradient"]) {
+    test(`inside ${tone}, every field reads on its own fill`, async ({
+      page,
+    }) => {
+      await open(page, "field-tones", 600);
+      const style = (id: string, prop: string, inner?: string) => {
+        const el = page.getByTestId(`${id}-${tone}`);
+        return (inner ? el.locator(inner) : el).evaluate(
+          (node, p) =>
+            getComputedStyle(node)[p as keyof CSSStyleDeclaration] as string,
+          prop,
+        );
+      };
+      const text = 4.5;
+      const ui = 3;
+
+      // Typed text, the chosen option and the unpressed item sit on the white fill.
+      for (const id of ["finput", "fselect", "ftoggle-off"]) {
+        const fill = await style(id, "backgroundColor");
+        expect(
+          contrast(await style(id, "color"), fill),
+          `${id} text on its fill in ${tone}`,
+        ).toBeGreaterThanOrEqual(text);
+      }
+
+      // A pressed item is tone-coloured: its label reads on its own fill.
+      const pressed = await style("ftoggle-on", "backgroundColor");
+      expect(
+        contrast(await style("ftoggle-on", "color"), pressed),
+        `pressed item in ${tone}`,
+      ).toBeGreaterThanOrEqual(text);
+
+      // Radio card: label, description and the selected border read on the card.
+      const card = await style("fcard", "backgroundColor");
+      expect(
+        contrast(
+          await style("fcard", "color", "[data-slot=radio-card-label]"),
+          card,
+        ),
+        `card label in ${tone}`,
+      ).toBeGreaterThanOrEqual(text);
+      expect(
+        contrast(
+          await style("fcard", "color", "[data-slot=radio-card-description]"),
+          card,
+        ),
+        `card description in ${tone}`,
+      ).toBeGreaterThanOrEqual(text);
+      expect(
+        contrast(await style("fcard", "borderTopColor"), card),
+        `selected card border in ${tone}`,
+      ).toBeGreaterThanOrEqual(ui);
+
+      // The radio dot and the checked radio border read on the white fill.
+      const dotFill = await style("fdot", "backgroundColor");
+      expect(
+        contrast(await style("fdot", "color"), dotFill),
+        `radio dot in ${tone}`,
+      ).toBeGreaterThanOrEqual(ui);
+      expect(
+        contrast(await style("fdot", "borderTopColor"), dotFill),
+        `radio border in ${tone}`,
+      ).toBeGreaterThanOrEqual(ui);
+
+      // The Checkbox was not changed: its checked mark still reads on its fill.
+      const check = await style("fcheck", "backgroundColor");
+      expect(
+        contrast(await style("fcheck", "color"), check),
+        `checked box in ${tone}`,
+      ).toBeGreaterThanOrEqual(text);
+    });
+  }
+
   test("a tone changes the roles, not only the surface", async ({ page }) => {
     await open(page, "tones", 600);
     const linkColour = (tone: string) =>

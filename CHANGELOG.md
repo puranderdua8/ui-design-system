@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1 — 2026-12-17
+
+A patch for one bug in 1.0.0. No API, token or theme change; nothing to do when upgrading.
+
+**Fixed:**
+
+- Fields were unreadable inside an `inverse`, `brand` or `gradient` surface. The tone re-points the text, muted text and control border roles to light values, but a field keeps its light fill, so text typed into an `Input` was white on white (1:1). `Input`, `Select`, `RadioCard`, `ToggleGroup` items and the `RadioGroupItem` dot and border now use the base look of those roles on their own fill, and the radio dot and the selected `RadioCard` keep the base action colour. A pressed `ToggleGroup` item, `Checkbox` and `Slider` already read on every tone and are unchanged. The focus ring still follows the surface.
+- The contrast matrix now checks text, muted text, control border and the checked colour on the field fill (`input.bg`) in every theme, which is the pair that was missing.
+
+Custom themes need no change: the fix reads the existing `on-raised` roles and adds no token.
+
 ## 1.0.0 — 2026-11-16
 
 The first stable release. It is 0.9.0 with the deprecated names removed, plus four new components; the public API is the contract in [`docs/versioning.md`](docs/versioning.md) and the upgrade steps from 0.8 are in [`docs/migration-0.8-to-1.0.md`](docs/migration-0.8-to-1.0.md).

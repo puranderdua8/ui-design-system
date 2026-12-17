@@ -22,10 +22,19 @@ import {
   Text,
 } from "@puranderdua/ui";
 import { builderContent as content } from "@/content/builder";
+import { downloadText } from "@/lib/download";
+import {
+  maxProjectFileLength,
+  projectFileName,
+  readProjectFile,
+  writeProjectFile,
+} from "@/playground/project-file";
 import { stepHref } from "@/playground/steps";
 import {
   duplicateProject,
+  getProject,
   newProject,
+  saveCopy,
   openProject,
   removeProject,
   renameProject,
@@ -125,6 +134,22 @@ const ProjectRow = ({
                 {buttons.duplicate}
                 <span className="sr-only"> {project.name}</span>
               </Button>
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  const saved = getProject(project.id);
+                  if (saved)
+                    downloadText(
+                      projectFileName(saved.name),
+                      "application/json",
+                      writeProjectFile(saved),
+                    );
+                }}
+              >
+                {buttons.saveFile}
+                <span className="sr-only"> {project.name}</span>
+              </Button>
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <Button variant="secondary" size="sm">
@@ -159,10 +184,51 @@ const ProjectRow = ({
   );
 };
 
+type FileNote = { kind: "error" | "added"; text: string };
+
+const sentence = (e: { message: string; fix: string }) =>
+  `${e.message} ${e.fix}`;
+
+/**
+ * Reads a chosen project file and adds it as a new project (B01, spec 4.9). The file is
+ * untrusted: `readProjectFile` caps its size and runs it through the value grammar. It
+ * is only ever added, never written over a project that exists.
+ */
+const openFile = async (file: File): Promise<FileNote> => {
+  // Characters are never more than bytes, and a character takes at most four bytes.
+  if (file.size > maxProjectFileLength * 4)
+    return { kind: "error", text: sentence(errors.fileTooLarge) };
+  let text: string;
+  try {
+    text = await file.text();
+  } catch {
+    return { kind: "error", text: sentence(errors.fileInvalid) };
+  }
+  const result = readProjectFile(text);
+  if (result.kind === "newer")
+    return { kind: "error", text: sentence(errors.fileNewer) };
+  if (result.kind === "invalid")
+    return {
+      kind: "error",
+      text: sentence(
+        result.reason === "too-large"
+          ? errors.fileTooLarge
+          : errors.fileInvalid,
+      ),
+    };
+  if (!saveCopy(result.name, result.state))
+    return { kind: "error", text: sentence(errors.fileFull) };
+  return {
+    kind: "added",
+    text: shell.chooser.fileAdded.replace("{name}", result.name),
+  };
+};
+
 /** `/build`: continue a project or start a new one (spec 4.2, 4.9). */
 export const ProjectChooser = () => {
   const router = useRouter();
   const { view, hydrated } = useBuilder();
+  const [fileNote, setFileNote] = useState<FileNote | null>(null);
   return (
     <main
       id="main"
@@ -210,6 +276,30 @@ export const ProjectChooser = () => {
               {shell.chooser.newProject}
             </Button>
           </div>
+          <Field
+            label={shell.chooser.openFileLabel}
+            description={shell.chooser.openFileHint}
+            error={fileNote?.kind === "error" ? fileNote.text : undefined}
+          >
+            <Input
+              type="file"
+              accept=".json,application/json"
+              data-testid="open-file"
+              onChange={async (event) => {
+                const input = event.currentTarget;
+                const file = input.files?.[0];
+                if (!file) return;
+                setFileNote(await openFile(file));
+                // Let the same file be chosen again.
+                input.value = "";
+              }}
+            />
+          </Field>
+          {fileNote?.kind === "added" ? (
+            <Text role="status" data-testid="file-added">
+              {fileNote.text}
+            </Text>
+          ) : null}
         </Stack>
       </Container>
     </main>

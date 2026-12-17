@@ -16,7 +16,13 @@ type ColourFieldProps = {
   clearLabel?: string;
   /** The sentence under the colour: is the text on it readable? */
   line: string;
-  onChange: (hex: string) => void;
+  /**
+   * `group` is set for a picker drag only, so one drag is one undo step (B02). A typed
+   * code carries none: one step each.
+   */
+  onChange: (hex: string, group?: string) => void;
+  /** Names the picker's undo group, for example `colour-brand`. */
+  group: string;
   onClear?: () => void;
   testId: string;
 };
@@ -37,6 +43,7 @@ export const ColourField = ({
   clearLabel,
   line,
   onChange,
+  group,
   onClear,
   testId,
 }: ColourFieldProps) => {
@@ -61,6 +68,9 @@ export const ColourField = ({
     const result = parseBrand(text);
     if (result.ok) {
       setError(undefined);
+      // The same colour again (leaving the field, or pressing Undo, blurs it) is not a
+      // change, so it must not add an undo step.
+      if (result.hex === committed.current) return;
       committed.current = result.hex;
       onChange(result.hex);
       return;
@@ -98,7 +108,7 @@ export const ColourField = ({
             committed.current = event.target.value;
             setDraft(event.target.value);
             setError(undefined);
-            onChange(event.target.value);
+            onChange(event.target.value, group);
           }}
         />
         {onClear && value ? (

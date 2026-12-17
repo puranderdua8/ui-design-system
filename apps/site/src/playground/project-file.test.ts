@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   maxProjectFileLength,
+  projectFileName,
   projectFileVersion,
   readProjectFile,
   writeProjectFile,
@@ -22,6 +23,18 @@ const file = (over: Record<string, unknown> = {}) =>
     state: serialiseState(state),
     ...over,
   });
+
+describe("project file name", () => {
+  it("is a safe, plain file name", () => {
+    expect(projectFileName("Acme  Site!")).toBe("acme-site.design-system.json");
+    // Slashes and dots are stripped from the name, so there is no path in it.
+    expect(projectFileName("../../etc/passwd")).toBe(
+      "etcpasswd.design-system.json",
+    );
+    expect(projectFileName("   ")).toBe("my-design-system.design-system.json");
+    expect(projectFileName("Ünïcode ☃")).toBe("n-code.design-system.json");
+  });
+});
 
 describe("project file", () => {
   it("round-trips a project", () => {

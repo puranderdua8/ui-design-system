@@ -21,6 +21,7 @@ import { fontSnippet } from "@/playground/formats/font-snippet";
 import { toCssVars } from "@/playground/formats/css-vars";
 import { toDtcgFile } from "@/playground/formats/dtcg-file";
 import { toPackageCss } from "@/playground/formats/package-css";
+import { projectFileName, writeProjectFile } from "@/playground/project-file";
 import { shareUrl } from "@/playground/share";
 import { stepHref } from "@/playground/steps";
 import type { PlaygroundState, ResolvedTheme } from "@/playground/types";
@@ -244,6 +245,19 @@ export const UseStep = ({
         <Cluster gap="sm" align="center">
           <Button size="sm" onClick={copyLink}>
             {buttons.copyLink}
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() =>
+              downloadText(
+                projectFileName(name),
+                "application/json",
+                writeProjectFile({ name, state }),
+              )
+            }
+          >
+            {buttons.saveFile}
           </Button>
           <Text variant="caption" role="status" data-testid="link-note">
             {linkNote}

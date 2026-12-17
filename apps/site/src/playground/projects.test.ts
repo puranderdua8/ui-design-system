@@ -3,6 +3,7 @@ import {
   canRedo,
   canUndo,
   createHistory,
+  endGroup,
   historyLimit,
   record,
   redo,
@@ -83,6 +84,37 @@ describe("history", () => {
     const next = record(h, withKnobs(a, { brand: "#1762b6" }), "drag-brand");
     expect(next.past).toHaveLength(2);
     expect(record(next, c).past).toHaveLength(3);
+  });
+
+  it("two drags of one slider are two steps once the group ends (B03)", () => {
+    let h = createHistory(a);
+    for (const density of [1.1, 1.2, 1.3])
+      h = record(h, withKnobs(a, { density }), "drag-density");
+    h = endGroup(h);
+    for (const density of [1.4, 1.5])
+      h = record(h, withKnobs(a, { density }), "drag-density");
+    expect(h.past).toHaveLength(2);
+    expect(undo(h).present.knobs.density).toBe(1.3);
+    expect(undo(undo(h)).present).toBe(a);
+    // Ending a group that is not open changes nothing.
+    expect(endGroup(createHistory(a))).toEqual(createHistory(a));
+  });
+
+  it("one long drag cannot fill the history and erase earlier steps (B02)", () => {
+    const store = createProjectsStore(() => fakeStorage().storage, idMaker());
+    const earlier = withKnobs(store.getSnapshot(), { density: 1.25 });
+    store.setState(earlier);
+    for (let i = 0; i < 300; i++)
+      store.setState(
+        withKnobs(earlier, { brand: "#1762b6", radiusScale: 1 + i / 1000 }),
+        "colour-brand",
+      );
+    store.endGroup();
+    store.undo();
+    // One undo took back the whole drag; the earlier step is still there.
+    expect(store.getSnapshot()).toBe(earlier);
+    store.undo();
+    expect(store.getView().canUndo).toBe(false);
   });
 
   it("keeps a bounded history", () => {

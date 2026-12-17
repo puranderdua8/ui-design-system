@@ -71,6 +71,7 @@ describe("Builder content (spec 4.10)", () => {
     const known = new Set([
       "step",
       "count",
+      "name",
       "example",
       "fg",
       "bg",

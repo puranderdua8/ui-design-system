@@ -108,7 +108,8 @@ export const StartStep = ({ state, vars }: StartStepProps) => {
         pickerLabel={text.pickerLabel}
         clearLabel={text.clearBrand}
         line={readabilityLine(vars, "brand")}
-        onChange={(hex) => setState(withBrand(state, hex))}
+        onChange={(hex, group) => setState(withBrand(state, hex), group)}
+        group="colour-brand"
         onClear={() => setState(withBrand(state, undefined))}
         testId="brand-start"
       />

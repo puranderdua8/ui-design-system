@@ -55,7 +55,8 @@ export const ColourStep = ({ state, vars }: ColourStepProps) => {
           pickerLabel={start.pickerLabel}
           clearLabel={start.clearBrand}
           line={readabilityLine(vars, "brand")}
-          onChange={(hex) => setState(withBrand(state, hex))}
+          onChange={(hex, group) => setState(withBrand(state, hex), group)}
+          group="colour-brand"
           onClear={() => setState(withBrand(state, undefined))}
           testId="brand-colour"
         />
@@ -97,7 +98,10 @@ export const ColourStep = ({ state, vars }: ColourStepProps) => {
             pickerLabel={start.pickerLabel}
             clearLabel={text.useLookHighlight}
             line={readabilityLine(vars, "highlight")}
-            onChange={(hex) => setState(withKnobs(state, { accent: hex }))}
+            onChange={(hex, group) =>
+              setState(withKnobs(state, { accent: hex }), group)
+            }
+            group="colour-highlight"
             onClear={() => setState(withKnobs(state, { accent: undefined }))}
             testId="highlight-colour"
           />

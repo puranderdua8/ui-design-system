@@ -464,6 +464,27 @@
     color: var(--ds-text-primary);
   }
 
+  /* Field roles (B06). A field keeps its own light fill (input.bg) on every tone,
+     but inside an inverse, brand or gradient tone text.primary, text.muted and
+     border.control are re-pointed to light values: white text on a white field.
+     A field therefore hands those three roles back to the base look, as raised
+     does. No new token: the values are the on-raised roles, which the contrast
+     matrix checks on input.bg. The focus ring is left alone: it sits outside the
+     field, on the tone surface. */
+  .ds-field-roles {
+    --ds-text-primary: var(--ds-on-raised-text-primary);
+    --ds-text-muted: var(--ds-on-raised-text-muted);
+    --ds-border-control: var(--ds-on-raised-border-control);
+  }
+  /* For a field that also shows a checked colour on its light fill (the radio dot,
+     the check on a radio card): the action colour is handed back too. */
+  .ds-field-primary {
+    --ds-action-primary-bg: var(--ds-on-raised-action-primary-bg);
+    --ds-action-primary-bg-hover: var(--ds-on-raised-action-primary-bg-hover);
+    --ds-action-primary-bg-active: var(--ds-on-raised-action-primary-bg-active);
+    --ds-action-primary-fg: var(--ds-on-raised-action-primary-fg);
+  }
+
   /* Print (R24). Browsers do not print backgrounds by default, so text that
      sits on a dark tone would print light grey on white. In print the dark
      tones fall back to the base roles (dark text on paper, as `unset` hands
