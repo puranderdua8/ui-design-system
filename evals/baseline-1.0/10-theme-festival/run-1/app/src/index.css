@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@puranderdua/ui/foundations.css";
+@import "@puranderdua/ui/themes/base.css";
+@import "./theme.css";
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--ds-surface-canvas);
+    color: var(--ds-text-primary);
+    font-family: var(--ds-font-family-body);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fest-float {
+    animation: fest-float 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fest-float {
+  to {
+    transform: translateY(-0.75rem) rotate(4deg);
+  }
+}

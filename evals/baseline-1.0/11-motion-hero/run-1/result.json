@@ -1,0 +1,46 @@
+{
+  "prompt": "11-motion-hero",
+  "run": 1,
+  "startedAt": "2026-12-18T15:53:12.062Z",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "ui": "1.0.1",
+  "claudeCode": "2.1.352",
+  "stopped": "success",
+  "turns": 23,
+  "seconds": 145,
+  "tokens": {
+    "input": 34,
+    "cacheWrite": 86642,
+    "cacheRead": 941956,
+    "output": 22512,
+    "total": 1051144
+  },
+  "costUsd": 0.6659516000000001,
+  "permissionDenials": 4,
+  "builds": true,
+  "typecheck": true,
+  "bundle": true,
+  "rawElements": 14,
+  "replaceableElements": 1,
+  "rawElementsByTag": {
+    "a": 1,
+    "canvas": 1,
+    "div": 11,
+    "main": 1
+  },
+  "componentsUsed": [
+    "Button",
+    "Card",
+    "CardDescription",
+    "CardHeader",
+    "CardTitle",
+    "Grid",
+    "Heading",
+    "Section",
+    "Stack",
+    "Text"
+  ],
+  "inventedProps": 0,
+  "propErrorsSeen": 0
+}

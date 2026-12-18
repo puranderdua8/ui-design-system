@@ -41,6 +41,7 @@ tokens/
   resolver.json          theme and mode manifest
   contrast-pairs.json    WCAG pairs checked per theme
 scripts/                 token build and checks, contrast, foundations build, clean install
+evals/                   eval prompts, runner and saved runs (`run.mjs` spends Claude Code usage)
 packages/ui/
   src/components/        all components
   src/lib/utils.ts       cn()

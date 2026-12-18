@@ -186,6 +186,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-178 The handoff names a `main` commit
 - D-179 Where the CLAUDE.md rules live
 - D-180 Light surfaces nested in dark tones
+- D-181 Fixed conditions for eval runs
 
 ### D-001
 
@@ -1224,3 +1225,9 @@ How spec 5.5's "the commit exists" is read (S64). The handoff's `Updated: S<n>, 
 A `canvas` or `subtle` surface nested in an `inverse`, `brand` or `gradient` one re-points the role vars to the base look through the `on-raised.*` tokens (S65, extends D-074 and D-080). The rule applies only when nested; at the top level these two tones still change no role, so a role var set higher up keeps applying. No new token. `check-tone-recipes` does not see the nested selector, so the pairs are listed as fixed pairs in `contrast-pairs.json`.
 
 **Why:** the nested surface painted a light fill and kept the light text of the dark tone around it.
+
+### D-181
+
+Eval runs (S66, spec 5.7) are compared only under the same conditions: the ones listed in `docs/evidence/release-3-s66-baseline.md` and set in `evals/run.mjs` (model `claude-sonnet-5-5`, effort `medium`, `--safe-mode`, sandboxed Bash, no web). The baseline is one run per prompt, not three (maintainer). The saved app source and counts are committed; the transcripts are not. `evals/baseline-*` is left out of ESLint and Prettier so the output stays as the run left it.
+
+**Why:** a change of model or tools moves the score more than a skill would. 36 runs cost three times the usage, and the transcripts are about 5 MB of mostly library files.

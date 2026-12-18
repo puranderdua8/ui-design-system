@@ -1,0 +1,5 @@
+@import "tailwindcss";
+@import "@puranderdua/ui/foundations.css";
+@import "@puranderdua/ui/themes/base.css";
+/* Keep Tailwind from scanning earlier build output for class names. */
+@source not "../dist";

@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@import "@puranderdua/ui/foundations.css";
+@import "@puranderdua/ui/themes/base.css";
+@import "./theme.css";
