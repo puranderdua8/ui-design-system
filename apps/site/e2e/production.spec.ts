@@ -102,7 +102,10 @@ test("sitemap.xml lists home, the index and every category", async ({
   const response = await request.get("/sitemap.xml");
   expect(response.ok()).toBe(true);
   const body = await response.text();
+  expect(body).not.toContain("/playground");
   for (const path of [
+    "/build",
+    "/build/start",
     "/components",
     "/components/typography",
     "/components/layout",
@@ -114,6 +117,40 @@ test("sitemap.xml lists home, the index and every category", async ({
     expect(body).toContain(`${path}</loc>`);
   }
   expect(body).toMatch(/<loc>https?:\/\/[^/<]+<\/loc>/);
+});
+
+test("/playground redirects permanently to the Builder", async ({
+  request,
+}) => {
+  const response = await request.get("/playground", { maxRedirects: 0 });
+  expect(response.status()).toBe(308);
+  expect(response.headers().location).toBe("/build");
+});
+
+test("the Builder is indexable; a shared design and its guide are not", async ({
+  page,
+}) => {
+  const robots = page.locator('meta[name="robots"]');
+  for (const path of ["/build", "/build/start"]) {
+    await page.goto(path);
+    await expect(robots).toHaveCount(0);
+  }
+  for (const path of ["/build/shared", "/build/guide"]) {
+    await page.goto(path);
+    await expect(robots).toHaveAttribute("content", /noindex/);
+  }
+});
+
+test("the About page has the GitHub link, opening safely in a new tab", async ({
+  page,
+}) => {
+  await page.goto("/about");
+  const link = page.getByRole("link", { name: /^Get in touch/ });
+  await expect(link).toHaveAttribute("href", "https://github.com/puranderdua8");
+  await expect(link).toHaveAttribute("target", "_blank");
+  await expect(link).toHaveAttribute("rel", /noopener/);
+  await expect(link).toHaveAttribute("rel", /noreferrer/);
+  await expect(link).toContainText("opens in a new tab");
 });
 
 test("the Open Graph image is served", async ({ request, page }) => {
@@ -133,7 +170,7 @@ test("the current page is shown visually, not only programmatically", async ({
   await page.goto("/components/layout");
   const nav = page.getByRole("navigation", { name: "Main" });
   const current = nav.getByRole("link", { name: "Components" });
-  const other = nav.getByRole("link", { name: "Home" });
+  const other = nav.getByRole("link", { name: "About" });
   await expect(current).toHaveCSS("text-decoration-line", "underline");
   await expect(other).not.toHaveCSS("text-decoration-line", "underline");
 });

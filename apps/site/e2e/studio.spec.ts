@@ -14,7 +14,7 @@ const scopeVar = (page: Page, name: string) =>
   );
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/playground");
+  await page.goto("/build/studio");
   // The controls are server-rendered: typing before hydration is lost, and the
   // state only comes from localStorage after it.
   await expect(page.locator("main")).toHaveAttribute("data-hydrated", "true");
@@ -358,11 +358,9 @@ test("export copies a file to the clipboard", async ({
   expect(JSON.parse(text).color.brand["600"].$value.hex).toBe("#1762b6");
 });
 
-test("the Playground link is in the header and marked current", async ({
-  page,
-}) => {
+test("the Build link is in the header and marked current", async ({ page }) => {
   await expect(
-    page.getByRole("link", { name: "Playground", exact: true }),
+    page.getByRole("link", { name: "Build", exact: true }),
   ).toHaveAttribute("aria-current", "page");
 });
 

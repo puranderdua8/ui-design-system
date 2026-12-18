@@ -4,7 +4,7 @@ A small, token-driven design system: **Text**, **Heading**, **Button**, **Link**
 
 - Site: https://ui-design-system-beta.vercel.app/
 - Component showcase: https://ui-design-system-beta.vercel.app/components (Typography, Layout, Forms, Actions, Display; the header switches the theme)
-- Theme playground: https://ui-design-system-beta.vercel.app/playground (knobs, per-token overrides, live contrast, export as DTCG JSON and CSS)
+- Builder: https://ui-design-system-beta.vercel.app/build (guided steps, live preview, readability checks, share link, style guide and files; Studio view at `/build/studio`)
 - Storybook: https://ui-design-system-storybook-mu.vercel.app/
 - npm package: [`@puranderdua/ui`](https://www.npmjs.com/package/@puranderdua/ui)
 
@@ -50,7 +50,7 @@ From 0.2.0, `foundations.css` carries no token values: you also import one theme
 
 Four themes ship, each a CSS file and a JSON map: `themes/base`, `themes/corporate`, `themes/nature`, `themes/quirky`. Import `foundations.css` plus **one** of them. Details, fonts and how to write your own are in [`docs/themes.md`](docs/themes.md).
 
-To make a custom theme, open the [playground](https://ui-design-system-beta.vercel.app/playground), start from a theme, adjust it and use **Export**. Put the four JSON files in `tokens/themes/<name>/`, list them under a `<name>` theme in `tokens/resolver.json`, then run `pnpm tokens:build` and `pnpm tokens:check` (completeness and contrast). `apps/site/src/playground/export.test.ts` runs exactly this round trip.
+To make a custom theme, open [Studio](https://ui-design-system-beta.vercel.app/build/studio), start from a theme, adjust it and use **Export**. Put the four JSON files in `tokens/themes/<name>/`, list them under a `<name>` theme in `tokens/resolver.json`, then run `pnpm tokens:build` and `pnpm tokens:check` (completeness and contrast). `apps/site/src/playground/export.test.ts` runs exactly this round trip.
 
 ## Tailwind setup
 
@@ -67,7 +67,7 @@ Release 1, done ([plan](docs/plans/release-1.md)):
 
 Releases went out as npm minors 0.2.0 → 0.9.0; 0.7.0 added the Corporate, Nature and Quirky themes, 0.8.0 the accent colour role and 0.9.0 the hardening with its breaking changes. 1.0.0 removes the names 0.9.0 deprecated and is the first stable release (see the [CHANGELOG](CHANGELOG.md), the [migration guide](docs/migration-0.8-to-1.0.md) and [CONTRIBUTING](CONTRIBUTING.md)). The playground is site-only.
 
-Release 2, in progress ([plan](docs/PLAN.md), [design](docs/builder-spec.md)): **the Builder**. The site becomes a guided, plain-language tool for building a design system: pick a look, choose colours, type, shape and spacing as named options beside a live preview of real pages, get readability problems explained and fixed, then leave with a share link, a printable style guide and one file per stack. It starts with quick wins on today's playground and component pages, and adds RadioCard, Slider, ToggleGroup and AlertDialog to package 1.0.0.
+Release 2 ([plan](docs/PLAN.md), [design](docs/builder-spec.md)): **the Builder**, launched at `/build`. A guided, plain-language tool for building a design system: pick a look, choose colours, type, shape and spacing as named options beside a live preview of real pages, get readability problems explained and fixed, then leave with a share link, a printable style guide and one file per stack. It added RadioCard, Slider, ToggleGroup and AlertDialog to package 1.0.0. After launch: the Studio rebuild, more export formats and a fuller component gallery.
 
 Release 3, planned ([plan](docs/PLAN-release-3.md), [design](docs/release-3-spec.md), [runbook](docs/release-3-runbook.md)): **elements for every framework**. The components become web components that work in React, Vue, Angular and plain HTML, styled with plain CSS, with dark mode, density, real motion, about 45 new component families and seven page templates. `@puranderdua/ui` 1.x keeps working unchanged until 2.0.0.
 
@@ -83,7 +83,7 @@ pnpm --filter docs storybook        # Storybook on :6006
 | -------------- | ------------------------------------------ |
 | `tokens/`      | DTCG source                                |
 | `packages/ui/` | the npm package                            |
-| `apps/site`    | portfolio site, showcase and playground    |
+| `apps/site`    | product site, Builder and showcase         |
 | `apps/docs`    | Storybook                                  |
 | `docs/`        | plan, progress, decisions, evidence, notes |
 

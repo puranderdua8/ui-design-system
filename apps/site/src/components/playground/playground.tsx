@@ -60,10 +60,10 @@ export const Playground = () => {
       className="py-ds-section-sm"
     >
       <Container size="lg">
-        <Stack gap="xl">
+        <Stack gap="lg">
           <Stack gap="sm">
             <Heading as="h1" variant="h1">
-              Playground
+              Studio
             </Heading>
             <Text variant="lead">
               Pick a starting look, change it to suit you and watch the examples

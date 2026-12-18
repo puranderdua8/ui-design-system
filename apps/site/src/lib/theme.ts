@@ -175,6 +175,13 @@ export const applyProjectLook = (
   if (remember) writeStoredTheme(look);
 };
 
+/** A look's var map with the site's fonts, loaded without applying or remembering it. */
+export const loadLook = async (name: ThemeName): Promise<Look> => {
+  if (name === "base") return { name, vars: {} };
+  const mod = await loaders[name]();
+  return { name, vars: withFonts(name, mod.default.vars) };
+};
+
 /**
  * Loads (if needed), applies and remembers a theme. Rejects if the chunk fails.
  * `remember: false` applies it without writing (used when another tab chose it).
@@ -189,11 +196,10 @@ export const activateTheme = async (
     if (remember) writeStoredTheme({ name });
     return;
   }
-  const mod = await loaders[name]();
+  const look = await loadLook(name);
   if (request !== latestRequest) return;
-  const vars = withFonts(name, mod.default.vars);
-  setLook({ name, vars });
-  if (remember) writeStoredTheme({ name, vars });
+  setLook(look);
+  if (remember) writeStoredTheme(look);
 };
 
 /** Calls `listener` when another tab changes the stored theme. Returns the unsubscribe. */

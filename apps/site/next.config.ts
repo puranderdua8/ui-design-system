@@ -62,6 +62,10 @@ const nextConfig: NextConfig = {
     },
   },
   headers: () => [{ source: "/:path*", headers: securityHeaders }],
+  // The Playground became the Builder at launch (D-120, S63).
+  redirects: () => [
+    { source: "/playground", destination: "/build", permanent: true },
+  ],
 };
 
 export default nextConfig;

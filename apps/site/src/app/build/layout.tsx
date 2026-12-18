@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { TopBar } from "@/components/build/top-bar";
 
-// The Builder is built in the open but not announced (D-143): unlinked, out of the
-// sitemap and `noindex` until launch.
+// Indexable from launch (S63). The shared view and the style guide opt out on their
+// own pages: they show one person's design.
 export const metadata: Metadata = {
-  robots: { index: false, follow: false },
+  description:
+    "Build a design system step by step: pick a look, choose colours and fonts, then share or download it.",
 };
 
 const BuildLayout = ({ children }: { children: ReactNode }) => (

@@ -271,6 +271,72 @@ const steps: Step[] = [
 export const builderContent = {
   steps,
 
+  /** The product home page (S63). No testimonial and no number we have not measured. */
+  home: {
+    title: "Make your product look like yours",
+    lead: "Choose colours, fonts and corners, and see them on real pages as you go. You leave with a design system you can share. You do not need design or code words.",
+    start: "Start building",
+    demo: {
+      title: "Try a look",
+      choose: "Choose a look",
+      sampleTitle: "Book a table",
+      sampleText: "Tell us when you would like to visit.",
+      fieldLabel: "Your name",
+      button: "Book now",
+      secondButton: "See the menu",
+      checkbox: "Email me a reminder",
+      failed: "That look did not load. Try again.",
+    },
+    how: {
+      title: "How it works",
+      steps: [
+        {
+          name: "Pick a starting look",
+          text: "Start from one of four looks, or from your own brand colour.",
+        },
+        {
+          name: "Make it yours",
+          text: "Change colours, fonts, shape and spacing by picking pictures. We tell you if text gets hard to read.",
+        },
+        {
+          name: "Take it with you",
+          text: "Share a link, print a style guide or download a file.",
+        },
+      ],
+    },
+    leave: {
+      title: "What you walk away with",
+      items: [
+        "A link that shows your design system to anyone.",
+        "A style guide you can print or save as a PDF.",
+        "A file for your designer with your colours, fonts and sizes.",
+        "A file your developer can add to any website.",
+      ],
+      note: "Ready-made buttons and forms are for products built with React.",
+    },
+    who: {
+      title: "Who it works for",
+      people: [
+        {
+          name: "Makers",
+          text: "Get a consistent look without learning design first.",
+        },
+        {
+          name: "Designers",
+          text: "Set up colours and type without writing code.",
+        },
+        {
+          name: "Marketing and brand",
+          text: "Turn your brand colour into pages that match it.",
+        },
+        {
+          name: "Developers",
+          text: "Add one file to your project and use the choices.",
+        },
+      ],
+    },
+  },
+
   /**
    * "Not sure?" on the Start step: three questions that pick a starting look and a
    * few choices, with the reason as text (spec 4.4). The reason shown is the three

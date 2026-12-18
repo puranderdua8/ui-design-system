@@ -110,7 +110,7 @@ test("a typed font is a stand-in in the preview and is written to the CSS", asyn
   );
 
   // The same project, exported: the name is in the CSS.
-  await page.goto("/playground");
+  await page.goto("/build/studio");
   await ready(page);
   await page
     .locator('[data-slot="tabs"]')

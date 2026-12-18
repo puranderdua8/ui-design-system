@@ -120,7 +120,7 @@ test.describe("showing examples in", () => {
     page,
   }) => {
     await page.goto("/");
-    const primary = page.getByRole("link", { name: /^Get in touch/ });
+    const primary = page.getByRole("link", { name: "Start building" });
     await expect(primary).toHaveCSS("background-color", "rgb(89, 89, 89)");
     await chooseTheme(page, "Nature");
     await expect(page.getByRole("combobox", { name: switcher })).toHaveValue(

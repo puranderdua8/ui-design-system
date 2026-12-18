@@ -5,9 +5,10 @@ import { siteUrl } from "@/lib/site";
 const sitemap = (): MetadataRoute.Sitemap =>
   [
     "/",
+    "/build",
+    "/build/start",
     "/components",
     ...categories.map((c) => `/components/${c.slug}`),
-    "/playground",
     "/about",
   ].map((path) => ({ url: `${siteUrl}${path === "/" ? "" : path}` }));
 

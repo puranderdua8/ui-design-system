@@ -1,6 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+import { builderContent } from "../src/content/builder";
+import { builderAxe } from "./axe";
 import { tabKey } from "./keys";
+
+const { home, steps } = builderContent;
+const looks = steps.find((step) => step.id === "start")!.groups[0]!.choices;
+
+const start = (page: Page) =>
+  page.getByRole("main").getByRole("link", { name: home.start });
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -18,19 +26,14 @@ test("has exactly one h1 and headings in order", async ({ page }) => {
   });
 });
 
-test("the call to action is a link to GitHub that opens a new tab", async ({
+test("the one primary action is reachable by keyboard and opens the Builder", async ({
   page,
   browserName,
 }) => {
-  const cta = page.getByRole("link", { name: /^Get in touch/ });
-  await expect(cta).toHaveAttribute("href", "https://github.com/puranderdua8");
-  await expect(cta).toHaveAttribute("target", "_blank");
-  const rel = (await cta.getAttribute("rel")) ?? "";
-  expect(rel).toContain("noopener");
-  expect(rel).toContain("noreferrer");
-  await expect(cta).toContainText("opens in a new tab");
+  const cta = start(page);
+  await expect(cta).toHaveAttribute("href", "/build/start");
 
-  // The skip link and the header links come first in the tab order.
+  // The skip link and the header come first in the tab order.
   for (
     let i = 0;
     i < 10 && !(await cta.evaluate((el) => el === document.activeElement));
@@ -45,6 +48,41 @@ test("the call to action is a link to GitHub that opens a new tab", async ({
   });
   expect(ring.style).not.toBe("none");
   expect(parseFloat(ring.width)).toBeGreaterThan(0);
+
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/build\/start$/);
+});
+
+test("choosing a look restyles the example and nothing else", async ({
+  page,
+}) => {
+  const demo = page.getByTestId("look-demo");
+  const primary = demo.getByRole("button", { name: home.demo.button });
+  // A choice made before hydration is lost.
+  await expect(page.locator("main [data-hydrated=true]")).toBeVisible();
+  await expect(primary).toHaveCSS("background-color", "rgb(89, 89, 89)");
+
+  await page.getByRole("radio", { name: looks[2]!.name }).click();
+  await expect(demo).toHaveAttribute("data-ds-theme", "nature");
+  await expect(primary).toHaveCSS("background-color", "rgb(47, 116, 66)");
+  await expect(
+    demo.getByRole("heading", { name: home.demo.sampleTitle }),
+  ).toHaveCSS("font-family", /Fraunces/i);
+  await expect(start(page)).toHaveCSS("background-color", "rgb(89, 89, 89)");
+  // The demo's choice is not the stored "Showing examples in" look.
+  expect(
+    await page.evaluate(() => window.localStorage.getItem("ds-theme")),
+  ).not.toContain("nature");
+
+  // With the example inside, Firefox crashes in axe, as on the Builder pages (axe.ts).
+  const results = await builderAxe(page).analyze();
+  expect(results.violations).toEqual([]);
+});
+
+test("the header leads to Build, Components and About", async ({ page }) => {
+  await expect(
+    page.getByRole("navigation", { name: "Main" }).getByRole("link"),
+  ).toHaveText(["Build", "Components", "About"]);
 });
 
 test("the page has banner, main and contentinfo landmarks", async ({
@@ -55,13 +93,6 @@ test("the page has banner, main and contentinfo landmarks", async ({
   await expect(page.getByRole("contentinfo")).toHaveCount(1);
   // The footer sits outside <main>.
   await expect(page.locator("main footer")).toHaveCount(0);
-});
-
-test("secondary button navigates to the approach section", async ({ page }) => {
-  const secondary = page.getByRole("link", { name: "Read the approach" });
-  await secondary.click();
-  await expect(page).toHaveURL(/#approach$/);
-  await expect(page.locator("#approach")).toBeInViewport();
 });
 
 test("has no axe violations", async ({ page }) => {
@@ -88,12 +119,12 @@ test("200% zoom keeps content readable", async ({ page }) => {
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
   await expect(page.locator("h1")).toBeInViewport();
   const bodyFont = await page
-    .locator("#approach p")
+    .locator("main p")
     .first()
     .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
   expect(bodyFont).toBeGreaterThanOrEqual(16);
-  const clipped = await page
-    .getByRole("link", { name: /^Get in touch/ })
-    .evaluate((el) => el.scrollWidth > el.clientWidth);
+  const clipped = await start(page).evaluate(
+    (el) => el.scrollWidth > el.clientWidth,
+  );
   expect(clipped).toBe(false);
 });
