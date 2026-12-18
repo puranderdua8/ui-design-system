@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M23 Agent workflow** (S64 to S66).
-- **Next session:** the S65 skills trial, then S66. See `docs/HANDOFF.md`.
+- **Next session:** S66. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -122,7 +122,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | Session                                                                      | Milestone | Status |
 | ---------------------------------------------------------------------------- | --------- | ------ |
 | S64 Switch to Release 3, handoff file                                        | M23       | ☑      |
-| S65 Two maintainer skills (trial of the skills still to run)                 | M23       | ☐      |
+| S65 Two maintainer skills                                                    | M23       | ☑      |
 | S66 Eval prompts and baseline                                                | M23       | ☐      |
 | S67 Defaults for new tokens                                                  | M24       | ☐      |
 | S68 Dark role map                                                            | M24       | ☐      |
@@ -1109,6 +1109,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-180.
 - Next: the trial, then S66.
 
+### S65 — Skills trial — 2026-12-18
+
+- Branch `s65b-skills-trial` cut from `main` (33599dc). Started 17:53, ended 17:56 (IST, by the machine clock and reflog), then the run was scored after the PR opened.
+- Scored (`docs/evidence/release-3-s65-skill-failures.md`): the hook test failed (two rejected commands) and both skills' line was fixed, not re-run; start time and lint passed; CHANGELOG and contrast-pair tests not exercised.
+- Done: fixed the broken `versioning.md` link in `docs/plans/release-1.md` (parking lot, S64).
+- Verified: `pnpm check` exit 0.
+- **Not exercised:** `add-component` was loaded but no step of it ran: no parking-lot item needed a change under `packages/ui`.
+- Next: S66.
+
 ## Retro (Release 1)
 
 - **Time per session:** not tracked per session. From merge times: S13–S25 and H1 on 2026-10-19 and 10-20 (thirteen sessions in about two days, the plan's 60-minute slots were not the limit); MH H1–H10 from 10-21 to 11-12 (H3–H7 within about 4 hours on 11-11); S26–S28 on 11-12 and 11-13 (18:10 to 18:42 on 11-12 for S26–S28 prep); S29–S31 on 11-13 (14:35 to 15:44); S32 on 11-14 (11:22 to 11:49), S33 12:52, A1 13:06 to 13:20, S34 14:52, S35 the same day. The maintainer: add real figures.
@@ -1167,7 +1176,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
 ## Parking lot (out of scope, later)
 
-- S64: `docs/plans/release-1.md` links to `versioning.md`, which is one folder up (broken since the file was archived).
+- ~~S64: `docs/plans/release-1.md` links to `versioning.md`, which is one folder up (broken since the file was archived).~~ Fixed in S65.
 - H18: `/` ships 195.4 KB gzip against a 174.3 KB blank page built the same way (target was within 10 KB). Investigated: about 11 KB is the `cn()` chunk (`tailwind-merge`, `clsx`, `Slot`; R02), 6.7 KB is app code, the rest Next router and small chunks. The 10 KB target needs R02 (package) first; R01 and R30 stay open until then. The category pages and `/playground` still measure larger than in the review (241.5 and 271.8 KB vs 235.4 and 264.4), cause not found (the review's scripts are not in the repo). Re-measure the Display page once the site installs 0.9.0 (video fix).
 - ~~When the site moves to 0.8.0 (S34), tighten `engine.test.ts` back to a value check.~~ Done in S34.
 
