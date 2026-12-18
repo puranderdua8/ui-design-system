@@ -6,6 +6,7 @@ import { builderContent } from "@/content/builder";
 // the URL after `#`, in the browser, so this page is the same for every visitor.
 export const metadata: Metadata = {
   title: `${builderContent.guide.title} · ${builderContent.shell.name}`,
+  robots: { index: false, follow: false },
 };
 
 const GuidePage = () => <GuideView />;

@@ -33,11 +33,8 @@ test("every step has its own URL, title, current mark and no violation", async (
     await page.goto(`/build/${step.id}`);
     await ready(page);
     await expect(page).toHaveTitle(new RegExp(`^${stepTitle(step.name)}`));
-    // `noindex` until launch, and one open step in the list.
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
-      "content",
-      /noindex/,
-    );
+    // Indexable since launch (S63), and one open step in the list.
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     const list = page.getByRole("navigation", { name: shell.stepListLabel });
     // The step rows only: the open step's own lists (Check has some) are not rows.
     await expect(list.locator(":scope > ol > li")).toHaveCount(steps.length);

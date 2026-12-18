@@ -6,6 +6,7 @@ import { builderContent } from "@/content/builder";
 // `#`, which never reaches the server, so this page is the same for every link.
 export const metadata: Metadata = {
   title: `${builderContent.shared.title} · ${builderContent.shell.name}`,
+  robots: { index: false, follow: false },
 };
 
 const SharedPage = () => <SharedView />;

@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { builderContent } from "@/content/builder";
 import { siteName } from "@/lib/site";
 
 export const alt = siteName;
@@ -20,9 +21,9 @@ const OpengraphImage = () =>
         color: "#262626",
       }}
     >
-      <div style={{ fontSize: 32, color: "#595959" }}>Design systems</div>
+      <div style={{ fontSize: 32, color: "#595959" }}>{siteName}</div>
       <div style={{ fontSize: 88, fontWeight: 700, marginTop: 16 }}>
-        Interfaces built from tokens
+        {builderContent.home.title}
       </div>
     </div>,
     size,

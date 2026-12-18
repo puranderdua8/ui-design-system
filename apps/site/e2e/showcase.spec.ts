@@ -143,7 +143,7 @@ test.describe("index and navigation", () => {
       "aria-current",
       "page",
     );
-    await expect(nav.getByRole("link", { name: "Home" })).not.toHaveAttribute(
+    await expect(nav.getByRole("link", { name: "About" })).not.toHaveAttribute(
       "aria-current",
       "page",
     );

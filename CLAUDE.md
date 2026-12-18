@@ -20,7 +20,7 @@ Four tiers, one source of truth:
 
 **Themes (D-046, D-047):** Base (default, today's grey/Inter), Corporate, Nature, Quirky. A consumer imports `foundations.css` plus **one** `themes/<name>.css`. Live switching (site, Storybook, playground) applies a theme's resolved `themes/<name>.json` var map as inline CSS vars. `tokens/resolver.json` (DTCG Resolver 2025.10 shape) lists themes and reserves a `mode` modifier for dark mode (light only for now).
 
-**Consumer:** `apps/site` (Next.js portfolio) uses the **pinned npm** package for everything. It hosts the showcase (`/components`, `/components/[category]`) and the playground (`/playground`).
+**Consumer:** `apps/site` (Next.js portfolio) uses the **pinned npm** package for everything. It hosts the product home, the Builder (`/build`, with Studio at `/build/studio`) and the showcase (`/components`, `/components/[category]`).
 
 ## Layout
 
@@ -37,7 +37,7 @@ packages/ui/
   src/lib/utils.ts          cn()
   src/styles/generated/     GENERATED — never edit by hand (themes/<name>.css|json from S14)
   src/styles/theme.css      @theme inline bridge + recipes (hand-written)
-apps/site/                  Next.js site: showcase + playground, the Builder at /build from S51 (consumer)
+apps/site/                  Next.js site: product home, Builder at /build, showcase (consumer)
 apps/docs/                  Storybook (stories per component, theme toolbar)
 docs/                       PLAN (current release), builder-spec.md (Release 2 design), PROGRESS, DECISIONS,
                             provenance/, plans/ (archive), audits/ (findings registers), evidence/,

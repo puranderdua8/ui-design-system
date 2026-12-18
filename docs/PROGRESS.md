@@ -6,7 +6,7 @@
 
 - **Release:** 2, **the Builder** (D-131): the site becomes a guided, plain-language tool for building a design system. Plan: `docs/PLAN.md` (sessions specified up to launch, S36–S63). Design: `docs/builder-spec.md`. Release 1 is done (package 1.0.0, H20 merged in #73) and archived in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M17 Guided builder v1.** S36 to S60 are merged (#99); what is left is S61, T1, S62 and S63.
-- **Next session:** S62 has fixed what it could without T1: the register (`docs/audits/2026-11-18-builder-review.md`) has no open row (B01 to B03, B05 to B07 fixed, B04 accepted in D-176). The T1 findings are not in yet (`docs/research/` has no T1 file), so S62's T1 half is still to do after T1 runs. T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open). Then S63.
+- **Next session:** S62 has fixed what it could without T1: the register (`docs/audits/2026-11-18-builder-review.md`) has no open row (B01 to B03, B05 to B07 fixed, B04 accepted in D-176). The T1 findings are not in yet (`docs/research/` has no T1 file), so S62's T1 half is still to do after T1 runs. T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open). **S63 is built** (branch `s63-product-home-launch`): the maintainer merges, deploys and runs the e2e suite against the live site. T1 has not run, so whether to launch before it is the maintainer's call.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **After Release 2:** Release 3 is planned (D-165 to D-174): `docs/PLAN-release-3.md`, `docs/release-3-spec.md`, `docs/release-3-runbook.md`. It starts with S64, after S63. Sessions before S64 do not read those files. **Dark mode** (R26, R27, R29 and the rest of R28, handed over in D-103) is in its milestone M24.
 
@@ -115,7 +115,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S60 Independent review                            | M17       | ☑                                             |
 | T1 Second usability round (maintainer)            | M17       | ☐                                             |
 | S61, S62 Fix review and T1 findings               | M17       | ◐ S61, S62 (register done; T1 findings to do) |
-| S63 Product home, About and launch                | M17       | ☐                                             |
+| S63 Product home, About and launch                | M17       | ◐ built; deploy and live e2e to do            |
 
 ## Log
 
@@ -1000,6 +1000,16 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Gotchas: (1) A Slider's value is an `<output>`, which is `role="status"`, so the signup form test now picks its message by text. (2) Slider demo is a client file (`"use client"`) because its `formatValue` is a function. (3) Firefox crashes inside axe with an alert dialog open (same as `e2e/axe.ts`), so the new AlertDialog test skips axe in Firefox. (4) Page weight varies by about 10 KB between builds of the same code, so a single figure is not a trend. (5) The remaining 44 KB are not attributed to modules (minified chunks, no analyser).
 - Not done: the T1 findings (no T1 file exists yet). Launch gate: no critical or serious row is open in the S60 register; T1 findings can still add some.
 - Next: T1 (maintainer), then the T1 findings (S62 part 2), then S63. Re-measure `/build` size at S63.
+
+### S63 — Product home, About and launch — 2026-12-18
+
+- Branch `s63-product-home-launch` cut from `origin/main` (41ee3e2, #109). About 16:15 to 16:45 (local; the start is approximate).
+- Done: product home (headline, "Start building", four-look demo, three steps, what you leave with, who it is for); portfolio text moved to `/about` beside the privacy note; nav Build, Components, About; `/build` indexable and linked; `/playground` redirects (308) to `/build`; metadata, Open Graph image, sitemap, README roadmap; Studio's heading is "Studio".
+- Checks: `pnpm check` passes (package 340, site 333, stories 125 tests; one lint warning in `split.tsx`, a file this session did not touch). Site e2e on a local `next start`, three browsers: 620 passed, 7 skipped, 0 failed. `/build/start` first load 307.5 KB gzip in 25 files (S62: 309.4 KB).
+- Decisions: D-177.
+- Gotchas: (1) After deleting a route, `apps/site/.next/types` still imports it and `typecheck` fails until that folder is removed. (2) axe crashes Firefox on the home page too, once the demo is on it, so that one scan uses `builderAxe`. (3) Studio's preview must start above the middle of a 1024×768 window (`studio.spec.ts`); it now starts at 380px, 4px to spare.
+- Not done: the deploy and the e2e run against the live site (maintainer). Launch goals are not all met: T0 and T1 have not run (goal 8), and the screen-reader script and 200% zoom parts of goal 7 are not recorded here (S59 is ◐).
+- Next, maintainer: merge, deploy, then `SITE_URL=https://ui-design-system-beta.vercel.app pnpm --filter site test:e2e`. T1 and its findings (S62 part 2) are still open.
 
 ## Retro (Release 1)
 

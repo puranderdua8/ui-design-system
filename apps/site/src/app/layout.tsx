@@ -57,7 +57,7 @@ const fontVariables = [inter, plex, fraunces, nunito, bricolage]
   .join(" ");
 
 const description =
-  "A design system portfolio, built with its own token-driven components.";
+  "Choose colours, fonts and corners, see them on real pages and leave with a design system you can share.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
