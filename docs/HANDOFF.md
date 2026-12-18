@@ -10,7 +10,7 @@ CLAUDE.md is cut down, with area rules in `packages/ui`, `tokens` and `apps/site
 ## Next
 
 S65: two maintainer skills (`add-component`, `close-session`), after one small real change made without them.
-Read: spec 5.4, the "Parking lot" section of docs/PROGRESS.md (to pick the change), then the files that change touches.
+Read: spec 5.4 (and 4.4 and 5.5, which its two skills finish on), the "Parking lot" section of docs/PROGRESS.md (to pick the change), then the files that change touches.
 S65 ends with the prompt in docs/release-3-runbook.md, step 3.
 
 ## Do not repeat
@@ -28,4 +28,4 @@ S65 ends with the prompt in docs/release-3-runbook.md, step 3.
 - `pnpm check:handoff`: 5 tests pass, handoff ok; a planted fake commit exits 1.
 - `pnpm lint` (one old warning in `split.tsx`), `pnpm knip`, `pnpm test:hooks`: pass. Full `pnpm check` left to CI.
 - CLAUDE.md, this file and S65: about 1,600 to 2,200 tokens (characters ÷ 4 and ÷ 3).
-- Not run: the fresh-session question "what is S65?" (the headless CLI's login had expired).
+- A fresh read-only agent, given only the start prompt, said what S65 is and which files it needs.
