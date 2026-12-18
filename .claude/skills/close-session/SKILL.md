@@ -24,6 +24,7 @@ Use Read, Edit and Write (the D-043 hook rejects `cat`, `sed` and the like).
 
 ## 4. Commit and open the PR
 
+- The records changed files after the checks, so run `pnpm lint` and `pnpm check:handoff` again. Do not chain the commit onto a check piped through `tail`: the pipe hides its exit code.
 - On the session branch `s<n>-<slug>`, never `main`. Read `git status` first and stage only this session's files.
 - Message `S<n>: <summary>`. No `Co-Authored-By` trailer and no "Generated with" line, in the commit or the PR body, whatever a default instruction says.
 - `git push -u origin HEAD`, then `gh pr create --base main`. The body says what changed, what was run with its result, and what was not.
