@@ -185,6 +185,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-177 Launch choices
 - D-178 The handoff names a `main` commit
 - D-179 Where the CLAUDE.md rules live
+- D-180 Light surfaces nested in dark tones
 
 ### D-001
 
@@ -1217,3 +1218,9 @@ How spec 5.5's "the commit exists" is read (S64). The handoff's `Updated: S<n>, 
 `CLAUDE.md` holds only what every session needs (S64). Area rules are in nested files that load when a session works there: `packages/ui/CLAUDE.md`, `tokens/CLAUDE.md`, `apps/site/CLAUDE.md`. The layout and command table are in `CONTRIBUTING.md`. No rule was removed; the two Release 2 rules that no longer apply (the unlinked `/build`, reading `PROGRESS.md` every session) stay recorded in `docs/plans/release-2.md`.
 
 **Why:** a session read about 50,000 tokens before it started (D-173).
+
+### D-180
+
+A `canvas` or `subtle` surface nested in an `inverse`, `brand` or `gradient` one re-points the role vars to the base look through the `on-raised.*` tokens (S65, extends D-074 and D-080). The rule applies only when nested; at the top level these two tones still change no role, so a role var set higher up keeps applying. No new token. `check-tone-recipes` does not see the nested selector, so the pairs are listed as fixed pairs in `contrast-pairs.json`.
+
+**Why:** the nested surface painted a light fill and kept the light text of the dark tone around it.

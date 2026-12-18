@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+**Fixed:**
+
+- A `canvas` or `subtle` `Section` (or `Banner`) nested inside an `inverse`, `brand` or `gradient` surface kept the outer tone's light text, links, focus ring and actions on its own light fill. It now uses the base roles. Surfaces that are not nested in a dark tone are unchanged.
+
 ## 1.0.1 — 2026-12-17
 
 A patch for one bug in 1.0.0. No API, token or theme change; nothing to do when upgrading.

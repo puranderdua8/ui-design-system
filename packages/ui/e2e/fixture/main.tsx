@@ -445,6 +445,35 @@ const cases: Record<string, ReactNode> = {
       })}
     </>
   ),
+  // A canvas or subtle Section inside a dark tone paints a light surface, so it
+  // must bring the base roles back with it.
+  "nested-tones": (
+    <>
+      {(["canvas", "inverse", "brand", "gradient"] as const).map((outer) => {
+        const inner = (["canvas", "subtle"] as const).map((tone) => (
+          <Section key={tone} tone={tone}>
+            <Text data-testid={`ntext-${tone}-${outer}`}>Body</Text>
+            <Text variant="caption" data-testid={`nmuted-${tone}-${outer}`}>
+              Muted
+            </Text>
+            <Link href="#x" data-testid={`nlink-${tone}-${outer}`}>
+              Link
+            </Link>
+            <Button data-testid={`nbutton-${tone}-${outer}`}>Act</Button>
+          </Section>
+        ));
+        return outer === "gradient" ? (
+          <Banner key={outer} tone="gradient">
+            {inner}
+          </Banner>
+        ) : (
+          <Section key={outer} tone={outer}>
+            {inner}
+          </Section>
+        );
+      })}
+    </>
+  ),
   // A raised and an outline Card inside every tone (S26, D-080): the raised one
   // restores the base roles, the outline one follows the tone around it.
   "card-tones": (
