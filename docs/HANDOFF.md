@@ -10,7 +10,7 @@ The S65 "Done when" trial of the skills has not run, so S65 is not ticked.
 ## Next
 
 S65 trial: in a fresh session, one small real change from start to PR using only the two skills.
-Read: the two skills, "Parking lot" in docs/PROGRESS.md (for the change), docs/evidence/release-3-s65-skill-failures.md (what to test).
+Read: the two skills and "Parking lot" in docs/PROGRESS.md. Afterwards, score the run with docs/evidence/release-3-s65-skill-failures.md.
 A candidate: `docs/plans/release-1.md` has a broken link to `versioning.md` (tests `close-session` only; `add-component` needs a change under packages/ui).
 Then S66: eval prompts and baseline (spec 5.7); agree the usage for the 36 runs first.
 
