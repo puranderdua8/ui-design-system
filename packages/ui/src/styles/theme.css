@@ -464,6 +464,36 @@
     color: var(--ds-text-primary);
   }
 
+  /* A canvas or subtle surface nested in a dark tone paints a light fill, so it
+     brings the base roles back, as raised does. Only when nested: at the top
+     level these tones change no role, so a role var set higher up still applies.
+     The values are the on-raised roles, checked on both surfaces in the contrast
+     matrix. */
+  :where(.ds-tone-inverse, .ds-tone-brand, .ds-tone-gradient)
+    :where(.ds-tone-canvas, .ds-tone-subtle) {
+    --ds-text-primary: var(--ds-on-raised-text-primary);
+    --ds-text-muted: var(--ds-on-raised-text-muted);
+    --ds-text-link: var(--ds-on-raised-link);
+    --ds-text-link-hover: var(--ds-on-raised-link-hover);
+    --ds-text-accent: var(--ds-on-raised-text-accent);
+    --ds-accent-border: var(--ds-on-raised-accent-border);
+    --ds-focus-ring: var(--ds-on-raised-focus-ring);
+    --ds-border-control: var(--ds-on-raised-border-control);
+    --ds-action-primary-bg: var(--ds-on-raised-action-primary-bg);
+    --ds-action-primary-bg-hover: var(--ds-on-raised-action-primary-bg-hover);
+    --ds-action-primary-bg-active: var(--ds-on-raised-action-primary-bg-active);
+    --ds-action-primary-fg: var(--ds-on-raised-action-primary-fg);
+    --ds-action-secondary-bg: var(--ds-on-raised-action-secondary-bg);
+    --ds-action-secondary-bg-hover: var(
+      --ds-on-raised-action-secondary-bg-hover
+    );
+    --ds-action-secondary-bg-active: var(
+      --ds-on-raised-action-secondary-bg-active
+    );
+    --ds-action-secondary-fg: var(--ds-on-raised-action-secondary-fg);
+    --ds-action-secondary-border: var(--ds-on-raised-action-secondary-border);
+  }
+
   /* Field roles (B06). A field keeps its own light fill (input.bg) on every tone,
      but inside an inverse, brand or gradient tone text.primary, text.muted and
      border.control are re-pointed to light values: white text on a white field.

@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M23 Agent workflow** (S64 to S66).
-- **Next session:** S65 (two maintainer skills). See `docs/HANDOFF.md`.
+- **Next session:** the S65 skills trial, then S66. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -122,7 +122,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | Session                                                                      | Milestone | Status |
 | ---------------------------------------------------------------------------- | --------- | ------ |
 | S64 Switch to Release 3, handoff file                                        | M23       | ☑      |
-| S65 Two maintainer skills                                                    | M23       | ☐      |
+| S65 Two maintainer skills (trial of the skills still to run)                 | M23       | ☐      |
 | S66 Eval prompts and baseline                                                | M23       | ☐      |
 | S67 Defaults for new tokens                                                  | M24       | ☐      |
 | S68 Dark role map                                                            | M24       | ☐      |
@@ -1100,6 +1100,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Gotchas: full git history is needed for `check-handoff` (CI and release checkouts now fetch it).
 - Next: S65.
 
+### S65 — Two maintainer skills — 2026-12-18
+
+- Branch `s65-maintainer-skills` cut from `main` (d4c5b7b). Started 17:34, ended about 17:40 (IST, by the machine clock and reflog).
+- Done: fixed the parking-lot bug "canvas and subtle do not restore base roles in a dark tone" without a skill (test first: 18 failed, then 18 passed); noted what went wrong (`docs/evidence/release-3-s65-skill-failures.md`); added `.claude/skills/add-component` and `close-session`.
+- Verified: `pnpm check` ran through its last step; the nested-tone screenshots at 375 and 1280 px, light, were looked at. Dark mode does not exist yet.
+- **Not done:** the "Done when" trial (a small change made with only the skills, in a fresh session, to PR).
+- Decisions: D-180.
+- Next: the trial, then S66.
+
 ## Retro (Release 1)
 
 - **Time per session:** not tracked per session. From merge times: S13–S25 and H1 on 2026-10-19 and 10-20 (thirteen sessions in about two days, the plan's 60-minute slots were not the limit); MH H1–H10 from 10-21 to 11-12 (H3–H7 within about 4 hours on 11-11); S26–S28 on 11-12 and 11-13 (18:10 to 18:42 on 11-12 for S26–S28 prep); S29–S31 on 11-13 (14:35 to 15:44); S32 on 11-14 (11:22 to 11:49), S33 12:52, A1 13:06 to 13:20, S34 14:52, S35 the same day. The maintainer: add real figures.
@@ -1171,5 +1180,5 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - More components: Textarea, Switch, Dialog, Toast, Tooltip, navigation.
 - ~~Playground share URL (not in Release 1, D-052).~~ In Release 2: S48 (codec) and S57 (Use it).
 - Penpot boards (Release 0 S12 optional, not done); later one board per theme.
-- ~~Tones do not nest (D-074): S26 Card needs a surface that restores the base roles inside an inverse or brand Section.~~ Done in S26 with `.ds-tone-raised` (D-080). Still true for canvas and subtle: they do not restore the base roles inside an inverse or brand Section (use a raised Card, or a Section).
+- ~~Tones do not nest (D-074): S26 Card needs a surface that restores the base roles inside an inverse or brand Section.~~ Done in S26 with `.ds-tone-raised` (D-080). Canvas and subtle restore them too since S65 (D-180).
 - Everything else found on 2026-10-20 lives in `docs/audits/2026-10-20-production-readiness.md`, not here.

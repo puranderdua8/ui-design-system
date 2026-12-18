@@ -419,6 +419,32 @@ test.describe("surface tones (F02)", () => {
     });
   }
 
+  for (const outer of ["inverse", "brand", "gradient"]) {
+    for (const tone of ["canvas", "subtle"]) {
+      test(`a ${tone} section inside ${outer} uses the base roles`, async ({
+        page,
+      }) => {
+        await open(page, "nested-tones", 600);
+        const read = (id: string, on: string, prop: string) =>
+          page
+            .getByTestId(`${id}-${tone}-${on}`)
+            .evaluate(
+              (node, p) =>
+                getComputedStyle(node)[
+                  p as keyof CSSStyleDeclaration
+                ] as string,
+              prop,
+            );
+        // The same section inside canvas is the reference.
+        for (const id of ["ntext", "nmuted", "nlink", "nbutton"])
+          for (const prop of ["color", "backgroundColor"])
+            expect(await read(id, outer, prop), `${id} ${prop}`).toBe(
+              await read(id, "canvas", prop),
+            );
+      });
+    }
+  }
+
   // B06: text typed into a field was white on white inside an inverse or brand tone.
   for (const tone of ["canvas", "inverse", "brand", "gradient"]) {
     test(`inside ${tone}, every field reads on its own fill`, async ({
