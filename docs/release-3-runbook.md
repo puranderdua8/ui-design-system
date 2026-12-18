@@ -1,6 +1,6 @@
 # Release 3 runbook: how to execute the plan
 
-For the maintainer. It says what to do, in order, from today to `ui` 2.0.0. The [plan](PLAN-release-3.md) holds the prompt for every session; the [spec](release-3-spec.md) holds the design.
+For the maintainer. It says what to do, in order, from today to `ui` 2.0.0. The [plan](PLAN.md) holds the prompt for every session; the [spec](release-3-spec.md) holds the design.
 
 ## The short version
 
@@ -12,7 +12,7 @@ For the maintainer. It says what to do, in order, from today to `ui` 2.0.0. The 
 
 ## Step 1: Finish Release 2
 
-Do these in order. The prompts are in [`PLAN.md`](PLAN.md).
+Do these in order. The prompts are in [`plans/release-2.md`](plans/release-2.md).
 
 1. **S61 now.** It fixes B01, B02 and B06 from the [review register](audits/2026-11-18-builder-review.md). It does not need T1. B06 is in the published package: text typed into a field on an inverse or brand Section is white on white. Release it as **1.0.1** straight after the merge, and let S62 pin the site to it.
 2. **Deploy, then T1:** six people on the unlinked `/build` with the [test kit](research/usability-test-kit.md). T0 has not been run; if you skip it, use T1 to also note the words people misread.
@@ -58,7 +58,7 @@ After S64, `docs/PLAN.md` is the Release 3 plan and `docs/HANDOFF.md` replaces r
 
 ## Step 4: End of a milestone
 
-1. Run the **milestone review** prompt ([plan](PLAN-release-3.md#milestone-review)) in a fresh session, before the release-prep session.
+1. Run the **milestone review** prompt ([plan](PLAN.md#milestone-review)) in a fresh session, before the release-prep session.
 2. Run the release-prep session. It fixes critical and serious findings first. If there are more than it can fix, add an `S<n>b`.
 3. Merge, then release (below).
 4. Deploy the site if it changed, and run `pnpm smoke:prod`.

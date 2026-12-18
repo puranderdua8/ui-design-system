@@ -1,6 +1,6 @@
 # Contributing to `@puranderdua/ui`
 
-This repository builds one npm package, [`@puranderdua/ui`](packages/ui): React components, a Tailwind v4 bridge and four themes, all generated from design tokens. Read this page before opening a pull request. (`CLAUDE.md` holds the same rules in a form written for AI sessions.)
+This repository builds one npm package, [`@puranderdua/ui`](packages/ui): React components, a Tailwind v4 bridge and four themes, all generated from design tokens. Read this page before opening a pull request. (`CLAUDE.md`, and the one in each of `packages/ui`, `tokens` and `apps/site`, hold the same rules in a form written for AI sessions.)
 
 ## Set up
 
@@ -11,22 +11,46 @@ pnpm install
 pnpm check          # lint, knip, tokens, typecheck, tests, build, Storybook (what CI runs)
 ```
 
-| Command                                     | What it does                                                          |
-| ------------------------------------------- | --------------------------------------------------------------------- |
-| `pnpm tokens:build`                         | Token sources (DTCG JSON) → generated CSS and JSON per theme          |
-| `pnpm tokens:check`                         | Aliases, completeness per theme, deterministic output, WCAG contrast  |
-| `pnpm --filter @puranderdua/ui test`        | Unit and accessibility tests (jsdom)                                  |
-| `pnpm --filter @puranderdua/ui test:layout` | Rendered layout and environment tests (Chromium, Firefox, WebKit)     |
-| `pnpm --filter docs storybook`              | Storybook on :6006 (props tables and usage notes on each Docs page)   |
-| `pnpm --filter docs test:stories`           | Every story as a browser test; axe violations fail                    |
-| `pnpm --filter site test:e2e`               | Playwright and axe against the site (`SITE_URL=<url>` tests a deploy) |
-| `pnpm check:rsc`                            | Packs the tarball into a fresh Next app to check the RSC boundary     |
+| Command                                       | What it does                                                          |
+| --------------------------------------------- | --------------------------------------------------------------------- |
+| `pnpm tokens:build`                           | Token sources (DTCG JSON) → generated CSS and JSON per theme          |
+| `pnpm tokens:check`                           | Aliases, completeness per theme, deterministic output, WCAG contrast  |
+| `pnpm --filter @puranderdua/ui test`          | Unit and accessibility tests (jsdom)                                  |
+| `pnpm --filter @puranderdua/ui test:layout`   | Rendered layout and environment tests (Chromium, Firefox, WebKit)     |
+| `pnpm --filter docs storybook`                | Storybook on :6006 (props tables and usage notes on each Docs page)   |
+| `pnpm --filter docs test:stories`             | Every story as a browser test; axe violations fail                    |
+| `pnpm --filter site test:e2e`                 | Playwright and axe against the site (`SITE_URL=<url>` tests a deploy) |
+| `pnpm check:rsc`                              | Packs the tarball into a fresh Next app to check the RSC boundary     |
+| `pnpm --filter @puranderdua/ui build`         | tsup → `dist`, plus foundations and theme files                       |
+| `pnpm --filter @puranderdua/ui test:coverage` | Unit tests with a coverage report (reported on CI, not enforced)      |
+| `pnpm knip`                                   | Unused files, exports and dependencies (part of `pnpm check`)         |
+| `pnpm upstream:diff`                          | Adopted shadcn files against upstream (network; before releases)      |
+| `pnpm check:handoff`                          | `docs/HANDOFF.md` is short, complete and names a real commit          |
 
 Playwright needs its browsers once: `pnpm exec playwright install chromium firefox webkit`.
 
 ## How the repo is organised
 
-Four tiers, one source of truth: **primitives** (DTCG JSON in `tokens/themes/<theme>/`), **semantics** (the role contract in `tokens/semantic/`, aliases only), **styles** (the Tailwind bridge and recipes in `packages/ui/src/styles/theme.css`) and **components** (`packages/ui/src/components/`). `apps/site` is the consumer (showcase and playground) and installs the package from npm at a pinned version. `apps/docs` is Storybook. Never edit generated files (`**/generated/**`, `dist/**`); change the source and rebuild.
+Four tiers, one source of truth: **primitives** (DTCG JSON in `tokens/themes/<theme>/`), **semantics** (the role contract in `tokens/semantic/`, aliases only), **styles** (the Tailwind bridge and recipes in `packages/ui/src/styles/theme.css`) and **components** (`packages/ui/src/components/`). `apps/site` is the consumer (product home, Builder and showcase) and installs the package from npm at a pinned version. `apps/docs` is Storybook. Never edit generated files (`**/generated/**`, `dist/**`); change the source and rebuild.
+
+```
+tokens/
+  primitives/            shared, non-themeable DTCG (breakpoints)
+  themes/<theme>/        themeable DTCG per theme
+  semantic/              role contract (aliases only)
+  resolver.json          theme and mode manifest
+  contrast-pairs.json    WCAG pairs checked per theme
+scripts/                 token build and checks, contrast, foundations build, clean install
+packages/ui/
+  src/components/        all components
+  src/lib/utils.ts       cn()
+  src/styles/theme.css   Tailwind bridge and recipes (hand-written)
+  src/styles/generated/  generated, never edited by hand
+apps/site/               Next.js site
+apps/docs/               Storybook
+docs/                    PLAN, HANDOFF, specs, PROGRESS, DECISIONS, provenance/, plans/ (archive),
+                         audits/, evidence/, research/, releasing.md, themes.md
+```
 
 ## Rules a change must follow
 
@@ -52,6 +76,7 @@ Four tiers, one source of truth: **primitives** (DTCG JSON in `tokens/themes/<th
 
 - One task per PR; run `pnpm check` and say what you ran. A known problem you cannot fix in scope goes into the open audit register (`docs/audits/`) or the parking lot in `docs/PROGRESS.md`, not into silence.
 - Record a decision that changes how the system works in `docs/DECISIONS.md` (a new D-number).
+- Each session rewrites `docs/HANDOFF.md` (`pnpm check:handoff`).
 - Commit messages are `<session>: <summary>`; the maintainer merges. Releases publish only from the `release.yml` workflow when the maintainer pushes a `v*` tag and approves the `npm-publish` deployment ([`docs/releasing.md`](docs/releasing.md)).
 
 ## Reporting a problem

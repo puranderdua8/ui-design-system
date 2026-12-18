@@ -1,14 +1,14 @@
 # Progress
 
-> AI: read this at the start of every session. Update it at the end of every session (keep entries short).
+> The archive (from S64). AI: search it, do not read it whole; `docs/HANDOFF.md` carries the current state. Add a short entry at the end of every session.
 
 ## Current state
 
-- **Release:** 2, **the Builder** (D-131): the site becomes a guided, plain-language tool for building a design system. Plan: `docs/PLAN.md` (sessions specified up to launch, S36–S63). Design: `docs/builder-spec.md`. Release 1 is done (package 1.0.0, H20 merged in #73) and archived in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
-- **Current milestone:** **M17 Guided builder v1.** S36 to S60 are merged (#99); what is left is S61, T1, S62 and S63.
-- **Next session:** S62 has fixed what it could without T1: the register (`docs/audits/2026-11-18-builder-review.md`) has no open row (B01 to B03, B05 to B07 fixed, B04 accepted in D-176). The T1 findings are not in yet (`docs/research/` has no T1 file), so S62's T1 half is still to do after T1 runs. T0, the maintainer's first usability round, is still to run; its vocabulary findings are applied to `builder.ts` when they exist (gate open). **S63 is built** (branch `s63-product-home-launch`): the maintainer merges, deploys and runs the e2e suite against the live site. T1 has not run, so whether to launch before it is the maintainer's call.
+- **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
+- **Current milestone:** **M23 Agent workflow** (S64 to S66).
+- **Next session:** S65 (two maintainer skills). See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
-- **After Release 2:** Release 3 is planned (D-165 to D-174): `docs/PLAN-release-3.md`, `docs/release-3-spec.md`, `docs/release-3-runbook.md`. It starts with S64, after S63. Sessions before S64 do not read those files. **Dark mode** (R26, R27, R29 and the rest of R28, handed over in D-103) is in its milestone M24.
+- **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
 ## Brand (filled in S1)
 
@@ -116,6 +116,87 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | T1 Second usability round (maintainer)            | M17       | ☐                                             |
 | S61, S62 Fix review and T1 findings               | M17       | ◐ S61, S62 (register done; T1 findings to do) |
 | S63 Product home, About and launch                | M17       | ◐ built; deploy and live e2e to do            |
+
+### Release 3
+
+| Session                                                                      | Milestone | Status |
+| ---------------------------------------------------------------------------- | --------- | ------ |
+| S64 Switch to Release 3, handoff file                                        | M23       | ☑      |
+| S65 Two maintainer skills                                                    | M23       | ☐      |
+| S66 Eval prompts and baseline                                                | M23       | ☐      |
+| S67 Defaults for new tokens                                                  | M24       | ☐      |
+| S68 Dark role map                                                            | M24       | ☐      |
+| S69 Theme, mode and direction as attributes                                  | M24       | ☐      |
+| S70 Colour roles and state layers                                            | M24       | ☐      |
+| S71 Springs, tempo, character                                                | M24       | ☐      |
+| S72 Sizes, corners, density, contrast                                        | M24       | ☐      |
+| S73 Flagship theme                                                           | M24       | ☐      |
+| S74 ui 1.1.0 release prep                                                    | M24       | ☐      |
+| S75 Trial and gate G1                                                        | M25       | ☐      |
+| S76 Three packages                                                           | M25       | ☐      |
+| S77 Conventions and manifest                                                 | M25       | ☐      |
+| S78 Test rig                                                                 | M25       | ☐      |
+| S79 Style-only kind                                                          | M25       | ☐      |
+| S80 Enhancer kind                                                            | M25       | ☐      |
+| S81 React wrappers, first elements release                                   | M25       | ☐      |
+| S82 Guidance for every component                                             | M26       | ☐      |
+| S83 Command line                                                             | M26       | ☐      |
+| S84 The checker                                                              | M26       | ☐      |
+| S85 Builder skills                                                           | M26       | ☐      |
+| S86 Eval runner                                                              | M26       | ☐      |
+| S87 elements 0.2.0 release prep                                              | M26       | ☐      |
+| S88 Button and IconButton                                                    | M27       | ☐      |
+| S89 Switch, Textarea, NumberStepper                                          | M27       | ☐      |
+| S90 Dialog                                                                   | M27       | ☐      |
+| S91 Popover and Menu                                                         | M27       | ☐      |
+| S92 Tooltip and Toast                                                        | M27       | ☐      |
+| S93 Combobox and CommandPalette                                              | M27       | ☐      |
+| S94 DateField and FileInput                                                  | M27       | ☐      |
+| S95 Release prep                                                             | M27       | ☐      |
+| S96 AppShell and navigation                                                  | M28       | ☐      |
+| S97 Table                                                                    | M28       | ☐      |
+| S98 List, Avatar, Badge, Separator, Kbd                                      | M28       | ☐      |
+| S99 Stat, Progress, Skeleton, EmptyState                                     | M28       | ☐      |
+| S100 Accordion, Bento, Carousel                                              | M28       | ☐      |
+| S101 Sparkline and BarList                                                   | M28       | ☐      |
+| S102 LineChart                                                               | M28       | ☐      |
+| S103 Release prep and gate G2                                                | M28       | ☐      |
+| S104 Reveal and Parallax                                                     | M29       | ☐      |
+| S105 Scene and SceneLayer                                                    | M29       | ☐      |
+| S106 TextReveal, NumberTicker, Marquee                                       | M29       | ☐      |
+| S107 Shape, LoadingIndicator, Backdrop                                       | M29       | ☐      |
+| S108 PointerField, view transitions, `add-motion`                            | M29       | ☐      |
+| S109 Performance pass and release prep                                       | M29       | ☐      |
+| S110 Message and MessageList                                                 | M30       | ☐      |
+| S111 PromptInput and ToolCall                                                | M30       | ☐      |
+| S112 Release prep                                                            | M30       | ☐      |
+| S113 Text, Heading, Container, Grid, Stack, Cluster, Section, Split, Sidebar | M31       | ☐      |
+| S114 Button, Link, Card, Banner                                              | M31       | ☐      |
+| S115 Label, Field, Fieldset, Input                                           | M31       | ☐      |
+| S116 Checkbox, RadioGroup, RadioCard                                         | M31       | ☐      |
+| S117 Select                                                                  | M31       | ☐      |
+| S118 Slider, Tabs, ToggleGroup                                               | M31       | ☐      |
+| S119 AlertDialog, ThemeScope, DirectionProvider, ScopedPortal                | M31       | ☐      |
+| S120 Release prep, gate **G3**                                               | M31       | ☐      |
+| S121 Showcase app and landing template                                       | M32       | ☐      |
+| S122 Story template                                                          | M32       | ☐      |
+| S123 Shop template                                                           | M32       | ☐      |
+| S124 Dashboard template                                                      | M32       | ☐      |
+| S125 Article and settings templates                                          | M32       | ☐      |
+| S126 Assistant template                                                      | M32       | ☐      |
+| S127 Dashboard in React, wrapper proof, release prep                         | M32       | ☐      |
+| S128 Site on the release candidate, new home                                 | M33       | ☐      |
+| S129 Gallery index                                                           | M33       | ☐      |
+| S130 Component pages                                                         | M33       | ☐      |
+| S131 Component pages                                                         | M33       | ☐      |
+| S132 Builder, dark mode                                                      | M33       | ☐      |
+| S133 Builder, motion, density, flagship                                      | M33       | ☐      |
+| S134 Builder exports                                                         | M33       | ☐      |
+| S135 Remove Radix and the Tailwind requirement                               | M34       | ☐      |
+| S136 Independent review                                                      | M34       | ☐      |
+| S137 Fixes, gate G4                                                          | M34       | ☐      |
+| S138 Fixes, gate G4                                                          | M34       | ☐      |
+| S139 Release and retrospective                                               | M34       | ☐      |
 
 ## Log
 
@@ -1011,6 +1092,14 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Not done: the deploy and the e2e run against the live site (maintainer). Launch goals are not all met: T0 and T1 have not run (goal 8), and the screen-reader script and 200% zoom parts of goal 7 are not recorded here (S59 is ◐).
 - Next, maintainer: merge, deploy, then `SITE_URL=https://ui-design-system-beta.vercel.app pnpm --filter site test:e2e`. T1 and its findings (S62 part 2) are still open.
 
+### S64 — Switch to Release 3, handoff file — 2026-12-18
+
+- Branch `s64-release-3-switch` cut from `main` (61a7014). Started 16:59, ended about 17:10 (local).
+- Done: plans moved (`docs/plans/release-2.md`, `docs/PLAN.md`) and links fixed; `docs/HANDOFF.md`, `scripts/check-handoff.mjs` with a test, in `pnpm check` and the docs-only CI job; decision index; CLAUDE.md cut, area rules in three nested files.
+- Decisions: D-178, D-179.
+- Gotchas: full git history is needed for `check-handoff` (CI and release checkouts now fetch it).
+- Next: S65.
+
 ## Retro (Release 1)
 
 - **Time per session:** not tracked per session. From merge times: S13–S25 and H1 on 2026-10-19 and 10-20 (thirteen sessions in about two days, the plan's 60-minute slots were not the limit); MH H1–H10 from 10-21 to 11-12 (H3–H7 within about 4 hours on 11-11); S26–S28 on 11-12 and 11-13 (18:10 to 18:42 on 11-12 for S26–S28 prep); S29–S31 on 11-13 (14:35 to 15:44); S32 on 11-14 (11:22 to 11:49), S33 12:52, A1 13:06 to 13:20, S34 14:52, S35 the same day. The maintainer: add real figures.
@@ -1069,6 +1158,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
 ## Parking lot (out of scope, later)
 
+- S64: `docs/plans/release-1.md` links to `versioning.md`, which is one folder up (broken since the file was archived).
 - H18: `/` ships 195.4 KB gzip against a 174.3 KB blank page built the same way (target was within 10 KB). Investigated: about 11 KB is the `cn()` chunk (`tailwind-merge`, `clsx`, `Slot`; R02), 6.7 KB is app code, the rest Next router and small chunks. The 10 KB target needs R02 (package) first; R01 and R30 stay open until then. The category pages and `/playground` still measure larger than in the review (241.5 and 271.8 KB vs 235.4 and 264.4), cause not found (the review's scripts are not in the repo). Re-measure the Display page once the site installs 0.9.0 (video fix).
 - ~~When the site moves to 0.8.0 (S34), tighten `engine.test.ts` back to a value check.~~ Done in S34.
 
