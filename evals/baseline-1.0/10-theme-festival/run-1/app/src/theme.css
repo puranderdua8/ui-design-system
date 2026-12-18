@@ -1,0 +1,65 @@
+/*
+ * Festival theme. Loaded after the base theme: it repaints the colour scales
+ * that every colour role points at, and rounds the shapes. Each step keeps
+ * roughly the lightness of the base step, so text contrast carries over.
+ */
+:root {
+  /* Lagoon teal: the main colour */
+  --ds-color-brand-50: #eefbfb;
+  --ds-color-brand-100: #d5f5f5;
+  --ds-color-brand-200: #ade9ea;
+  --ds-color-brand-300: #74d8db;
+  --ds-color-brand-400: #2fbcc3;
+  --ds-color-brand-500: #00878f;
+  --ds-color-brand-600: #006871;
+  --ds-color-brand-700: #00535b;
+  --ds-color-brand-800: #003a40;
+  --ds-color-brand-900: #002428;
+
+  /* Raspberry: highlights */
+  --ds-color-accent-50: #fff3f8;
+  --ds-color-accent-100: #ffe3ef;
+  --ds-color-accent-200: #ffc8de;
+  --ds-color-accent-300: #ff9bc2;
+  --ds-color-accent-400: #f5609b;
+  --ds-color-accent-500: #d12a71;
+  --ds-color-accent-600: #ac145a;
+  --ds-color-accent-700: #870c45;
+  --ds-color-accent-800: #620530;
+  --ds-color-accent-900: #3d001c;
+
+  /* Ink blue neutrals */
+  --ds-color-neutral-50: #eef7ff;
+  --ds-color-neutral-100: #e4ecfa;
+  --ds-color-neutral-200: #d5dded;
+  --ds-color-neutral-300: #c0c8dc;
+  --ds-color-neutral-400: #9ca5bd;
+  --ds-color-neutral-500: #6f7894;
+  --ds-color-neutral-600: #555e7b;
+  --ds-color-neutral-700: #404967;
+  --ds-color-neutral-800: #27304f;
+  --ds-color-neutral-900: #17203f;
+
+  --ds-surface-canvas: #fffaf0;
+
+  /* Decoration only, always with ink text on top */
+  --fest-sun: #ffd43b;
+  --fest-coral: #ff9a7a;
+  --fest-mint: #8ce8b8;
+  --fest-sky: #9ed8ff;
+  --fest-ink: #17203f;
+
+  --ds-radius-control: var(--ds-radius-full);
+  --ds-radius-card: 2rem;
+  --ds-border-width-default: 2px;
+  --ds-border-width-strong: 4px;
+
+  /* Rounded system fonts, so nothing is downloaded */
+  --ds-font-family-heading:
+    ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito",
+    "Segoe UI", system-ui, sans-serif;
+  --ds-font-family-body:
+    ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --ds-font-size-3xl: clamp(2.5rem, 8vw, 4.5rem);
+  --ds-font-size-2xl: clamp(2rem, 5vw, 2.75rem);
+}

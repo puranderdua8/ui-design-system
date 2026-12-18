@@ -1,0 +1,50 @@
+{
+  "prompt": "06-dashboard-support",
+  "run": 1,
+  "startedAt": "2026-12-18T13:36:16.500Z",
+  "model": "claude-sonnet-5-5",
+  "effort": "medium",
+  "ui": "1.0.1",
+  "claudeCode": "2.1.352",
+  "stopped": "success",
+  "turns": 27,
+  "seconds": 137,
+  "tokens": {
+    "input": 34,
+    "cacheWrite": 60119,
+    "cacheRead": 813762,
+    "output": 22207,
+    "total": 896122
+  },
+  "costUsd": 0.5439902000000001,
+  "permissionDenials": 3,
+  "builds": true,
+  "typecheck": true,
+  "bundle": true,
+  "rawElements": 8,
+  "replaceableElements": 0,
+  "rawElementsByTag": {
+    "div": 3,
+    "header": 1,
+    "search": 1,
+    "span": 3
+  },
+  "componentsUsed": [
+    "Button",
+    "Card",
+    "Cluster",
+    "Container",
+    "Field",
+    "Heading",
+    "Input",
+    "Select",
+    "SelectContent",
+    "SelectItem",
+    "SelectTrigger",
+    "SelectValue",
+    "Stack",
+    "Text"
+  ],
+  "inventedProps": 0,
+  "propErrorsSeen": 0
+}

@@ -1,3 +1,6 @@
+# Eval runs: transcripts are large and stay local (S66). Build logs are kept.
+evals/**/transcript.jsonl
+
 # Logs
 logs
 *.log

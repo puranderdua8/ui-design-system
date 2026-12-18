@@ -1,0 +1,65 @@
+/* Plays once, about 2.5s. Without motion the finished bouquet is shown. */
+@layer components {
+  .bouquet-confetti {
+    opacity: 0;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .bouquet-stem {
+      stroke-dasharray: 1 2;
+      animation: bouquet-grow 0.7s var(--ds-motion-easing-standard) var(--delay) both;
+    }
+    .bouquet-pop {
+      animation: bouquet-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--delay) both;
+    }
+    .bouquet-wrap {
+      animation: bouquet-rise 0.5s var(--ds-motion-easing-emphasized) both;
+    }
+    .bouquet-confetti {
+      animation: bouquet-scatter 1.3s var(--ds-motion-easing-emphasized) var(--delay) both;
+    }
+  }
+}
+
+@keyframes bouquet-grow {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bouquet-pop {
+  from {
+    transform: scale(0) rotate(-50deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes bouquet-rise {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+
+@keyframes bouquet-scatter {
+  from {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), calc(var(--dy) + 24px)) rotate(220deg);
+    opacity: 0;
+  }
+}
