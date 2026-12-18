@@ -1,6 +1,190 @@
 # Decisions log
 
-Short ADR-style log. One `### D-0NN` section per decision, newest at the bottom. Format: the decision, then `**Why:**`.
+Short ADR-style log. One `### D-0NN` section per decision, newest at the bottom. Format: the decision, then `**Why:**`. Add a line to the index for each new one.
+
+## Index
+
+Read this, then open only the sections you need. _Superseded_ means no longer in force; _amended_ means part of it changed.
+
+- D-001 One pnpm monorepo, no multi-agent scaffolding
+- D-002 Release 0 scope: Text, Heading, Button
+- D-003 DTCG JSON → Style Dictionary → `--ds-*` variables
+- D-004 One package ships `foundations.css` — _superseded by D-056 (values) and D-170 (three packages)_
+- D-005 Consumers need Tailwind v4; CSS ships as source — _amended by D-167 (optional in ui 2.0.0)_
+- D-006 Button adapted from shadcn
+- D-007 Static shadcn registry — _superseded by D-055_
+- D-008 `ds-foundations` registry file — _superseded by D-055_
+- D-009 Consumer site on Next.js and Vercel — _amended by D-055 (Button from the package)_
+- D-010 Site button click shows an alert
+- D-011 Clean-install proof is a script — _amended by D-055_
+- D-012 Branch per milestone — _superseded by D-143 and D-173 (one PR per session)_
+- D-013 Penpot is a visual reference only
+- D-014 Cut order if short on time
+- D-015 AI pushes and opens PRs; the maintainer merges, publishes, deploys
+- D-016 Primary `#595959`, font Inter
+- D-017 Token keys have no `.`
+- D-018 Control size and focus ring tokens
+- D-019 Primitives hold values; semantics only alias primitives
+- D-020 Style Dictionary v4; generated output committed
+- D-021 `tokens:check`: validate, diff, contrast
+- D-022 `allowBuilds` off for token build dependencies
+- D-023 `validate-tokens` checks alias types and value formats
+- D-024 Contrast gate includes 3:1 non-text pairs
+- D-025 Brand grey for actions, slate for text and surfaces
+- D-026 Token propagation test
+- D-027 Bridge maps semantic vars under `-ds-` names — _amended by D-059 (font families)_
+- D-028 `.ds-type-*` and `.ds-focus-ring` recipes
+- D-029 `cn` knows the `text-ds-*` sizes
+- D-030 Text and Heading classes and defaults
+- D-031 Text and Heading review — _partly superseded by D-033_
+- D-032 Each text variant carries its colour
+- D-033 React 19 only, `StrictRef` — _new elements: D-166_
+- D-034 Ref habits
+- D-035 Components are arrow-function consts
+- D-036 Button adaptation — _Slot dependency superseded by D-049, then D-093_
+- D-037 0.1.0 built with tsup
+- D-038 Registry build — _superseded by D-055_
+- D-039 No Git deploys for the registry — _superseded by D-055; generalised by D-057_
+- D-040 Site setup — _partly superseded by D-055_
+- D-041 Site e2e with Playwright and axe — _version pin superseded by D-072_
+- D-042 Storybook 10 in `apps/docs`
+- D-043 Native tools for file work
+- D-044 Release 1 scope and order
+- D-045 Showcase and playground live in the site — _playground superseded by D-120 and D-177_
+- D-046 One CSS and one JSON file per theme
+- D-047 Resolver manifest with a reserved dark mode
+- D-048 Every theme defines every themeable token — _amended by D-095_
+- D-049 Adopted shadcn components on Radix — _amended by D-093; D-166 for new components_
+- D-050 One minor per milestone — _manual publish superseded by D-069_
+- D-051 Storybook theme toolbar
+- D-052 Theme playground
+- D-053 AI drafts themes, the maintainer approves
+- D-054 `docs/PLAN.md` holds the current release
+- D-055 npm is the only channel — _amended by D-170 (three packages)_
+- D-056 No token values in `foundations.css`
+- D-057 All deploys are manual
+- D-058 Theme build pipeline
+- D-059 Token categories added in S15
+- D-060 0.2.0 package surface — _`radix-ui` umbrella superseded by D-093_
+- D-061 Layout primitives
+- D-062 Section, Split, Sidebar — _`reverse` removed by D-064_
+- D-063 Link variants and external links
+- D-064 Layout follows the container; DOM order is visual order — _Sidebar end: D-076; one exception: D-164_
+- D-065 One build entry per component keeps `"use client"`
+- D-066 Checkbox and RadioGroup
+- D-067 Select
+- D-068 Hardening milestone MH (F01–F41)
+- D-069 Releases publish from CI on a tag
+- D-070 Production-ready bar and guardrails
+- D-071 Lint and type guardrails, D-043 hook
+- D-072 CI, supply chain and release workflow
+- D-073 Client files export components only; runners pinned
+- D-074 Surface tones re-map roles
+- D-075 Layer tokens and `ThemeScope` portals — _portal target superseded by D-091 and D-098_
+- D-076 Container-first grid, 24px targets, `Fieldset`
+- D-077 Story a11y is a test
+- D-078 0.5.0 release prep
+- D-079 Site CSP and production readiness
+- D-080 Card, Tabs, raised tone — _tab colours amended by D-084_
+- D-081 Banner, gradient tone, scrim check
+- D-082 Theme direction — _item 3 superseded by D-084_
+- D-083 Playground engine — _accent note superseded by D-084_
+- D-084 Accent role
+- D-085 Playground UI — _header link superseded by D-177_
+- D-086 Playground export; Release 1 is 0.8.0
+- D-087 Release 1 review before more work
+- D-088 MH2 1.0.0 hardening
+- D-089 Prop renames for 1.0.0
+- D-090 DTCG 2025.10 object form
+- D-091 Overlays portal to `body` through `ScopedPortal` — _new overlays: D-171_
+- D-092 Theme CSS has a mode selector
+- D-093 Individual Radix packages
+- D-094 Production deploys stay manual
+- D-095 New themeable tokens need a default alias
+- D-096 `docs/versioning.md` is the public-API contract
+- D-097 A `Field`'s id wins
+- D-098 How `ScopedPortal` works; `DirectionProvider`
+- D-099 `Grid` wrapper and public style exports
+- D-100 H17: tokens, print, mode selector
+- D-101 H17b: DTCG 2025.10 output unchanged
+- D-102 Environment tests; no screenshot suite
+- D-103 1.0.0 shape and accepted findings
+- D-104 Builder audience: the least technical person wins
+- D-105 Tokens work anywhere; components stay React — _superseded by D-166 and D-170_
+- D-106 No invented user evidence
+- D-107 Product-first home
+- D-108 Guided and Studio views
+- D-109 Release 2 covers look and feel only
+- D-110 Three ways to start
+- D-111 Preview shows real pages
+- D-112 Hand-off: link, style guide, DTCG file
+- D-113 One install file per stack
+- D-114 Named projects in the browser
+- D-115 Contrast failures explained and fixable
+- D-116 Component gallery after launch — _moved into M33 by D-165_
+- D-117 Teaching aids
+- D-118 Dark mode after the Builder — _now Release 3 (D-165)_
+- D-119 Only four new package controls — _superseded by D-165 for Release 3_
+- D-120 The Builder at `/build`
+- D-121 Guided uses picture choices
+- D-122 Curated fonts and "my own font"
+- D-123 Launch export formats
+- D-124 Google Fonts served through our site — _parked by D-165_
+- D-125 Brand-first step order
+- D-126 Guided works on phones
+- D-127 Success: usability rounds and cookieless analytics
+- D-128 Tool chrome is neutral
+- D-129 Release 2 order of work
+- D-130 The maintainer moderates test rounds
+- D-131 Release 2 is the Builder
+- D-132 Product name stays
+- D-133 British spelling in the UI
+- D-134 Vercel Web Analytics, hash removed
+- D-135 Props table from a generated JSON
+- D-136 Colour step asks three things
+- D-137 Typography step: pairing and size
+- D-138 Preview example pages
+- D-139 One-line credit in exports
+- D-140 Build Guided in full before testing
+- D-141 Quick wins first
+- D-142 Release 2 documents; rolling wave — _amended by D-173_
+- D-143 Release 2 working rules — _superseded by D-173_
+- D-144 Untrusted input passes a value grammar
+- D-145 S36 corrections
+- D-146 RadioCard is our own component
+- D-147 ToggleGroup and AlertDialog
+- D-148 The four controls ship in 1.0.0
+- D-149 Builder copy in one tested content file
+- D-150 State v2, projects, history
+- D-151 Presets, questions, shuffle
+- D-152 Explain and fix
+- D-153 Value grammar, share link, project file
+- D-154 CSS-variables and DTCG-file formats
+- D-155 Neutral chrome and examples scope
+- D-156 Builder shell
+- D-157 Preview pages
+- D-158 Start and Colour steps
+- D-159 Typography step
+- D-160 Shape, Spacing, Depth, shuffle
+- D-161 Check step
+- D-162 Use it and shared view
+- D-163 Style guide and print
+- D-164 Phone layout; preview first in the DOM
+- D-165 Release 3: elements for every framework
+- D-166 Components become Lit web components
+- D-167 CSS module imports; Tailwind out of `elements`
+- D-168 Server rendering with Lit's server packages
+- D-169 Three kinds of element
+- D-170 `tokens`, `elements`, `ui`: core without framework code
+- D-171 New overlays use `<dialog>` and `popover`
+- D-172 No animation library; a flagship theme
+- D-173 Release 3 working rules
+- D-174 Release 2 finishes before S64
+- D-175 1.0.1 field text fix — _S70 replaces it_
+- D-176 `/build` size accepted
+- D-177 Launch choices
+- D-178 The handoff names a `main` commit
+- D-179 Where the CLAUDE.md rules live
 
 ### D-001
 
@@ -1021,3 +1205,15 @@ The size of `/build` is accepted as it is (register row B04). Measured in S62 wi
 Launch choices (S63) that the spec does not settle. (1) The header nav is Build, Components, About, and the site name beside it is the link home; "Home" is no longer a nav item. (2) `/build`, its steps and Studio are indexable; `/build/shared` and `/build/guide` stay `noindex`, because they show one person's design. The sitemap lists `/build` and `/build/start` only, since the steps are one tool. (3) `/playground` answers 308 from `next.config.ts`; its page is deleted, and its browser tests run on `/build/studio`, whose heading is now "Studio". (4) The home page's look demo is local state: it loads a look with `loadLook` and never changes the stored "Showing examples in" choice. Its words are in the content file (`home`), so the plain-language tests cover them.
 
 **Why:** the plan names the three nav items and the redirect, and these are the smallest choices that keep a way home, keep other people's designs out of search, and keep one control from silently changing another.
+
+### D-178
+
+How spec 5.5's "the commit exists" is read (S64). The handoff's `Updated: S<n>, commit <sha>` names the commit on `main` that the session's branch started from, and `check-handoff` requires that commit to be an ancestor of `HEAD`. The CI and release checkouts that run the check fetch full history, and the docs-only CI job runs `pnpm check:handoff` too.
+
+**Why:** the maintainer squash-merges, so a commit made on the session branch does not survive on `main`; naming it would break `pnpm check` after the merge. A shallow clone has no ancestors to check against.
+
+### D-179
+
+`CLAUDE.md` holds only what every session needs (S64). Area rules are in nested files that load when a session works there: `packages/ui/CLAUDE.md`, `tokens/CLAUDE.md`, `apps/site/CLAUDE.md`. The layout and command table are in `CONTRIBUTING.md`. No rule was removed; the two Release 2 rules that no longer apply (the unlinked `/build`, reading `PROGRESS.md` every session) stay recorded in `docs/plans/release-2.md`.
+
+**Why:** a session read about 50,000 tokens before it started (D-173).

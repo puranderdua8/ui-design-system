@@ -1,6 +1,6 @@
 # Release 3 spec: elements for every framework
 
-The design behind [`PLAN-release-3.md`](PLAN-release-3.md). Session prompts name the sections to read; nobody needs to read the whole file. Decisions are D-165 to D-174. The reader-friendly version of this plan, with diagrams, is the [plan document](https://claude.ai/artifact/46uXVzSr5fV1XqEsdNczU9); **from the day this file is merged, this file wins** when the two disagree.
+The design behind [`PLAN.md`](PLAN.md). Session prompts name the sections to read; nobody needs to read the whole file. Decisions are D-165 to D-174. The reader-friendly version of this plan, with diagrams, is the [plan document](https://claude.ai/artifact/46uXVzSr5fV1XqEsdNczU9); **from the day this file is merged, this file wins** when the two disagree.
 
 ## 1. Outcome
 

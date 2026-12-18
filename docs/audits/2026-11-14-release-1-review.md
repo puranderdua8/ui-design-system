@@ -1,6 +1,6 @@
 # Release 1 review — 2026-11-14
 
-An independent review of the whole repository after Release 1 (`@puranderdua/ui@0.8.0`, site with showcase, themes and playground), held to a **semver 1.0.0** bar for **outside consumers** on React 19 + Tailwind v4 (D-087). Review only: nothing is fixed here. The plan and the session prompts (R1–R6) are in [`docs/PLAN.md`](../PLAN.md#mr-release-1-review-100-readiness).
+An independent review of the whole repository after Release 1 (`@puranderdua/ui@0.8.0`, site with showcase, themes and playground), held to a **semver 1.0.0** bar for **outside consumers** on React 19 + Tailwind v4 (D-087). Review only: nothing is fixed here. The plan and the session prompts (R1–R6) are in [`docs/PLAN.md`](../plans/release-1.md#mr-release-1-review-100-readiness).
 
 **How to use this register:** each R-session adds its findings with evidence. A suspicion goes under "Leads" until it is checked; R6 empties that list. After the maintainer approves the hardening milestone proposed at the end, its sessions set each row's status to `fixed in <session>` (or `accepted` with a D-number), as in the [2026-10-20 audit](2026-10-20-production-readiness.md).
 

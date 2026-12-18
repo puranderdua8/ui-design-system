@@ -1,6 +1,6 @@
 # Builder spec (Release 2)
 
-What the Builder is, why it exists and how it is built. Approved by the maintainer on 2026-11-16 after a site walkthrough, a 38-decision interview and a critical review (section 9). The delivery plan with session prompts is [`PLAN.md`](PLAN.md).
+What the Builder is, why it exists and how it is built. Approved by the maintainer on 2026-11-16 after a site walkthrough, a 38-decision interview and a critical review (section 9). The delivery plan with session prompts is [`plans/release-2.md`](plans/release-2.md).
 
 > AI: do not read this whole file every session. Read the sections your session's prompt names.
 
@@ -257,7 +257,7 @@ The engine folder keeps its name (`src/playground`); renaming internal folders g
 
 ### 5.6 Package (`@puranderdua/ui` 1.0.0; D-148: the four components ship in the first stable release)
 
-**RadioCard** (picture choice), **Slider** (fine-tune), **ToggleGroup** (preview width), **AlertDialog** (confirm delete and start over). Each adapted from shadcn new-york-v4 with a provenance doc, an individual `@radix-ui/react-*` package, and the per-component checklist in `PLAN.md` (tests, axe, story, hit area, string props, contrast matrix for any new role with a default alias, D-095). Meta files (`./meta/components.json`, `./meta/tokens.json`) ship in a later minor, when the gallery and inspect need them.
+**RadioCard** (picture choice), **Slider** (fine-tune), **ToggleGroup** (preview width), **AlertDialog** (confirm delete and start over). Each adapted from shadcn new-york-v4 with a provenance doc, an individual `@radix-ui/react-*` package, and the per-component checklist in `plans/release-2.md` (tests, axe, story, hit area, string props, contrast matrix for any new role with a default alias, D-095). Meta files (`./meta/components.json`, `./meta/tokens.json`) ship in a later minor, when the gallery and inspect need them.
 
 **Dependencies to approve, each in its session:** `@radix-ui/react-slider`, `@radix-ui/react-toggle-group`, `@radix-ui/react-alert-dialog` (package); `@vercel/analytics` (site). After launch, when needed: `react-docgen-typescript` (package, dev).
 
