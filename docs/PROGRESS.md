@@ -122,7 +122,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | Session                                                                      | Milestone | Status |
 | ---------------------------------------------------------------------------- | --------- | ------ |
 | S64 Switch to Release 3, handoff file                                        | M23       | ☑      |
-| S65 Two maintainer skills (trial of the skills still to run)                 | M23       | ☐      |
+| S65 Two maintainer skills                                                    | M23       | ☑      |
 | S66 Eval prompts and baseline                                                | M23       | ☐      |
 | S67 Defaults for new tokens                                                  | M24       | ☐      |
 | S68 Dark role map                                                            | M24       | ☐      |
@@ -1111,7 +1111,8 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
 ### S65 — Skills trial — 2026-12-18
 
-- Branch `s65b-skills-trial` cut from `main` (33599dc). Started 17:53, ended 17:56 (IST, by the machine clock and reflog; scoring follows the PR).
+- Branch `s65b-skills-trial` cut from `main` (33599dc). Started 17:53, ended 17:56 (IST, by the machine clock and reflog), then the run was scored after the PR opened.
+- Scored (`docs/evidence/release-3-s65-skill-failures.md`): the hook test failed (two rejected commands) and both skills' line was fixed, not re-run; start time and lint passed; CHANGELOG and contrast-pair tests not exercised.
 - Done: fixed the broken `versioning.md` link in `docs/plans/release-1.md` (parking lot, S64).
 - Verified: `pnpm check` exit 0.
 - **Not exercised:** `add-component` was loaded but no step of it ran: no parking-lot item needed a change under `packages/ui`.

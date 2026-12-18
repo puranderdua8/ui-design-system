@@ -15,7 +15,7 @@ Custom elements are out of scope until S77 extends this skill.
 
 ## Before editing
 
-- Read, change and search files with Read, Edit, Write, Grep and Glob. The D-043 hook rejects `cat`, `sed` and the like in Bash, also inside a heredoc.
+- View files with Read and change them with Edit or Write. Search with Grep and Glob, or `rg` if the session has neither. Bash is for `pnpm`, `git`, `gh`, `node` and that `rg`: the D-043 hook rejects a whole command that holds `cat`, `sed` or `echo >`, also after `&&`, after `;` or in a heredoc.
 - Read the nearest existing component and its tests.
 
 ## Work in this order

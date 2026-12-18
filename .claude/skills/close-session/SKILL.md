@@ -15,7 +15,7 @@ Run the "Done when" checks of this session's section in `docs/PLAN.md`, then `pn
 
 ## 3. Records
 
-Use Read, Edit and Write (the D-043 hook rejects `cat`, `sed` and the like).
+View files with Read and change them with Edit or Write, from the start of the session, not only here. Bash is for project commands: the D-043 hook rejects a whole command that holds `cat`, `sed` or `echo >`, also after `&&`, after `;` or in a heredoc.
 
 - `docs/HANDOFF.md`: rewrite it whole, format in spec 5.5, at most 40 lines. `Updated:` names the `main` commit the branch started from (`git merge-base HEAD origin/main`), never a branch commit (D-178).
 - `docs/PROGRESS.md`: a short entry at the end (before "Parking lot") with date, start and end time, done, verified, not verified, next. Also tick the session in the table, update "Current state", and strike a parking-lot item that is now fixed.
