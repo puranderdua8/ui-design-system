@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.1.0 — 2026-12-22
+
+The foundations release: dark mode, density, more sizes, new colour and motion tokens and a fifth theme. It only adds to the public API; a light page looks as it did in 1.0.1.
+
+**Migration:** nothing is required. A custom theme made for 1.0.x keeps working without edits: every new token has a default, in the built theme files and in `foundations.css`. See [Upgrading a custom theme to 1.1.0](docs/themes.md#upgrading-a-custom-theme-to-110).
+
+**Deprecated:**
+
+- The `.ds-field-roles` and `.ds-field-primary` classes of 1.0.1. The components use the `input.*` roles instead. The classes still work and are removed in 2.0.0.
+
 **Added:**
 
 - A fifth theme, **Aurora** (`themes/aurora.css` and `.json`), in light and dark, with its own springs, tempo and corners. Fonts: Sora and Manrope.
@@ -22,7 +32,6 @@
 **Changed:**
 
 - Fields (`Input`, `Select`, `RadioGroupItem`, `RadioCard`, `ToggleGroup`) take their text and selection colours from the `input.*` roles. Inside a dark surface their outline now follows the tone.
-- The `.ds-field-roles` and `.ds-field-primary` classes of 1.0.1, used inside the components, are gone.
 - `contrast-pairs.json`: a role may list the contexts it is checked in (`on`), and `distinct` names colours that must stay apart.
 - Each `themes/<name>.css` is about 0.8 KB larger gzipped (4.9 to 5.7 KB for Base), for the mode switch.
 - In `themes/<name>.css`, `[data-ds-mode="light"]` now sets only the mode. It no longer repeats the whole theme on that element, so it keeps the theme around it. The `:root` values have no specificity, so your own `:root` rule wins even if it comes before the import.

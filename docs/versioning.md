@@ -49,7 +49,7 @@ H16 applied this to the D-089 renames: `container` → `contentWidth`, Sidebar `
 
 ## New themeable tokens (D-095)
 
-A new themeable semantic token must have a **default alias** to an existing primitive or token, so a custom theme keeps working without edits. A theme may define the token; it does not have to. `validate-tokens` warns, and does not fail, when a theme omits a token that has a default. This replaces the "copy these tokens into your theme" migration step used in 0.6.0 and 0.8.0. A token **without** a default is a breaking addition.
+A new themeable token must have a **default** in `tokens/defaults/` (D-183), so a custom theme keeps working without edits. A theme may define the token; it does not have to, and `validate-tokens` accepts a theme that omits it. This replaces the "copy these tokens into your theme" migration step used in 0.6.0 and 0.8.0. A token **without** a default is a breaking addition.
 
 ## Releases
 

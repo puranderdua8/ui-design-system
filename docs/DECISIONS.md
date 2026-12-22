@@ -196,6 +196,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-188 Springs, tempo, character and travel
 - D-189 Density is one scale applied in the bridge; more contrast uses `!important`
 - D-190 The flagship theme is Aurora, built from tokens alone
+- D-192 The 1.0.1 field classes stay, deprecated, until 2.0.0
 
 ### D-001
 
@@ -1294,3 +1295,9 @@ A spring is two number tokens, a stiffness and a damping ratio (mass 1), in `tok
 The flagship theme (spec 3.7) is **Aurora**: it must feel like a lit night sky and never look like a gaming rig (maintainer, S73). It is tokens only. Its brand ramp drifts in hue from mint (light steps) to indigo (dark steps), so the primary action is indigo in light and mint in dark. Fonts are Sora and Manrope. The sky effect stops at the two-stop `gradient` tone; layered bands of light would need a new token and component styling, and were left out.
 
 **Why:** a theme that needs component branches breaks D-048, and the hue drift gives day and night their own character with no new role.
+
+### D-192
+
+`.ds-field-roles` and `.ds-field-primary` stay in `foundations.css` until 2.0.0, deprecated, although no component uses them after D-187.
+
+**Why:** they shipped in 1.0.1, and every `ds-*` class there is public (`docs/versioning.md`), so removing them in 1.1.0 would break a minor. A CSS class cannot warn at run time; the CHANGELOG names the replacement.

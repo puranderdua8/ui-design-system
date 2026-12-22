@@ -63,6 +63,8 @@ grep -l "ds-focus-ring" .next/static/css/*.css   # Next.js; use your build outpu
 
 Import exactly one theme CSS file; that is all a consumer ships. Themes name their fonts in `--ds-font-family-heading|body` but do not load them: load the fonts in your app (for example with `next/font`; snippets in the repo's `docs/themes.md`).
 
+**Since 1.1.0** every theme has a dark mode (`data-ds-mode="light" | "dark" | "system"`), any region takes a density (`data-ds-density="compact" | "comfortable" | "spacious"`), and the tokens add colour roles, springs, corner steps and a fluid `hero` type role. A custom theme made for 1.0.x needs no change. Details are in the repo's `docs/themes.md`.
+
 **Live switching** (a theme switcher, Storybook, a playground): every theme also ships as `@puranderdua/ui/themes/<name>.json`, a fully resolved map `{ vars, refs }`. Apply `vars` as inline CSS custom properties on `<html>` (or a scope element) to switch themes without loading another stylesheet. `@puranderdua/ui/contrast-pairs.json` lists the WCAG pairs each theme must pass.
 
 ## Use
@@ -83,7 +85,7 @@ export const Hero = () => (
 
 - `Text`: `variant` body | lead | caption | label; `as` p | span | div | label.
 - `Heading`: `variant` display | h1 | h2 | h3; `as` h1 to h6.
-- `Button`: `variant` primary | secondary; `size` xs | sm | md | lg | xl; `asChild`; `type="button"` by default.
+- `Button`: `variant` primary | secondary; `size` xs | sm | md | lg | xl (`Input` and `SelectTrigger` take the same sizes); `asChild`; `type="button"` by default.
 - `Link`: `variant` inline (always underlined) | standalone (underlined on hover and focus); `asChild` (for `next/link`); `external` adds `target="_blank"`, `rel="noopener noreferrer"`, an icon and a hidden hint, "(opens in a new tab)" by default; set `externalLabel` to translate it.
 
 Layout (0.3.0), all with a typed `as`. `Grid`, `Stack` and `Cluster` add `role="list"` to a `ul` or `ol`:

@@ -48,7 +48,7 @@ From 0.2.0, `foundations.css` carries no token values: you also import one theme
 
 ## Themes
 
-Five themes ship, each a CSS file and a JSON map: `themes/base`, `themes/corporate`, `themes/nature`, `themes/quirky`, `themes/aurora`. Import `foundations.css` plus **one** of them. Details, fonts and how to write your own are in [`docs/themes.md`](docs/themes.md).
+Five themes ship, each a CSS file and a JSON map: `themes/base`, `themes/corporate`, `themes/nature`, `themes/quirky`, `themes/aurora`. Import `foundations.css` plus **one** of them. From 1.1.0 each has a light and a dark mode, switched with `data-ds-mode`, and any region takes a density with `data-ds-density`. Details, fonts and how to write your own are in [`docs/themes.md`](docs/themes.md).
 
 To make a custom theme, open [Studio](https://ui-design-system-beta.vercel.app/build/studio), start from a theme, adjust it and use **Export**. Put the four JSON files in `tokens/themes/<name>/`, list them under a `<name>` theme in `tokens/resolver.json`, then run `pnpm tokens:build` and `pnpm tokens:check` (completeness and contrast). `apps/site/src/playground/export.test.ts` runs exactly this round trip.
 
@@ -69,7 +69,7 @@ Releases went out as npm minors 0.2.0 → 0.9.0; 0.7.0 added the Corporate, Natu
 
 Release 2 ([plan](docs/plans/release-2.md), [design](docs/builder-spec.md)): **the Builder**, launched at `/build`. A guided, plain-language tool for building a design system: pick a look, choose colours, type, shape and spacing as named options beside a live preview of real pages, get readability problems explained and fixed, then leave with a share link, a printable style guide and one file per stack. It added RadioCard, Slider, ToggleGroup and AlertDialog to package 1.0.0. The gallery moved into Release 3; the Studio rebuild and more export formats are parked (D-165).
 
-Release 3, current ([plan](docs/PLAN.md), [design](docs/release-3-spec.md), [runbook](docs/release-3-runbook.md)): **elements for every framework**. The components become web components that work in React, Vue, Angular and plain HTML, styled with plain CSS, with dark mode, density, real motion, about 45 new component families and seven page templates. `@puranderdua/ui` 1.x keeps working unchanged until 2.0.0.
+Release 3, current ([plan](docs/PLAN.md), [design](docs/release-3-spec.md), [runbook](docs/release-3-runbook.md)): **elements for every framework**. The components become web components that work in React, Vue, Angular and plain HTML, styled with plain CSS, with dark mode, density, real motion, about 45 new component families and seven page templates. `@puranderdua/ui` 1.x stays backward compatible until 2.0.0; 1.1.0 adds the new foundations.
 
 ## Develop
 
