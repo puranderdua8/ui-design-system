@@ -426,8 +426,8 @@ describe("contrast", () => {
       const state = r.ok ? "ok  " : "FAIL";
       if (r.kind === "scrim")
         // The script prints the pairs file's own token name ("text.inverse") here.
-        return `${state} [base] ${spec.scrim!.fg} on ${r.bg} (strength ${r.strength}) over white = ${r.ratio!.toFixed(2)}:1 (min ${r.min}:1)`;
-      return `${state} [base] ${r.fg} (${r.fgValue}) on ${r.bg} (${r.bgValue})${r.tone} = ${r.ratio!.toFixed(2)}:1 (min ${r.min}:1)`;
+        return `${state} [base light] ${spec.scrim!.fg} on ${r.bg} (strength ${r.strength}) over white = ${r.ratio!.toFixed(2)}:1 (min ${r.min}:1)`;
+      return `${state} [base light] ${r.fg} (${r.fgValue}) on ${r.bg} (${r.bgValue})${r.tone} = ${r.ratio!.toFixed(2)}:1 (min ${r.min}:1)`;
     });
     expect(expected.length).toBe(actual.length);
     expect(actual).toEqual(expected);

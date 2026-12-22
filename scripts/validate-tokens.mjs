@@ -9,6 +9,8 @@
 // - aliases resolve to existing tokens of the matching $type, in every theme
 // - semantic tokens alias primitives only (no raw values, no semantic -> semantic)
 // - semantic tokens carry a $description
+// - a mode (tokens/modes/) only re-points existing semantic tokens, keeping their
+//   type, at primitives
 // - contrast-pairs.json only names semantic colour tokens
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -179,6 +181,7 @@ const listed = new Set([
   ...resolver.defaults,
   ...resolver.semantic,
   ...Object.values(resolver.themes).flat(),
+  ...Object.values(resolver.modes).flat(),
 ]);
 const onDisk = readdirSync(root, { recursive: true })
   .filter((f) => f.endsWith(".json") && !MANIFESTS.includes(f))
@@ -202,6 +205,10 @@ for (const [name, token] of collect(resolver.defaults)) {
     semantic.set(name, token);
   else defaults.set(name, token);
 }
+const modes = Object.entries(resolver.modes).map(([mode, files]) => [
+  mode,
+  collect(files),
+]);
 const themed = Object.fromEntries(
   Object.entries(resolver.themes).map(([name, files]) => [
     name,
@@ -251,6 +258,20 @@ for (const [themeName, themePrims] of Object.entries(themed)) {
       fail(`token ${name} exists in both primitives and semantic${where}`);
   for (const token of semantic.values())
     checkSemantic(token, primitives, where);
+  // A mode re-points roles that exist, at primitives of every theme.
+  for (const [mode, roles] of modes)
+    for (const token of roles.values()) {
+      const role = semantic.get(token.name);
+      if (!role)
+        fail(
+          `${token.where}: ${mode} mode changes ${token.name}, which is not a semantic token`,
+        );
+      else if (role.type !== token.type)
+        fail(
+          `${token.where}: ${token.name} is ${token.type} in ${mode} mode, ${role.type} in light`,
+        );
+      else checkAlias(token, primitives, where);
+    }
 }
 
 // contrast-pairs.json: every fg/bg is an existing semantic colour token.
@@ -285,8 +306,9 @@ try {
   if (!Array.isArray(roles) || !roles.length)
     fail("contrast-pairs.json: needs a non-empty roles array");
   const roleNames = new Set();
-  for (const { fg, bg, min } of roles ?? []) {
+  for (const { fg, bg, or, min } of roles ?? []) {
     colour(fg, "role fg");
+    if (or !== undefined) colour(or, "role or");
     if (bg !== undefined) colour(bg, "role bg");
     minOk(min, `role ${fg}`);
     roleNames.add(fg);
@@ -343,6 +365,10 @@ function checkPrimitive(token) {
 function checkSemantic(token, primitives, where) {
   if (typeof token.description !== "string" || token.description.trim() === "")
     fail(`${token.where}: semantic ${token.name} needs a $description`);
+  checkAlias(token, primitives, where);
+}
+
+function checkAlias(token, primitives, where) {
   for (const { part, type, value } of leaves(token)) {
     const label = `${token.name}${part ? `.${part}` : ""}`;
     const m = typeof value === "string" ? ALIAS.exec(value) : null;

@@ -1,0 +1,106 @@
+{
+  "$description": "Dark mode: the roles that change, pointed at other steps of the same theme. A role not listed keeps its light alias (the brand and inverse tones are dark surfaces in both modes).",
+  "text": {
+    "$type": "color",
+    "primary": { "$value": "{color.neutral.50}" },
+    "muted": { "$value": "{color.neutral.300}" },
+    "link": { "$value": "{color.brand.200}" },
+    "link-hover": { "$value": "{color.brand.100}" },
+    "accent": { "$value": "{color.accent.300}" }
+  },
+  "accent": {
+    "$type": "color",
+    "border": { "$value": "{color.accent.400}" }
+  },
+  "surface": {
+    "$type": "color",
+    "canvas": { "$value": "{color.neutral.950}" },
+    "subtle": { "$value": "{color.neutral.900}" },
+    "raised": { "$value": "{color.neutral.900}" },
+    "inverse": { "$value": "{color.neutral.900}" }
+  },
+  "border": {
+    "$type": "color",
+    "default": { "$value": "{color.neutral.800}" },
+    "strong": { "$value": "{color.neutral.600}" },
+    "control": { "$value": "{color.neutral.400}" }
+  },
+  "input": {
+    "$type": "color",
+    "bg": { "$value": "{color.neutral.950}" },
+    "border": {
+      "$value": "{color.neutral.300}",
+      "$description": "Lighter than border.control: on a coloured band the dark fill does not stand out, so this outline is the field's boundary."
+    },
+    "border-hover": { "$value": "{color.neutral.50}" },
+    "placeholder": { "$value": "{color.neutral.400}" }
+  },
+  "feedback": {
+    "$type": "color",
+    "danger": {
+      "fg": { "$value": "{color.red.300}" },
+      "border": { "$value": "{color.red.300}" },
+      "bg": { "$value": "{color.red.950}" }
+    }
+  },
+  "action": {
+    "$type": "color",
+    "primary": {
+      "bg": { "$value": "{color.brand.300}" },
+      "bg-hover": { "$value": "{color.brand.200}" },
+      "bg-active": { "$value": "{color.brand.100}" },
+      "fg": { "$value": "{color.brand.900}" }
+    },
+    "secondary": {
+      "bg": { "$value": "{color.neutral.900}" },
+      "bg-hover": { "$value": "{color.neutral.800}" },
+      "bg-active": { "$value": "{color.neutral.700}" },
+      "fg": { "$value": "{color.brand.100}" },
+      "border": { "$value": "{color.brand.400}" }
+    }
+  },
+  "focus": {
+    "$type": "color",
+    "ring": { "$value": "{color.brand.300}" }
+  },
+  "menu": {
+    "$type": "color",
+    "highlight-bg": { "$value": "{color.accent.300}" },
+    "highlight-fg": { "$value": "{color.accent.900}" }
+  },
+  "disabled": {
+    "$type": "color",
+    "bg": { "$value": "{color.neutral.800}" },
+    "fg": { "$value": "{color.neutral.500}" },
+    "border": { "$value": "{color.neutral.700}" }
+  },
+  "on-raised": {
+    "$type": "color",
+    "text-primary": { "$value": "{color.neutral.50}" },
+    "text-muted": { "$value": "{color.neutral.300}" },
+    "link": { "$value": "{color.brand.200}" },
+    "link-hover": { "$value": "{color.brand.100}" },
+    "text-accent": { "$value": "{color.accent.300}" },
+    "accent-border": { "$value": "{color.accent.400}" },
+    "focus-ring": { "$value": "{color.brand.300}" },
+    "border-control": {
+      "$value": "{color.neutral.300}",
+      "$description": "Also the outline of a toggle or radio card on a coloured band (.ds-field-roles), hence as light as input.border."
+    },
+    "action": {
+      "primary": {
+        "bg": { "$value": "{color.brand.300}" },
+        "bg-hover": { "$value": "{color.brand.200}" },
+        "bg-active": { "$value": "{color.brand.100}" },
+        "fg": { "$value": "{color.brand.900}" }
+      },
+      "secondary": {
+        "bg": { "$value": "{color.neutral.900}" },
+        "bg-hover": { "$value": "{color.neutral.800}" },
+        "bg-active": { "$value": "{color.neutral.700}" },
+        "fg": { "$value": "{color.brand.100}" },
+        "border": { "$value": "{color.brand.400}" }
+      }
+    }
+  }
+}

@@ -1,12 +1,10 @@
 // Reads tokens/resolver.json (DTCG Resolver Module 2025.10 shape) and returns
 // absolute source paths: shared, defaults (optional; themes may override
-// them), semantic, and per theme. Only the subset of the spec we use is
-// supported; anything else is an error.
+// them), semantic, per theme, and per mode other than light (light is the
+// themes as written). Only the subset of the spec we use is supported; anything
+// else is an error.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-
-// Modes the build emits. `dark` is reserved in the manifest (D-047).
-const BUILT_MODES = ["light"];
 
 export function loadResolver(tokensDir) {
   const file = join(tokensDir, "resolver.json");
@@ -46,6 +44,15 @@ export function loadResolver(tokensDir) {
     errors.push("resolver.json: modifiers.theme.default is not a context");
   if (!("light" in (modeMod?.contexts ?? {})))
     errors.push('resolver.json: modifiers.mode needs a "light" context');
+  else if (modeMod.contexts.light.length)
+    errors.push('resolver.json: the "light" mode context must have no sources');
+  // Modes with sources, apart from light: each becomes a block in the themes.
+  const modes = {};
+  for (const [name, list] of Object.entries(modeMod?.contexts ?? {})) {
+    if (name === "light") continue;
+    const files = refs(list, `modifiers.mode.contexts.${name}`);
+    if (files.length) modes[name] = files;
+  }
   if (errors.length) {
     throw new Error(errors.join("\n"));
   }
@@ -55,6 +62,6 @@ export function loadResolver(tokensDir) {
     semantic,
     themes,
     defaultTheme: themeMod.default,
-    modes: BUILT_MODES,
+    modes,
   };
 }

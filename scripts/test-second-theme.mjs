@@ -37,6 +37,7 @@ const run = (script, ...args) => {
 };
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
 const writeJson = (p, v) => writeFileSync(p, JSON.stringify(v, null, 2));
+const pick = (match) => match[1];
 
 // A fresh tokens/ copy with a "scratch" theme registered in the resolver.
 function scratchTokens(tmp, name, edit) {
@@ -92,8 +93,21 @@ try {
   );
   const c = run("contrast.mjs", join(out, "themes/scratch.json"));
   expect(
-    c.ok && c.output.includes("[scratch]"),
-    "second theme is contrast-checked",
+    c.ok &&
+      c.output.includes("[scratch light]") &&
+      c.output.includes("[scratch dark]"),
+    "second theme is contrast-checked in both modes",
+  );
+
+  // The maps hold resolved values, so only this sees a var() with no target.
+  const css = readFileSync(join(out, "themes/scratch.css"), "utf8");
+  const declared = new Set([...css.matchAll(/^\s*(--[\w-]+):/gm)].map(pick));
+  const missing = [...css.matchAll(/var\((--[\w-]+)\)/g)]
+    .map(pick)
+    .filter((name) => !declared.has(name));
+  expect(
+    missing.length === 0,
+    `every var() in the theme CSS is declared there ${[...new Set(missing)].join(" ")}`,
   );
 
   // 2. A theme missing a Base key fails validation.
@@ -130,9 +144,12 @@ try {
 
   // 5. Defaults (D-095): a theme may leave one out or override it, whole.
   const withDefaults = scratchTokens(tmp, "defaults", ({ dir, color }) => {
+    // Added to the real defaults, which the dark mode points at.
+    const own = readJson(join(dir, "defaults/tokens.json"));
     writeJson(join(dir, "defaults/tokens.json"), {
+      ...own,
       color: {
-        $type: "color",
+        ...own.color,
         // Base defines this one too: the layer must still hold the default.
         white: { $value: hexToColor("#fefefe") },
         probe: {
@@ -190,7 +207,67 @@ try {
     "an override of another type fails validation",
   );
 
-  // 7. The pre-2025.10 string forms are rejected (D-090).
+  // 7. Dark mode: a pair that fails only in dark is caught, and a mode may only
+  // change roles that exist.
+  const dim = scratchTokens(tmp, "dim", ({ dir }) => {
+    const file = join(dir, "modes/dark.json");
+    const dark = readJson(file);
+    dark.text.muted.$value = "{color.neutral.800}";
+    writeJson(file, dark);
+  });
+  const dimOut = join(tmp, "dim-out");
+  await buildTokens(dimOut, dim);
+  const dm = run("contrast.mjs", join(dimOut, "themes/base.json"));
+  expect(
+    !dm.ok &&
+      dm.output.includes("FAIL [base dark] text-muted") &&
+      !dm.output.includes("FAIL [base light]"),
+    "a pair that fails only in dark mode fails the contrast check",
+  );
+
+  // A field needs a visible boundary: its fill or its outline.
+  const faint = scratchTokens(tmp, "faint", ({ dir }) => {
+    const file = join(dir, "modes/dark.json");
+    const dark = readJson(file);
+    dark.input.border.$value = "{color.neutral.700}";
+    writeJson(file, dark);
+  });
+  const faintOut = join(tmp, "faint-out");
+  await buildTokens(faintOut, faint);
+  const fa = run("contrast.mjs", join(faintOut, "themes/base.json"));
+  expect(
+    !fa.ok && /FAIL \[base dark\] input-bg .* in brand /.test(fa.output),
+    "a field with neither a visible fill nor outline on a band fails",
+  );
+
+  // The same for a toggle or radio card, whose outline is the field roles'.
+  const toggle = scratchTokens(tmp, "toggle", ({ dir }) => {
+    const file = join(dir, "modes/dark.json");
+    const dark = readJson(file);
+    dark["on-raised"]["border-control"].$value = "{color.neutral.700}";
+    writeJson(file, dark);
+  });
+  const toggleOut = join(tmp, "toggle-out");
+  await buildTokens(toggleOut, toggle);
+  const tg = run("contrast.mjs", join(toggleOut, "themes/base.json"));
+  expect(
+    !tg.ok && /FAIL \[base dark\] input-bg .* in brand /.test(tg.output),
+    "a toggle outline that does not show on a band fails",
+  );
+
+  const stray = scratchTokens(tmp, "stray", ({ dir }) => {
+    const file = join(dir, "modes/dark.json");
+    const dark = readJson(file);
+    dark.text.ghost = { $value: "{color.neutral.50}" };
+    writeJson(file, dark);
+  });
+  const s = run("validate-tokens.mjs", stray);
+  expect(
+    !s.ok && s.output.includes("dark mode changes text.ghost"),
+    "a mode that changes an unknown role fails validation",
+  );
+
+  // 8. The pre-2025.10 string forms are rejected (D-090).
   const legacy = scratchTokens(tmp, "legacy", ({ color }) => {
     color.color.brand["600"].$value = "#1e3a8a";
   });

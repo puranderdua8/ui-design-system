@@ -57,9 +57,11 @@ try {
     const baseCss = readCss(baseOut, theme);
     const baseVars = readVars(baseOut, theme);
 
-    // var() reference graph from the CSS: name -> names it references.
+    // var() reference graph from the CSS: name -> names it references. The
+    // light block only, as the map compared below is the light one.
     const refs = new Map();
-    for (const m of baseCss.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)) {
+    const light = baseCss.split('[data-ds-mode="dark"]')[0];
+    for (const m of light.matchAll(/^\s*(--[\w-]+):\s*([^;]+);/gm)) {
       refs.set(
         m[1],
         [...m[2].matchAll(/var\((--[\w-]+)\)/g)].map((r) => r[1]),

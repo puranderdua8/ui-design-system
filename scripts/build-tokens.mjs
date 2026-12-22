@@ -1,10 +1,13 @@
 // Builds generated token output per theme from the DTCG source in tokens/,
-// following tokens/resolver.json (theme x mode light).
-//   <outDir>/themes/<name>.css   :root vars, prefix --ds-, references kept
-//   <outDir>/themes/<name>.json  { vars: resolved map, refs: semantic -> primitive }
+// following tokens/resolver.json (theme x mode).
+//   <outDir>/themes/<name>.css   light vars on :root, prefix --ds-, references
+//                                kept, then one block per other mode
+//   <outDir>/themes/<name>.json  { vars: resolved map, refs: semantic -> primitive,
+//                                dark?: { vars, refs } (only what the mode changes) }
 //   <outDir>/layers.css          shared stacking scale --ds-layer-* (not per theme)
 //   <outDir>/defaults.css        tokens/defaults/ in a low-priority layer
-// Each theme file includes the defaults it does not override.
+// Each theme file includes the defaults it does not override. A default
+// primitive that only a mode uses is in that mode's block, not in light.
 // Other shared primitives (breakpoints) are validated, not emitted.
 // Usage: node scripts/build-tokens.mjs [outDir]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -64,19 +67,21 @@ StyleDictionary.registerFormat({
 
 // Fully resolved var map (live switching applies it as inline CSS vars), plus
 // the alias graph for tooling: semantic var -> the primitive var it points to.
+function themeMap(tokens) {
+  const vars = {};
+  const refs = {};
+  for (const t of tokens) {
+    vars[`--${t.name}`] = t.$value;
+    const m =
+      typeof t.original.$value === "string" && ALIAS.exec(t.original.$value);
+    if (m) refs[`--${t.name}`] = `--ds-${m[1].replaceAll(".", "-")}`;
+  }
+  return { vars, refs };
+}
+const toJson = (map) => `${JSON.stringify(map, null, 2)}\n`;
 StyleDictionary.registerFormat({
   name: MAP_FORMAT,
-  format: ({ dictionary }) => {
-    const vars = {};
-    const refs = {};
-    for (const t of dictionary.allTokens) {
-      vars[`--${t.name}`] = t.$value;
-      const m =
-        typeof t.original.$value === "string" && ALIAS.exec(t.original.$value);
-      if (m) refs[`--${t.name}`] = `--ds-${m[1].replaceAll(".", "-")}`;
-    }
-    return `${JSON.stringify({ vars, refs }, null, 2)}\n`;
-  },
+  format: ({ dictionary }) => toJson(themeMap(dictionary.allTokens)),
 });
 
 // The sources hold DTCG 2025.10 values (objects for dimension, duration,
@@ -138,8 +143,12 @@ function prune(node, taken, path = []) {
   for (const [key, child] of Object.entries(node)) {
     const p = [...path, key];
     if (key.startsWith("$") || !isNode(child)) out[key] = child;
-    else if (!("$value" in child)) out[key] = prune(child, taken, p);
-    else if (!taken.has(p.join("."))) out[key] = child;
+    else if (!("$value" in child)) {
+      // A group left empty is dropped: it would still set the order of the
+      // output, and so reorder light declarations.
+      const group = prune(child, taken, p);
+      if (tokenPaths(group).length) out[key] = group;
+    } else if (!taken.has(p.join("."))) out[key] = child;
   }
   return out;
 }
@@ -154,6 +163,75 @@ function mergeTrees(into, from) {
   return into;
 }
 
+const readTree = (files) => files.map(readJson).reduce(mergeTrees, {});
+
+// Primitives in the defaults that a mode points at and no light role does. They
+// stay out of the light output, which they would change without any use.
+function modeOnlyDefaults(defaults, semantic, modes) {
+  const targets = (tree) =>
+    new Set(
+      tokenPaths(tree).map((path) => {
+        const token = path.split(".").reduce((node, key) => node[key], tree);
+        return ALIAS.exec(token.$value)?.[1];
+      }),
+    );
+  const light = targets(mergeTrees(readTree(semantic), defaults));
+  const dark = targets(readTree(Object.values(modes).flat()));
+  return new Set(
+    tokenPaths(defaults).filter((p) => dark.has(p) && !light.has(p)),
+  );
+}
+
+// Resolves merged token trees and returns the tokens `keep` accepts, with the
+// dictionary their references point into.
+async function resolveTokens(trees, keep) {
+  const sd = new StyleDictionary({
+    usesDtcg: true,
+    preprocessors: [PREPROCESSOR],
+    tokens: trees.reduce(mergeTrees, {}),
+    expand: { include: ["typography"] },
+    // Silences the note that a reference's target is not written: it is in
+    // the light block of the theme file.
+    log: { verbosity: "silent", warnings: "disabled" },
+    platforms: { css: { prefix: "ds", transformGroup: "css" } },
+  });
+  const dictionary = await sd.getPlatformTokens("css");
+  return { dictionary, tokens: dictionary.allTokens.filter(keep) };
+}
+
+const declarations = ({ dictionary, tokens }) =>
+  formattedVariables({
+    format: "css",
+    dictionary: { ...dictionary, allTokens: tokens },
+    outputReferences: true,
+    usesDtcg: true,
+  });
+
+// Appends a mode's block to a built theme (css and json). Only what the mode
+// changes is written; the rest is inherited from the light values.
+async function writeMode(mode, { theme, defaults, only, path }) {
+  const names = new Set(tokenPaths(theme.mode));
+  const resolved = await resolveTokens(
+    [
+      prune(defaults, theme.overridden),
+      prune(theme.light, names),
+      prune(theme.mode, new Set()),
+    ],
+    (t) => {
+      const name = t.path.join(".");
+      // `only`: the default primitives the light block leaves to the modes.
+      return names.has(name) || only.has(name);
+    },
+  );
+  writeFileSync(
+    `${path}.css`,
+    `${readFileSync(`${path}.css`, "utf8")}\n[data-ds-mode="${mode}"] {\n  color-scheme: ${mode};\n${declarations(resolved)}\n}\n`,
+  );
+  const map = readJson(`${path}.json`);
+  map[mode] = themeMap(resolved.tokens);
+  writeFileSync(`${path}.json`, toJson(map));
+}
+
 // Builds every theme in the manifest; returns the output dir and theme names.
 export async function buildTokens(
   outDir = DEFAULT_OUT,
@@ -161,11 +239,10 @@ export async function buildTokens(
 ) {
   const buildPath = resolve(outDir) + "/";
   const resolver = loadResolver(tokensDir);
-  const { themes, semantic, shared } = resolver;
-  const defaults = resolver.defaults.reduce(
-    (tree, file) => mergeTrees(tree, readJson(file)),
-    {},
-  );
+  const { themes, semantic, shared, modes } = resolver;
+  const defaults = readTree(resolver.defaults);
+  const only = modeOnlyDefaults(defaults, semantic, modes);
+  const inLight = (t) => !only.has(t.path.join("."));
   for (const [name, sources] of Object.entries(themes)) {
     const overridden = new Set(
       sources.flatMap((file) => tokenPaths(readJson(file))),
@@ -173,7 +250,7 @@ export async function buildTokens(
     const sd = new StyleDictionary({
       usesDtcg: true,
       preprocessors: [PREPROCESSOR],
-      tokens: prune(defaults, overridden),
+      tokens: prune(defaults, new Set([...overridden, ...only])),
       source: [...sources, ...semantic],
       // Typography composites become per-property tokens, e.g.
       // --ds-type-body-font-size.
@@ -188,6 +265,7 @@ export async function buildTokens(
             {
               destination: `${name}.css`,
               format: FORMAT,
+              filter: inLight,
               options: {
                 outputReferences: true,
                 // The light mode: the page, or any element marked as light (D-092).
@@ -195,16 +273,31 @@ export async function buildTokens(
                 colorScheme: "light",
               },
             },
-            { destination: `${name}.json`, format: MAP_FORMAT },
+            {
+              destination: `${name}.json`,
+              format: MAP_FORMAT,
+              filter: inLight,
+            },
           ],
         },
       },
     });
     await sd.buildAllPlatforms();
+    for (const [mode, files] of Object.entries(modes))
+      await writeMode(mode, {
+        theme: {
+          light: readTree([...sources, ...semantic]),
+          mode: readTree(files),
+          overridden,
+        },
+        defaults,
+        only,
+        path: `${buildPath}themes/${name}`,
+      });
   }
   writeLayers(shared, buildPath);
   await writeDefaults(
-    defaults,
+    prune(defaults, only),
     [...themes[resolver.defaultTheme], ...semantic],
     buildPath,
   );
@@ -222,28 +315,15 @@ async function writeDefaults(defaults, context, buildPath) {
     "/**\n * Do not edit directly, this file was auto-generated.\n */\n";
   let body = "";
   if (names.size) {
-    const sd = new StyleDictionary({
-      usesDtcg: true,
-      preprocessors: [PREPROCESSOR],
-      // Merged here, so a default's value replaces the theme's.
-      tokens: [
+    const resolved = await resolveTokens(
+      // Merged in this order, so a default's value replaces the theme's.
+      [
         ...context.map((file) => prune(readJson(file), names)),
         prune(defaults, new Set()),
-      ].reduce(mergeTrees, {}),
-      expand: { include: ["typography"] },
-      // Silences the note that a role's target is not in this file: it is in
-      // the theme file.
-      log: { verbosity: "silent", warnings: "disabled" },
-      platforms: { css: { prefix: "ds", transformGroup: "css" } },
-    });
-    const dictionary = await sd.getPlatformTokens("css");
-    const own = dictionary.allTokens.filter((t) => isDefault(t, names));
-    const variables = formattedVariables({
-      format: "css",
-      dictionary: { ...dictionary, allTokens: own },
-      outputReferences: true,
-      usesDtcg: true,
-    });
+      ],
+      (t) => isDefault(t, names),
+    );
+    const variables = declarations(resolved);
     body = `\n@layer theme.ds-defaults {\n  :root {\n${variables.replace(/^/gm, "  ")}\n  }\n}\n`;
   }
   writeFileSync(join(buildPath, "defaults.css"), header + body);
