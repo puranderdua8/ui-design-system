@@ -12,6 +12,11 @@ const open = async (page: Page, name: string, w?: number) => {
   await page.locator("#frame").waitFor();
 };
 
+// Open a Select by keyboard. With the Mac's display off, headless WebKit puts a
+// mouse click far outside the window, so a click on the trigger never arrives.
+const openSelect = (page: Page, testId: string) =>
+  page.getByTestId(testId).press("Enter");
+
 const rect = async (page: Page, testId: string): Promise<Rect> => {
   const box = await page.getByTestId(testId).first().boundingBox();
   if (!box) throw new Error(`no box for ${testId}`);
@@ -956,7 +961,7 @@ test.describe("overlays, direction and forced colours (H15)", () => {
     page,
   }) => {
     await open(page, "select-clip");
-    await page.getByTestId("trigger").click();
+    await openSelect(page, "trigger");
     const list = page.getByRole("listbox");
     await expect(list).toBeVisible();
 
@@ -984,7 +989,9 @@ test.describe("overlays, direction and forced colours (H15)", () => {
       [box.x + box.width / 2, box.y + box.height / 2],
     );
     expect(hit).toBe("opt-h");
-    await last.click();
+    await page.keyboard.press("End");
+    await expect(last).toBeFocused();
+    await page.keyboard.press("Enter");
     await expect(page.getByTestId("trigger")).toContainText("Option h");
   });
 
@@ -1086,7 +1093,7 @@ test.describe("overlays, direction and forced colours (H15)", () => {
       page,
     }) => {
       await open(page, "states", 600);
-      await page.getByTestId("state-trigger").click();
+      await openSelect(page, "state-trigger");
       await expect(page.getByTestId("sopt-b")).toHaveAttribute(
         "data-highlighted",
         "",
@@ -1121,7 +1128,7 @@ test.describe("overlays, direction and forced colours (H15)", () => {
         expect(await css(page, off, "color"), `${off} vs ${on}`).not.toBe(
           await css(page, on, "color"),
         );
-      await page.getByTestId("state-trigger").click();
+      await openSelect(page, "state-trigger");
       await expect(page.getByTestId("sopt-a")).toBeVisible();
       await expect(page.getByTestId("sopt-c")).not.toHaveCSS(
         "color",
@@ -1242,7 +1249,7 @@ test.describe("state styles are what the browser paints (R38)", () => {
       await read(page, "sel-on", "backgroundColor"),
     );
     const raised = await read(page, "card-raised", "backgroundColor");
-    await page.getByTestId("sel-on").click();
+    await openSelect(page, "sel-on");
     const list = page.getByRole("listbox");
     await expect(list).toBeVisible();
     await expect(list).toHaveCSS("background-color", raised);

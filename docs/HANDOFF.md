@@ -1,18 +1,21 @@
 # Handoff
 
-Updated: S68, commit 145af90
+Updated: S69b, commit d37f5fc
 
 ## Now
 
-S68 added dark mode to the tokens: `tokens/modes/dark.json`, a `[data-ds-mode="dark"]` block per
-theme and `dark.vars` in the JSON (D-184, `docs/themes.md`). Contrast passes in 4 themes × 2 modes.
-Proof and screenshots: `docs/evidence/release-3-s68-dark/`.
+S69 (theme, mode and direction as attributes) is in PR 118. S69b fixed the four WebKit `Select`
+tests: they open the list by keyboard, because with the Mac's display off headless WebKit puts a
+mouse click outside the window.
 
 ## Next
 
-S69: theme, mode and direction as attributes. Read the "S69" section of docs/PLAN.md.
+Merge PR 118, then S70: colour roles and state layers. Read the "S70" section of docs/PLAN.md.
 
 ## Do not repeat
+
+- In browser tests, do not click a `Select`: open it with the keyboard. Any WebKit mouse click can
+  miss while the display is off (`pmset -g log` shows when).
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
 - The D-043 hook rejects `cat`, `sed`, `echo >` and `node -e` or `-p` with `fs`, also in a chain or heredoc.
@@ -22,8 +25,6 @@ S69: theme, mode and direction as attributes. Read the "S69" section of docs/PLA
 
 ## Open
 
-- S69: an inline light `vars` map on `ThemeScope` beats the dark block inside it.
-- S69: a new role is resolved on `:root`; an older JSON map on a nested scope does not re-resolve it.
 - S70: review D-185 (field outline in place of fill) when adding `input.fg`.
 - S86 scores the saved runs. One run per prompt, under the conditions in D-181.
 - `evals/baseline-1.0/` is git-ignored: S86 must run where the folder still exists.
@@ -32,5 +33,5 @@ S69: theme, mode and direction as attributes. Read the "S69" section of docs/PLA
 
 ## Proof
 
-- `pnpm check` on this branch: exit 0 on the last run. Earlier runs the same day failed four WebKit
-  `Select` layout tests, on this branch and on a clean copy of `main`.
+- `pnpm check`: exit 0. `test:layout`: 273 passed, three runs in a row, display on.
+- Not run with the display off since the fix.
