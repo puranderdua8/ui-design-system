@@ -186,6 +186,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-178 The handoff names a `main` commit
 - D-179 Where the CLAUDE.md rules live
 - D-180 Light surfaces nested in dark tones
+- D-182 Site e2e runs once per milestone
 
 ### D-001
 
@@ -1224,3 +1225,9 @@ How spec 5.5's "the commit exists" is read (S64). The handoff's `Updated: S<n>, 
 A `canvas` or `subtle` surface nested in an `inverse`, `brand` or `gradient` one re-points the role vars to the base look through the `on-raised.*` tokens (S65, extends D-074 and D-080). The rule applies only when nested; at the top level these two tones still change no role, so a role var set higher up keeps applying. No new token. `check-tone-recipes` does not see the nested selector, so the pairs are listed as fixed pairs in `contrast-pairs.json`.
 
 **Why:** the nested surface painted a light fill and kept the light text of the dark tone around it.
+
+### D-182
+
+The site e2e is no longer part of `ci.yml`. It is its own workflow, `e2e.yml`, started by hand once per milestone (maintainer), and a milestone is not complete until it passes. `check`, which has the package's layout tests, still runs on every PR.
+
+**Why:** the job took about 10 minutes on every session. The cost is that a change that breaks the site is found at the end of the milestone, not in its PR.

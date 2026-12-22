@@ -98,6 +98,8 @@ Once per milestone, before the release-prep session, in a fresh Claude Code sess
 
 Critical and serious findings are fixed in the release-prep session or an `S<n>b`.
 
+**Site e2e (D-182).** CI does not run it on PRs. Once per milestone, before it is closed, the maintainer runs `gh workflow run e2e.yml --ref main` (or the "Site e2e" workflow in the Actions tab). A milestone is not complete until it passes; failures are fixed like a serious finding.
+
 ---
 
 ## Phase 1: Base
