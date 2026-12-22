@@ -240,6 +240,21 @@ try {
     "a field with neither a visible fill nor outline on a band fails",
   );
 
+  // The same for a toggle or radio card, whose outline is the field roles'.
+  const toggle = scratchTokens(tmp, "toggle", ({ dir }) => {
+    const file = join(dir, "modes/dark.json");
+    const dark = readJson(file);
+    dark["on-raised"]["border-control"].$value = "{color.neutral.700}";
+    writeJson(file, dark);
+  });
+  const toggleOut = join(tmp, "toggle-out");
+  await buildTokens(toggleOut, toggle);
+  const tg = run("contrast.mjs", join(toggleOut, "themes/base.json"));
+  expect(
+    !tg.ok && /FAIL \[base dark\] input-bg .* in brand /.test(tg.output),
+    "a toggle outline that does not show on a band fails",
+  );
+
   const stray = scratchTokens(tmp, "stray", ({ dir }) => {
     const file = join(dir, "modes/dark.json");
     const dark = readJson(file);

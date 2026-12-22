@@ -1256,6 +1256,6 @@ A mode is a list of re-pointed roles in `tokens/modes/`, not a second theme. The
 
 ### D-185
 
-A role in the contrast matrix may name a second colour (`or`). `input.bg` on a tone surface passes if the fill or `input.border` reaches 3:1. Dark `input.border` and `on-raised.border-control` are `neutral.300` so that the outline does.
+A role in the contrast matrix may name a second colour (`or`). `input.bg` on a tone surface passes if the fill or the outline reaches 3:1, checked once with `input.border` (inputs, selects) and once with `on-raised.border-control` (toggle items, radio cards). Dark `input.border` and `on-raised.border-control` are `neutral.300` so that the outline does.
 
 **Why:** WCAG 1.4.11 asks for a visible boundary. A dark fill cannot stand out 3:1 from a dark band and still carry light text. S70 adds `input.fg` and should look at this again.

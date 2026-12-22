@@ -229,6 +229,7 @@
     { "fg": "focus.ring", "min": "ui" },
     { "fg": "border.control", "min": "ui" },
     { "fg": "input.bg", "or": "input.border", "min": "ui" },
+    { "fg": "input.bg", "or": "on-raised.border-control", "min": "ui" },
     { "fg": "feedback.danger.fg", "min": "text" },
     { "fg": "feedback.danger.border", "min": "ui" },
 
