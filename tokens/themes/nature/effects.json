@@ -80,5 +80,61 @@
     "out-strong": {
       "$value": [0.25, 0.1, 0.1, 1]
     }
+  },
+  "spring": {
+    "$type": "number",
+    "$description": "Slow character: soft springs that take their time.",
+    "spatial": {
+      "fast": {
+        "stiffness": {
+          "$value": 500
+        },
+        "damping": {
+          "$value": 0.9
+        }
+      },
+      "normal": {
+        "stiffness": {
+          "$value": 250
+        },
+        "damping": {
+          "$value": 0.9
+        }
+      },
+      "slow": {
+        "stiffness": {
+          "$value": 120
+        },
+        "damping": {
+          "$value": 0.9
+        }
+      }
+    },
+    "effects": {
+      "fast": {
+        "stiffness": {
+          "$value": 1200
+        },
+        "damping": {
+          "$value": 1
+        }
+      },
+      "normal": {
+        "stiffness": {
+          "$value": 600
+        },
+        "damping": {
+          "$value": 1
+        }
+      },
+      "slow": {
+        "stiffness": {
+          "$value": 300
+        },
+        "damping": {
+          "$value": 1
+        }
+      }
+    }
   }
 }

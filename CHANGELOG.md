@@ -10,6 +10,8 @@
 - A script, to copy from `docs/themes.md`, that applies a stored mode before first paint.
 - Colour roles, in light and dark: tonal and danger actions, soft accent, success, warning, information, a muted surface, six chart colours (kept apart for the three common colour-vision deficiencies) and `input.fg`, `input.fg-muted`, `input.accent`, `input.accent-fg`. All have defaults, so an older theme gets them.
 - `.ds-state-layer`: one hover, focus, press and drag layer for a filled control, from the `state.layer.*` tokens.
+- Springs: `--ds-motion-spring-{spatial,effects}-{fast,normal,slow}` (a `linear()` easing) and `…-duration`, built from `spring.*` stiffness and damping tokens. Corporate, Nature and Quirky have their own.
+- `--ds-motion-tempo`, which multiplies every transition duration (1 by default, so timings are unchanged), and `--ds-motion-travel`, which is 0 under reduced motion.
 
 **Changed:**
 

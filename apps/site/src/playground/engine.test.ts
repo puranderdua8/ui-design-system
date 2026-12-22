@@ -508,6 +508,15 @@ const normalise = (vars: VarMap): VarMap =>
       .sort(([a], [b]) => a.localeCompare(b)),
   );
 
+// A theme folder may override a default that is newer than the pinned package
+// (the springs of S71); the engine knows no variable for it yet.
+const defaultNames = new Set(
+  readFileSync(
+    join(repo, "packages/ui/src/styles/generated/defaults.css"),
+    "utf8",
+  ).match(/--ds-[\w-]+(?=:)/g),
+);
+
 const readDtcg = (name: ThemeName): VarMap => {
   const out: VarMap = {};
   for (const file of ["color", "dimension", "effects", "typography"]) {
@@ -516,6 +525,8 @@ const readDtcg = (name: ThemeName): VarMap => {
     );
     flatten(json, [], out);
   }
+  for (const key of Object.keys(out))
+    if (defaultNames.has(key) && !(key in themes[name].vars)) delete out[key];
   return out;
 };
 

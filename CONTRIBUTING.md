@@ -26,6 +26,7 @@ pnpm check          # lint, knip, tokens, typecheck, tests, build, Storybook (wh
 | `pnpm knip`                                   | Unused files, exports and dependencies (part of `pnpm check`)         |
 | `pnpm upstream:diff`                          | Adopted shadcn files against upstream (network; before releases)      |
 | `pnpm check:handoff`                          | `docs/HANDOFF.md` is short, complete and names a real commit          |
+| `pnpm test:scripts`                           | Unit tests of the build scripts (spring curves)                       |
 
 Playwright needs its browsers once: `pnpm exec playwright install chromium firefox webkit`.
 

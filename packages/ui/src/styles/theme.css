@@ -232,23 +232,42 @@
     border-width: var(--ds-border-width-strong);
   }
 
-  /* Transitions from the motion.* tokens. Reduced motion removes them. */
+  /* How far things travel: multiply every distance a transition or animation
+     moves by --ds-motion-travel. It is 0 under reduced motion, so the change
+     still happens (at once, or as a cross-fade) with nothing moving (D-188). */
+  :root {
+    --ds-motion-travel: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --ds-motion-travel: 0;
+    }
+  }
+
+  /* Transitions from the motion.* tokens. Every duration is multiplied by
+     --ds-motion-tempo. Reduced motion removes them. */
   .ds-transition {
     transition-property:
       color, background-color, border-color, box-shadow, opacity, transform;
-    transition-duration: var(--ds-motion-duration-normal);
+    transition-duration: calc(
+      var(--ds-motion-duration-normal) * var(--ds-motion-tempo, 1)
+    );
     transition-timing-function: var(--ds-motion-easing-standard);
   }
   .ds-transition-fast {
     transition-property:
       color, background-color, border-color, box-shadow, opacity, transform;
-    transition-duration: var(--ds-motion-duration-fast);
+    transition-duration: calc(
+      var(--ds-motion-duration-fast) * var(--ds-motion-tempo, 1)
+    );
     transition-timing-function: var(--ds-motion-easing-standard);
   }
   /* The ::after marker of a selected tab fades in; same motion tokens. */
   .ds-transition-marker::after {
     transition-property: opacity;
-    transition-duration: var(--ds-motion-duration-normal);
+    transition-duration: calc(
+      var(--ds-motion-duration-normal) * var(--ds-motion-tempo, 1)
+    );
     transition-timing-function: var(--ds-motion-easing-standard);
   }
   @media (prefers-reduced-motion: reduce) {

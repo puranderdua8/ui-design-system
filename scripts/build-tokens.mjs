@@ -8,6 +8,7 @@
 //                                dark?: { vars, refs } (only what the mode changes) }
 //   <outDir>/layers.css          shared stacking scale --ds-layer-* (not per theme)
 //   <outDir>/defaults.css        tokens/defaults/ in a low-priority layer
+// Each theme's springs become --ds-motion-spring-* (lib/spring.mjs, D-188).
 // Each theme file includes the defaults it does not override. A default
 // primitive that only a mode uses is with that mode's values, not in light.
 // Other shared primitives (breakpoints) are validated, not emitted.
@@ -19,6 +20,7 @@ import StyleDictionary from "style-dictionary";
 import { fileHeader, formattedVariables } from "style-dictionary/utils";
 import { LETTER_SPACING_PATH, toLegacyValue } from "./lib/dtcg.mjs";
 import { loadResolver } from "./lib/resolver.mjs";
+import { springTokens } from "./lib/spring.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DEFAULT_OUT = join(root, "packages/ui/src/styles/generated");
@@ -320,7 +322,11 @@ export async function buildTokens(
     const sd = new StyleDictionary({
       usesDtcg: true,
       preprocessors: [PREPROCESSOR],
-      tokens: prune(defaults, new Set([...overridden, ...only])),
+      // With the --ds-motion-spring-* curves of this theme's springs (D-188).
+      tokens: mergeTrees(
+        prune(defaults, new Set([...overridden, ...only])),
+        springTokens(readTree([...resolver.defaults, ...sources])),
+      ),
       source: [...sources, ...semantic],
       // Typography composites become per-property tokens, e.g.
       // --ds-type-body-font-size.
@@ -366,7 +372,7 @@ export async function buildTokens(
   }
   writeLayers(shared, buildPath);
   await writeDefaults(
-    prune(defaults, only),
+    mergeTrees(prune(defaults, only), springTokens(defaults)),
     [...themes[resolver.defaultTheme], ...semantic],
     buildPath,
   );
