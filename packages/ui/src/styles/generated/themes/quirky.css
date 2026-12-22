@@ -60,6 +60,31 @@
   --ds-state-layer-focus: 0.1; /** State layer strength on keyboard focus. */
   --ds-state-layer-press: 0.1; /** State layer strength while pressed. */
   --ds-state-layer-drag: 0.16; /** State layer strength while dragged. */
+  --ds-spring-effects-fast-stiffness: 3800;
+  --ds-spring-effects-fast-damping: 1;
+  --ds-spring-effects-normal-stiffness: 1600;
+  --ds-spring-effects-normal-damping: 1;
+  --ds-spring-effects-slow-stiffness: 800;
+  --ds-spring-effects-slow-damping: 1;
+  --ds-spring-spatial-fast-stiffness: 800;
+  --ds-spring-spatial-fast-damping: 0.6;
+  --ds-spring-spatial-normal-stiffness: 380;
+  --ds-spring-spatial-normal-damping: 0.7;
+  --ds-spring-spatial-slow-stiffness: 200;
+  --ds-spring-spatial-slow-damping: 0.75;
+  --ds-motion-tempo: 1; /** Multiplies every duration where it is used; above 1 is slower. */
+  --ds-motion-spring-spatial-fast: linear(0, 0.024 2.5%, 0.136 6.5%, 0.5 14.9%, 0.788 22.1%, 0.955 28.1%, 1.056 34.5%, 1.095 42.4%, 1.001 72.7%, 1);
+  --ds-motion-spring-spatial-fast-duration: 322ms;
+  --ds-motion-spring-spatial-normal: linear(0, 0.014 2.5%, 0.112 7.7%, 0.444 18.6%, 0.724 28.5%, 0.893 37.1%, 0.997 46.5%, 1.044 58.8%, 1);
+  --ds-motion-spring-spatial-normal-duration: 359ms;
+  --ds-motion-spring-spatial-slow: linear(0, 0.011 2.1%, 0.1 7.1%, 0.427 18%, 0.699 27.8%, 0.868 36.6%, 0.974 46.4%, 1.025 59.7%, 1);
+  --ds-motion-spring-spatial-slow-duration: 508ms;
+  --ds-motion-spring-effects-fast: linear(0, 0 0.4%, 0.054 5%, 0.563 25.3%, 0.742 35.5%, 0.868 47.4%, 0.952 64.1%, 1);
+  --ds-motion-spring-effects-fast-duration: 121ms;
+  --ds-motion-spring-effects-normal: linear(0, 0 0.4%, 0.052 4.9%, 0.553 24.9%, 0.738 35.3%, 0.867 47.4%, 0.951 64%, 1);
+  --ds-motion-spring-effects-normal-duration: 186ms;
+  --ds-motion-spring-effects-slow: linear(0, 0 0.4%, 0.054 5%, 0.553 24.9%, 0.738 35.3%, 0.867 47.4%, 0.951 64%, 1);
+  --ds-motion-spring-effects-slow-duration: 263ms;
   --ds-space-1: 0.25rem;
   --ds-space-1-5: 0.375rem;
   --ds-space-2: 0.5rem;
@@ -168,6 +193,10 @@
   --ds-viz-4: var(--ds-color-viz-light-4); /** Chart series 4; 3:1 against the canvas, subtle and raised surfaces. */
   --ds-viz-5: var(--ds-color-viz-light-5); /** Chart series 5; 3:1 against the canvas, subtle and raised surfaces. */
   --ds-viz-6: var(--ds-color-viz-light-6); /** Chart series 6; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-motion-duration-fast: var(--ds-duration-100); /** Quick feedback: hover, press, focus. */
+  --ds-motion-duration-normal: var(--ds-duration-200); /** Standard transitions: open, close, expand. */
+  --ds-motion-easing-standard: var(--ds-easing-in-out); /** Default curve for most transitions. */
+  --ds-motion-easing-emphasized: var(--ds-easing-out-strong); /** Decisive curve for elements entering the screen. */
   --ds-radius-control: var(--ds-radius-md); /** Corner radius shared by controls. */
   --ds-radius-card: var(--ds-radius-lg); /** Corner radius of cards and panels. */
   --ds-radius-pill: var(--ds-radius-full); /** Fully rounded ends: badges, chips, pills. */
@@ -209,10 +238,6 @@
   --ds-control-md-height: var(--ds-size-control-md); /** Medium control height. */
   --ds-control-md-padding-x: var(--ds-space-4); /** Medium control horizontal padding. */
   --ds-control-md-font-size: var(--ds-font-size-base); /** Medium control label size. */
-  --ds-motion-duration-fast: var(--ds-duration-100); /** Quick feedback: hover, press, focus. */
-  --ds-motion-duration-normal: var(--ds-duration-200); /** Standard transitions: open, close, expand. */
-  --ds-motion-easing-standard: var(--ds-easing-in-out); /** Default curve for most transitions. */
-  --ds-motion-easing-emphasized: var(--ds-easing-out-strong); /** Decisive curve for elements entering the screen. */
   --ds-layout-gap-xs: var(--ds-space-2); /** Tightest gap between related items. */
   --ds-layout-gap-sm: var(--ds-space-3); /** Small gap. */
   --ds-layout-gap-md: var(--ds-space-4); /** Default gap. */

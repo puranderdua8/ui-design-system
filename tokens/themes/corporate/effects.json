@@ -80,5 +80,61 @@
     "out-strong": {
       "$value": [0.2, 0, 0, 1]
     }
+  },
+  "spring": {
+    "$type": "number",
+    "$description": "Crisp character: stiff springs that stop without a bounce.",
+    "spatial": {
+      "fast": {
+        "stiffness": {
+          "$value": 1800
+        },
+        "damping": {
+          "$value": 1
+        }
+      },
+      "normal": {
+        "stiffness": {
+          "$value": 1000
+        },
+        "damping": {
+          "$value": 1
+        }
+      },
+      "slow": {
+        "stiffness": {
+          "$value": 500
+        },
+        "damping": {
+          "$value": 1
+        }
+      }
+    },
+    "effects": {
+      "fast": {
+        "stiffness": {
+          "$value": 5000
+        },
+        "damping": {
+          "$value": 1
+        }
+      },
+      "normal": {
+        "stiffness": {
+          "$value": 2400
+        },
+        "damping": {
+          "$value": 1
+        }
+      },
+      "slow": {
+        "stiffness": {
+          "$value": 1200
+        },
+        "damping": {
+          "$value": 1
+        }
+      }
+    }
   }
 }

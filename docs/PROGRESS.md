@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** S71. See `docs/HANDOFF.md`.
+- **Next session:** S72. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -128,7 +128,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S68 Dark role map                                                            | M24       | ☑      |
 | S69 Theme, mode and direction as attributes                                  | M24       | ☑      |
 | S70 Colour roles and state layers                                            | M24       | ☑      |
-| S71 Springs, tempo, character                                                | M24       | ☐      |
+| S71 Springs, tempo, character                                                | M24       | ☑      |
 | S72 Sizes, corners, density, contrast                                        | M24       | ☐      |
 | S73 Flagship theme                                                           | M24       | ☐      |
 | S74 ui 1.1.0 release prep                                                    | M24       | ☐      |
@@ -1156,6 +1156,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-187.
 - Next: S71.
 
+### S71 — Springs, tempo, character — 2026-12-22
+
+- Branch `s71-springs-tempo` cut from `main` (4c29354) at 16:34 IST. Ended 16:45 IST.
+- Done: spring tokens in the defaults, `scripts/lib/spring.mjs` (curves and settling times), `--ds-motion-tempo` in the transition recipes, `--ds-motion-travel`, characters for Corporate, Nature and Quirky, `pnpm test:scripts` in `check`, `e2e/motion.spec.ts`.
+- Verified: each shipped spring's curve is within 1% of the equation and no effects curve passes 1; with reduced motion the probe does not move and checkbox, radio and tab reach their state in three browsers; `pnpm check` exit 0 and `test-second-theme` OK. Planted faults (travel left at 1, a looser fit) each failed a test.
+- Not verified: how the springs feel (no component uses one yet); site e2e.
+- Decisions: D-188.
+- Next: S72.
+
 ## Retro (Release 1)
 
 - **Time per session:** not tracked per session. From merge times: S13–S25 and H1 on 2026-10-19 and 10-20 (thirteen sessions in about two days, the plan's 60-minute slots were not the limit); MH H1–H10 from 10-21 to 11-12 (H3–H7 within about 4 hours on 11-11); S26–S28 on 11-12 and 11-13 (18:10 to 18:42 on 11-12 for S26–S28 prep); S29–S31 on 11-13 (14:35 to 15:44); S32 on 11-14 (11:22 to 11:49), S33 12:52, A1 13:06 to 13:20, S34 14:52, S35 the same day. The maintainer: add real figures.
@@ -1232,6 +1241,8 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
 ## Parking lot (out of scope, later)
 
+- S71: the pinned Builder exports no `spring.*` override, so an exported Corporate, Nature or Quirky gets the default springs. Handle when the site pins a release with springs.
+- S71: springs have no Tailwind bridge and no recipe; add with the first component that moves.
 - S70: status, chart and danger colours are checked on canvas, subtle and raised only; add the other tones when a component draws them there.
 - S70: only the `input.*` roles of the new roles have a Tailwind bridge; bridge the others with the first component that uses them.
 

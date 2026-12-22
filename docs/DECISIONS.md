@@ -193,6 +193,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-185 A field on a tone is bounded by its fill or its outline
 - D-186 How theme and mode nest as attributes
 - D-187 Field roles, state layer and chart-colour check
+- D-188 Springs, tempo, character and travel
 
 ### D-001
 
@@ -1273,3 +1274,9 @@ A theme element (`:root`, `[data-ds-theme="<name>"]`) holds both values of every
 A field has its own roles, `input.fg`, `input.fg-muted`, `input.accent` and `input.accent-fg`, which no tone re-points; they replace the B06 recipes. A field that holds app content (Select, toggle item, radio card) uses `.ds-field-content`, which gives that content the field's text colours. Hover, focus, press and drag are one recipe, `.ds-state-layer` (`currentColor` at 8, 10, 10 and 16 percent), so new actions have no hover or active tokens. In the contrast matrix a role may name its tones with `on`, and `distinct` lists colours that must stay 0.1 apart in OKLab for normal, protan, deutan and tritan vision. Only the ramp steps a role uses were added. D-185 is kept: the outline follows the tone through `border.control`.
 
 **Why:** `input.fg` alone left the card description, the radio dot and the check mark unreadable on dark tones. A dark fill still cannot stand out 3:1 from a dark band.
+
+### D-188
+
+A spring is two number tokens, a stiffness and a damping ratio (mass 1), in `tokens/defaults/`. The build (`scripts/lib/spring.mjs`) writes `--ds-motion-spring-<kind>-<speed>` as `linear()` with the fewest points on the curve within 1%, and `-duration` as the time to settle within 0.5%. Effects springs need a damping ratio of exactly 1. A theme has its character by overriding spring primitives; there is no `character` token. `motion.tempo` is 1 in every theme and is applied where a duration is used, so existing durations and easings keep their values. `--ds-motion-travel` is CSS in `theme.css`, not a token: a theme must not be able to beat the reduced-motion preference.
+
+**Why:** Nature already has longer durations, so changing tempo would have changed 1.x timing. Applying tempo at use keeps one rule for old durations and springs, also when an app overrides it on part of a page.

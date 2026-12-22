@@ -18,9 +18,10 @@
     "knip": "knip",
     "upstream:diff": "node scripts/upstream-diff.mjs",
     "test:hooks": "node --test .claude/hooks/block-file-bash.test.mjs",
+    "test:scripts": "node --test scripts/lib/spring.test.mjs",
     "check:compiler": "node scripts/check-react-compiler.mjs",
     "check:handoff": "node --test scripts/check-handoff.test.mjs && node scripts/check-handoff.mjs",
-    "check": "pnpm lint && pnpm knip && pnpm test:hooks && pnpm check:handoff && pnpm check:compiler && pnpm tokens:check && pnpm typecheck && pnpm test && pnpm build && node scripts/check-client-exports.mjs && pnpm --filter @puranderdua/ui playground:check && pnpm --filter @puranderdua/ui test:layout && pnpm --filter docs test:stories && pnpm --filter docs build-storybook"
+    "check": "pnpm lint && pnpm knip && pnpm test:hooks && pnpm test:scripts && pnpm check:handoff && pnpm check:compiler && pnpm tokens:check && pnpm typecheck && pnpm test && pnpm build && node scripts/check-client-exports.mjs && pnpm --filter @puranderdua/ui playground:check && pnpm --filter @puranderdua/ui test:layout && pnpm --filter docs test:stories && pnpm --filter docs build-storybook"
   },
   "devDependencies": {
     "@babel/core": "^7.29.13",

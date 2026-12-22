@@ -128,6 +128,45 @@ The chart colours stay apart for normal vision, protanopia, deuteranopia and tri
 
 **State layer.** `.ds-state-layer` lays the content colour over an element's fill: 8% on hover, 10% on keyboard focus, 10% while pressed, 16% while dragged (`[data-dragged]`), from the `state.layer.*` tokens. A disabled control gets none. Use it on a fill with one colour, in place of hover and pressed colour tokens.
 
+## Motion
+
+**Springs.** A spring is a stiffness and a damping ratio, in `spring.<kind>.<speed>.*`. There are two kinds, each `fast`, `normal` and `slow`:
+
+- `spatial` moves and resizes things. A damping ratio under 1 overshoots.
+- `effects` drives colour and opacity. Its damping ratio is 1, so it never overshoots; the build rejects another.
+
+The build writes each spring as `--ds-motion-spring-<kind>-<speed>`, a `linear()` easing within 1% of the spring, and `--ds-motion-spring-<kind>-<speed>-duration`, its settling time. The stiffness and damping stay readable as `--ds-spring-*` for an animation library. These variables are built from the tokens: changing a `--ds-spring-*` variable at run time does not change the curve.
+
+**Character.** A theme has a character through the springs it overrides: Base is moderate, Corporate crisp (no bounce), Nature slow, Quirky expressive (spatial springs overshoot).
+
+**Tempo.** `--ds-motion-tempo` (1 in every theme) multiplies every duration; above 1 is slower. The `.ds-transition` classes apply it. In your own rule, multiply too.
+
+**Travel.** `--ds-motion-travel` is 1, and 0 when the reader asks for reduced motion. Multiply every distance you move by it, so nothing changes position and the new state still arrives:
+
+```css
+.panel {
+  translate: 0 calc(1rem * var(--ds-motion-travel));
+  opacity: 0;
+  transition:
+    translate
+      calc(
+        var(--ds-motion-spring-spatial-normal-duration) * var(--ds-motion-tempo)
+      )
+      var(--ds-motion-spring-spatial-normal),
+    opacity
+      calc(
+        var(--ds-motion-spring-effects-normal-duration) * var(--ds-motion-tempo)
+      )
+      var(--ds-motion-spring-effects-normal);
+}
+.panel[data-open] {
+  translate: 0 0;
+  opacity: 1;
+}
+```
+
+`--ds-motion-duration-*` and `--ds-motion-easing-*` work as before.
+
 ## Fonts
 
 All fonts are free Google Fonts. The theme token names the family with a system fallback; the consumer loads the font. Plain `<link>` for all of them (what Storybook does, in `apps/docs/.storybook/preview-head.html`):
