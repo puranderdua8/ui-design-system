@@ -1208,8 +1208,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Branch `s69b-webkit-select-tests` cut from `main` (d37f5fc) at 13:35 IST. Ended 14:25 IST. The Mac slept for much of it.
 - Cause: with the display off, headless WebKit on macOS delivers a mouse click at the wrong place (measured: asked for 640,300, received at -480,1414, outside the 1280×800 window). The failing runs of 2026-12-22 fell in display-off times in `pmset -g log`; the same probe passed once the display was on. Linux CI was not affected.
 - Done: the four tests in `layout.spec.ts` open the `Select` with Enter; R22 also picks its option with End and Enter, after the hit test that was already there.
-- Verified: `test:layout` 273 passed, 3 skipped, three runs in a row; `pnpm check` exit 0. All with the display on.
-- Not verified: a run of the fixed tests with the display off.
+- Verified: `test:layout` 273 passed, 3 skipped, three runs in a row; `pnpm check` exit 0. All with the display on. Then with the display off (`pmset displaysleepnow`, 14:27:49 to 14:29:35): `test:layout` 273 passed, and in WebKit three of the old tests from `main` (lines 955, 1085, 1238) timed out; the fourth was not in the control's filter.
 - Decisions: none.
 - Next: S70, after PR 118.
 

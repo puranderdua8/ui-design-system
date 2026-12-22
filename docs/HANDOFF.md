@@ -33,5 +33,5 @@ Merge PR 118, then S70: colour roles and state layers. Read the "S70" section of
 
 ## Proof
 
-- `pnpm check`: exit 0. `test:layout`: 273 passed, three runs in a row, display on.
-- Not run with the display off since the fix.
+- `pnpm check`: exit 0. `test:layout`: 273 passed, three runs in a row with the display on and once
+  with it off; three of the old tests timed out in that same display-off window.
