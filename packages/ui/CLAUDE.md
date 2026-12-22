@@ -15,6 +15,6 @@
   - Single controls use `Field`; groups of controls use `Fieldset`.
 - **Adopted components (D-049):** interactive components are adapted from shadcn new-york-v4 source, with a provenance doc in `docs/provenance/`. Radix comes only from the individual `@radix-ui/react-*` packages, never the `radix-ui` umbrella (D-093); icons come only from `lucide-react`. Client components start with `"use client"`, and the package build must keep it. Portal components accept a `container` prop (it wins over `ThemeScope`).
 - Text/Heading: the `as` prop (HTML element) is independent of `variant` (visual role).
-- Button: `type="button"` by default; variants `primary | secondary`; sizes `sm | md`; visible focus ring from the `focus.ring` token.
+- Button: `type="button"` by default; variants `primary | secondary`; sizes `xs | sm | md | lg | xl`; visible focus ring from the `focus.ring` token.
 
 To add or change a component, follow [`CONTRIBUTING.md`](../../CONTRIBUTING.md#adding-or-changing-a-component).

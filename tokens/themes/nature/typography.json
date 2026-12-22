@@ -61,7 +61,9 @@
           "unit": "rem"
         },
         "$description": "52px"
-      }
+      },
+      "hero-min": { "$value": { "value": 3.25, "unit": "rem" } },
+      "hero-max": { "$value": { "value": 5.25, "unit": "rem" } }
     },
     "weight": {
       "$type": "fontWeight",

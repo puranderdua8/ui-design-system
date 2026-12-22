@@ -13,6 +13,9 @@ export type TextDirection = "ltr" | "rtl";
 /** Colour mode of a subtree; `system` follows `prefers-color-scheme`. */
 export type ThemeMode = "light" | "dark" | "system";
 
+/** How tight a subtree is; `comfortable` is the default. */
+export type ThemeDensity = "compact" | "comfortable" | "spacious";
+
 type Vars = Record<string, string | number>;
 
 type ScopeValue = {
@@ -20,6 +23,7 @@ type ScopeValue = {
   /** The inline style the scope puts on its element. */
   style: Vars;
   mode: ThemeMode | undefined;
+  density: ThemeDensity | undefined;
 };
 
 // Without `darkVars` the scope is light and writes `vars` as they are. With
@@ -44,7 +48,7 @@ const scopeStyle = (vars: Vars, darkVars: Vars | undefined): Vars => {
   return style;
 };
 
-// The nearest ThemeScope's theme name, style and mode, for ScopedPortal.
+// The nearest ThemeScope's theme name, style, mode and density, for ScopedPortal.
 const ScopeContext = React.createContext<ScopeValue | null>(null);
 
 // The nearest explicit direction (a DirectionProvider or a ThemeScope `dir`).
@@ -85,7 +89,7 @@ export type ScopedPortalProps = {
 /**
  * Portals its children to `document.body` (or `container`) and re-applies what
  * a portal loses by leaving the tree: the nearest `ThemeScope`'s `data-ds-theme`,
- * `data-ds-mode` and resolved vars, its text direction, and the raised surface tone
+ * `data-ds-mode`, `data-ds-density` and resolved vars, its text direction, and the raised surface tone
  * (`ds-tone-raised`), because overlays are raised surfaces. The enclosing
  * Section or Banner tone is deliberately not carried over: a list that opens
  * from a dark band is still a light, raised layer.
@@ -109,6 +113,7 @@ export const ScopedPortal = ({
     "data-slot": "scoped-portal",
     "data-ds-theme": scope?.theme,
     "data-ds-mode": scope?.mode,
+    "data-ds-density": scope?.density,
     dir,
     style: scope?.style as CSSProperties | undefined,
   };
@@ -164,6 +169,11 @@ export type ThemeScopeProps = Omit<ElementProps<"div">, "style" | "dir"> & {
    */
   mode?: ThemeMode | undefined;
   /**
+   * Density of the scope, written to `data-ds-density`. Omit it to inherit the
+   * density around the scope.
+   */
+  density?: ThemeDensity | undefined;
+  /**
    * Text direction of the scope. Sets the `dir` attribute and tells Radix
    * components (see `DirectionProvider`). Omit it to inherit the page.
    */
@@ -181,6 +191,7 @@ export const ThemeScope = ({
   vars,
   darkVars,
   mode,
+  density,
   dir,
   style,
   children,
@@ -200,10 +211,19 @@ export const ThemeScope = ({
       data-slot="theme-scope"
       data-ds-theme={theme}
       data-ds-mode={mode}
+      data-ds-density={density}
       style={{ ...own, ...style }}
     >
-      {/* A portal leaves this element, so it needs the mode set further out. */}
-      <ScopeContext value={{ theme, style: own, mode: mode ?? parent?.mode }}>
+      {/* A portal leaves this element, so it needs the mode and density set
+          further out. */}
+      <ScopeContext
+        value={{
+          theme,
+          style: own,
+          mode: mode ?? parent?.mode,
+          density: density ?? parent?.density,
+        }}
+      >
         {dir ? (
           <DirectionProvider dir={dir}>{children}</DirectionProvider>
         ) : (

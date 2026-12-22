@@ -194,6 +194,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-186 How theme and mode nest as attributes
 - D-187 Field roles, state layer and chart-colour check
 - D-188 Springs, tempo, character and travel
+- D-189 Density is one scale applied in the bridge; more contrast uses `!important`
 
 ### D-001
 
@@ -1280,3 +1281,9 @@ A field has its own roles, `input.fg`, `input.fg-muted`, `input.accent` and `inp
 A spring is two number tokens, a stiffness and a damping ratio (mass 1), in `tokens/defaults/`. The build (`scripts/lib/spring.mjs`) writes `--ds-motion-spring-<kind>-<speed>` as `linear()` with the fewest points on the curve within 1%, and `-duration` as the time to settle within 0.5%. Effects springs need a damping ratio of exactly 1. A theme has its character by overriding spring primitives; there is no `character` token. `motion.tempo` is 1 in every theme and is applied where a duration is used, so existing durations and easings keep their values. `--ds-motion-travel` is CSS in `theme.css`, not a token: a theme must not be able to beat the reduced-motion preference.
 
 **Why:** Nature already has longer durations, so changing tempo would have changed 1.x timing. Applying tempo at use keeps one rule for old durations and springs, also when an app overrides it on part of a page.
+
+### D-189
+
+`data-ds-density` only sets `--ds-density-scale`. The Tailwind bridge in `theme.css` multiplies control heights, control and menu item padding and gaps by it, with `control.target-min` as the floor for heights; no `--ds-control-*` variable changes. A compact tab trigger is 28px in Base, under the 32px of D-076 and over the 24px minimum. `prefers-contrast: more` re-points muted text and border roles with `!important` in `foundations.css`. The `hero` role's token size is its smallest; `hero.max-size` and the fluid middle value are applied in the bridge.
+
+**Why:** a theme file declares the `--ds-control-*` roles unlayered on the theme element, so a density rule that re-declared them would lose on the same element, and an older theme file would ignore it. The contrast rule has to beat those files too.

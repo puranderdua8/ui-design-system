@@ -105,6 +105,7 @@ export type {
   DirectionProviderProps,
   ScopedPortalProps,
   TextDirection,
+  ThemeDensity,
   ThemeMode,
   ThemeScopeProps,
 } from "./components/theme-scope";

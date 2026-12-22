@@ -77,7 +77,10 @@
           "value": 2.75,
           "unit": "rem"
         }
-      }
+      },
+      "xs": { "$value": { "value": 1.75, "unit": "rem" } },
+      "lg": { "$value": { "value": 3.25, "unit": "rem" } },
+      "xl": { "$value": { "value": 3.75, "unit": "rem" } }
     },
     "target": {
       "min": {
@@ -184,6 +187,9 @@
         "unit": "rem"
       }
     },
+    "xs": { "$value": { "value": 0.25, "unit": "rem" } },
+    "xl": { "$value": { "value": 1.75, "unit": "rem" } },
+    "2xl": { "$value": { "value": 2.25, "unit": "rem" } },
     "full": {
       "$value": {
         "value": 9999,

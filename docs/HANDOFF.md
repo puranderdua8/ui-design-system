@@ -1,30 +1,30 @@
 # Handoff
 
-Updated: S71, commit 4c29354
+Updated: S72, commit b8b2db6
 
 ## Now
 
-S71 added springs as tokens (`spring.*`, built into `--ds-motion-spring-*` and `-duration`),
-`--ds-motion-tempo` in the transition recipes, `--ds-motion-travel` (0 under reduced motion) and
-a character for Corporate, Nature and Quirky (D-188, `docs/themes.md`). No component uses a
-spring yet.
+S72 added control sizes `xs`, `lg`, `xl`, a fluid `hero` type role (`.ds-type-hero`), radius roles
+`detail`, `overlay`, `feature` with `.ds-nest`, `data-ds-density` (also a `ThemeScope` prop) and
+`prefers-contrast: more` (D-189, `docs/themes.md`). Defaults look as on `main`.
 
 ## Next
 
-S72: sizes, corners, density, contrast. Read the "S72" section of docs/PLAN.md.
+S73: flagship theme. Read the "S73" section of docs/PLAN.md. The maintainer first names the theme,
+one thing it must feel like and one it must never look like.
 
 ## Do not repeat
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
-- The D-043 hook rejects `cat`, `sed`, `tail`, `echo >` and `node -e` with `fs`.
+- The D-043 hook rejects `cat`, `sed`, `tail`, `echo >`, `>` redirects and `node -e` with `fs`.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
-- A theme that overrides a default fails the site's folder-equality test unless that test skips
-  names newer than the pinned package (`engine.test.ts`, S71).
+- A theme may override a new default; the site's folder-equality test skips those names.
 - `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
 - After a planted fault in `build-tokens.mjs`, run `pnpm tokens:build`: the CSS stays broken.
-- In browser tests, open a `Select` with the keyboard: a WebKit mouse click can miss while the
-  display is off. WebKit focuses with Alt+Tab. The layout gallery is `/?case=environments`.
+- WebKit mouse tests fail with the display off: run `caffeinate -d -u -i pnpm check`.
+- Borders transition: emulate reduced motion before comparing colours in a browser test.
+- Firefox applies an emulated `contrast` only after a page load.
 
 ## Open
 
@@ -36,5 +36,5 @@ S72: sizes, corners, density, contrast. Read the "S72" section of docs/PLAN.md.
 
 ## Proof
 
-- `pnpm check`: exit 0 on the branch, `test:layout` 321 passed, 3 skipped.
-- `node scripts/test-second-theme.mjs`: OK.
+- `pnpm check`: exit 0 on the branch, display held awake.
+- Geometry and computed styles of eight fixture cases: identical to `main` in three browsers.

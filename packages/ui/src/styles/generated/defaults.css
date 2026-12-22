@@ -19,6 +19,14 @@
     --ds-color-viz-light-4: #a962bd;
     --ds-color-viz-light-5: #745500;
     --ds-color-viz-light-6: #6a192b;
+    --ds-size-control-xs: 1.5rem;
+    --ds-size-control-lg: 3rem;
+    --ds-size-control-xl: 3.5rem;
+    --ds-radius-xs: 0.125rem;
+    --ds-radius-xl: 1rem;
+    --ds-radius-2xl: 1.5rem;
+    --ds-font-size-hero-min: 3rem; /** Hero text on a narrow screen. */
+    --ds-font-size-hero-max: 5rem; /** Hero text on a wide screen. */
     --ds-motion-tempo: 1; /** Multiplies every duration where it is used; above 1 is slower. */
     --ds-motion-spring-spatial-fast: linear(0, 0.003 1.5%, 0.074 8%, 0.477 27.7%, 0.696 40.6%, 0.845 54.1%, 0.942 70.7%, 1);
     --ds-motion-spring-spatial-fast-duration: 147ms;
@@ -48,6 +56,11 @@
     --ds-spring-effects-normal-damping: 1;
     --ds-spring-effects-slow-stiffness: 800;
     --ds-spring-effects-slow-damping: 1;
+    --ds-density-compact: 0.875; /** Scales control heights, padding and gaps under data-ds-density="compact". */
+    --ds-density-spacious: 1.125; /** The same scale under data-ds-density="spacious". Comfortable is 1. */
+    --ds-radius-detail: var(--ds-radius-xs); /** Corners of small details inside a control: tags, swatches, keys. */
+    --ds-radius-overlay: var(--ds-radius-xl); /** Corners of large floating surfaces: dialogs, sheets. */
+    --ds-radius-feature: var(--ds-radius-2xl); /** Corners of large feature blocks: hero panels, showcase cards. */
     --ds-accent-bg: var(--ds-color-accent-100); /** Soft accent fill: a tinted chip or highlighted block; content on it uses accent.fg. */
     --ds-accent-fg: var(--ds-color-accent-800); /** Text and icons on accent.bg; 4.5:1. */
     --ds-surface-muted: var(--ds-color-neutral-100); /** Muted fill behind grouped or secondary content, one step past surface.subtle. */
@@ -68,11 +81,29 @@
     --ds-action-tonal-fg: var(--ds-color-brand-800); /** Text and icons on action.tonal.bg; 4.5:1. */
     --ds-action-danger-bg: var(--ds-color-red-700); /** Destructive action fill; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-action-danger-fg: var(--ds-color-white); /** Text and icons on action.danger.bg; 4.5:1. */
+    --ds-control-xs-height: var(--ds-size-control-xs); /** Extra small control height. */
+    --ds-control-xs-padding-x: var(--ds-space-2); /** Extra small control horizontal padding. */
+    --ds-control-xs-font-size: var(--ds-font-size-xs); /** Extra small control label size. */
+    --ds-control-xs-line-height: var(--ds-font-line-height-normal); /** Extra small control label line height (unitless). */
+    --ds-control-lg-height: var(--ds-size-control-lg); /** Large control height. */
+    --ds-control-lg-padding-x: var(--ds-space-6); /** Large control horizontal padding. */
+    --ds-control-lg-font-size: var(--ds-font-size-lg); /** Large control label size. */
+    --ds-control-lg-line-height: var(--ds-font-line-height-normal); /** Large control label line height (unitless). */
+    --ds-control-xl-height: var(--ds-size-control-xl); /** Extra large control height. */
+    --ds-control-xl-padding-x: var(--ds-space-8); /** Extra large control horizontal padding. */
+    --ds-control-xl-font-size: var(--ds-font-size-xl); /** Extra large control label size. */
+    --ds-control-xl-line-height: var(--ds-font-line-height-normal); /** Extra large control label line height (unitless). */
+    --ds-type-hero-font-family: var(--ds-font-family-heading); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-font-size: var(--ds-font-size-hero-min); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-font-weight: var(--ds-font-weight-bold); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-line-height: var(--ds-font-line-height-tight); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-letter-spacing: var(--ds-font-letter-spacing-tight); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
     --ds-viz-1: var(--ds-color-viz-light-1); /** Chart series 1; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-2: var(--ds-color-viz-light-2); /** Chart series 2; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-3: var(--ds-color-viz-light-3); /** Chart series 3; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-4: var(--ds-color-viz-light-4); /** Chart series 4; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-5: var(--ds-color-viz-light-5); /** Chart series 5; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-6: var(--ds-color-viz-light-6); /** Chart series 6; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-hero-max-size: var(--ds-font-size-hero-max); /** Largest size of the hero type role. */
   }
 }
