@@ -3,6 +3,8 @@
 //   <outDir>/themes/<name>.css   :root vars, prefix --ds-, references kept
 //   <outDir>/themes/<name>.json  { vars: resolved map, refs: semantic -> primitive }
 //   <outDir>/layers.css          shared stacking scale --ds-layer-* (not per theme)
+//   <outDir>/defaults.css        tokens/defaults/ in a low-priority layer
+// Each theme file includes the defaults it does not override.
 // Other shared primitives (breakpoints) are validated, not emitted.
 // Usage: node scripts/build-tokens.mjs [outDir]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -118,17 +120,60 @@ StyleDictionary.registerPreprocessor({
   preprocessor: (dictionary) => convert(dictionary, [], undefined),
 });
 
+const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
+
+// Token paths ("color.brand.600") in a DTCG tree.
+const tokenPaths = (node, path = []) =>
+  Object.entries(node).flatMap(([key, child]) => {
+    if (key.startsWith("$") || !isNode(child)) return [];
+    const p = [...path, key];
+    return "$value" in child ? [p.join(".")] : tokenPaths(child, p);
+  });
+
+// The defaults without the tokens in `taken`. A theme's override must replace
+// a default whole: Style Dictionary deep-merges, which would keep parts of the
+// default's value (an alpha, a second shadow layer).
+function prune(node, taken, path = []) {
+  const out = {};
+  for (const [key, child] of Object.entries(node)) {
+    const p = [...path, key];
+    if (key.startsWith("$") || !isNode(child)) out[key] = child;
+    else if (!("$value" in child)) out[key] = prune(child, taken, p);
+    else if (!taken.has(p.join("."))) out[key] = child;
+  }
+  return out;
+}
+
+// Merges the default files into one tree.
+function mergeTrees(into, from) {
+  for (const [key, child] of Object.entries(from))
+    into[key] =
+      isNode(child) && isNode(into[key]) && !("$value" in child)
+        ? mergeTrees(into[key], child)
+        : child;
+  return into;
+}
+
 // Builds every theme in the manifest; returns the output dir and theme names.
 export async function buildTokens(
   outDir = DEFAULT_OUT,
   tokensDir = join(root, "tokens"),
 ) {
   const buildPath = resolve(outDir) + "/";
-  const { themes, semantic, shared } = loadResolver(tokensDir);
+  const resolver = loadResolver(tokensDir);
+  const { themes, semantic, shared } = resolver;
+  const defaults = resolver.defaults.reduce(
+    (tree, file) => mergeTrees(tree, readJson(file)),
+    {},
+  );
   for (const [name, sources] of Object.entries(themes)) {
+    const overridden = new Set(
+      sources.flatMap((file) => tokenPaths(readJson(file))),
+    );
     const sd = new StyleDictionary({
       usesDtcg: true,
       preprocessors: [PREPROCESSOR],
+      tokens: prune(defaults, overridden),
       source: [...sources, ...semantic],
       // Typography composites become per-property tokens, e.g.
       // --ds-type-body-font-size.
@@ -158,8 +203,55 @@ export async function buildTokens(
     await sd.buildAllPlatforms();
   }
   writeLayers(shared, buildPath);
+  await writeDefaults(
+    defaults,
+    [...themes[resolver.defaultTheme], ...semantic],
+    buildPath,
+  );
   return buildPath;
 }
+
+// The defaults alone, as `defaults.css`, for foundations.css. The layer sits
+// inside Tailwind's lowest one, so theme files (unlayered) and an app's own
+// layers beat it. Only :root: declaring them on a nested element would replace
+// values inherited from an override above it. `context` (the default theme and
+// the roles) is there so that a role's alias resolves; none of it is written.
+async function writeDefaults(defaults, context, buildPath) {
+  const names = new Set(tokenPaths(defaults));
+  const header =
+    "/**\n * Do not edit directly, this file was auto-generated.\n */\n";
+  let body = "";
+  if (names.size) {
+    const sd = new StyleDictionary({
+      usesDtcg: true,
+      preprocessors: [PREPROCESSOR],
+      // Merged here, so a default's value replaces the theme's.
+      tokens: [
+        ...context.map((file) => prune(readJson(file), names)),
+        prune(defaults, new Set()),
+      ].reduce(mergeTrees, {}),
+      expand: { include: ["typography"] },
+      // Silences the note that a role's target is not in this file: it is in
+      // the theme file.
+      log: { verbosity: "silent", warnings: "disabled" },
+      platforms: { css: { prefix: "ds", transformGroup: "css" } },
+    });
+    const dictionary = await sd.getPlatformTokens("css");
+    const own = dictionary.allTokens.filter((t) => isDefault(t, names));
+    const variables = formattedVariables({
+      format: "css",
+      dictionary: { ...dictionary, allTokens: own },
+      outputReferences: true,
+      usesDtcg: true,
+    });
+    body = `\n@layer theme.ds-defaults {\n  :root {\n${variables.replace(/^/gm, "  ")}\n  }\n}\n`;
+  }
+  writeFileSync(join(buildPath, "defaults.css"), header + body);
+}
+
+// An expanded typography default is several tokens below the composite's path.
+const isDefault = (token, names) =>
+  token.path.some((_, i) => names.has(token.path.slice(0, i + 1).join(".")));
 
 // Shared (non-themeable) stacking scale: one `layers.css` with --ds-layer-*.
 // foundations.css includes it; themes never carry it (D-075).

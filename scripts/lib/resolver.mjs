@@ -1,6 +1,7 @@
 // Reads tokens/resolver.json (DTCG Resolver Module 2025.10 shape) and returns
-// absolute source paths: shared, semantic, and per theme. Only the subset of
-// the spec we use is supported; anything else is an error.
+// absolute source paths: shared, defaults (optional; themes may override
+// them), semantic, and per theme. Only the subset of the spec we use is
+// supported; anything else is an error.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -31,6 +32,9 @@ export function loadResolver(tokensDir) {
     errors.push(`resolver.json: version must be "2025.10"`);
   const shared = refs(json.sets?.shared?.sources, "sets.shared.sources");
   const semantic = refs(json.sets?.semantic?.sources, "sets.semantic.sources");
+  const defaults = json.sets?.defaults
+    ? refs(json.sets.defaults.sources, "sets.defaults.sources")
+    : [];
   const themeMod = json.modifiers?.theme;
   const modeMod = json.modifiers?.mode;
   const themes = {};
@@ -47,6 +51,7 @@ export function loadResolver(tokensDir) {
   }
   return {
     shared,
+    defaults,
     semantic,
     themes,
     defaultTheme: themeMod.default,

@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** S67. See `docs/HANDOFF.md`.
+- **Next session:** S68. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -124,7 +124,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S64 Switch to Release 3, handoff file                                        | M23       | ☑      |
 | S65 Two maintainer skills                                                    | M23       | ☑      |
 | S66 Eval prompts and baseline                                                | M23       | ☑      |
-| S67 Defaults for new tokens                                                  | M24       | ☐      |
+| S67 Defaults for new tokens                                                  | M24       | ☑      |
 | S68 Dark role map                                                            | M24       | ☐      |
 | S69 Theme, mode and direction as attributes                                  | M24       | ☐      |
 | S70 Colour roles and state layers                                            | M24       | ☐      |
@@ -1128,6 +1128,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - 2026-12-22: the saved runs were taken out of the PR at the maintainer's request and are git-ignored. CI on #114 had passed, e2e included.
 - Decisions: D-181.
 - Next: S67.
+
+### S67 — Defaults for new tokens — 2026-12-22
+
+- Branch `s67-token-defaults` cut from `main` (f960a2a) at 12:12 IST. Ended 12:20 IST.
+- Done: `tokens/defaults/` (empty), resolver, build, validation, `@layer theme.ds-defaults`, `docs/themes.md`.
+- Verified: 1.0.0 theme files compute as with `main`'s `foundations.css` in three browsers; planted missing and unknown keys fail; `pnpm check` exit 0, `test:layout` included. Evidence: `docs/evidence/release-3-s67-token-defaults.md`.
+- Not verified: a real default in a consumer app (the set is empty until S70 or S71).
+- Decisions: D-183.
+- Next: S68.
 
 ## Retro (Release 1)
 

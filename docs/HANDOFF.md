@@ -1,24 +1,26 @@
 # Handoff
 
-Updated: S66, commit acf00e7
+Updated: S67, commit f960a2a
 
 ## Now
 
-S66 saved the eval baseline for `ui` 1.0.1: 12 runs, all build. Counts and conditions are in
-`docs/evidence/release-3-s66-baseline.md`; outputs in `evals/baseline-1.0/` (local only). M23 is done.
+S67 added `tokens/defaults/` for tokens added after 1.0.0 (D-183, `docs/themes.md`). The set is
+empty, so no published CSS value changes. Proof: `docs/evidence/release-3-s67-token-defaults.md`.
 
 ## Next
 
-S67: defaults for new tokens. Read the "S67" section of docs/PLAN.md.
+S68: dark role map. Read the "S68" section of docs/PLAN.md.
 
 ## Do not repeat
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
 - The D-043 hook rejects `cat`, `sed`, `echo >` and `node -e` or `-p` with `fs`, also in a chain or heredoc.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
+- A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
 
 ## Open
 
+- S69: a new role is resolved on `:root`; an older JSON map on a nested scope does not re-resolve it.
 - S86 scores the saved runs. One run per prompt, under the conditions in D-181.
 - `evals/baseline-1.0/` is git-ignored: S86 must run where the folder still exists.
 - S63 looked undeployed on 2026-12-18: the live `/playground` answered 200, not a redirect. Deploy, then run the site e2e against it.
@@ -26,5 +28,4 @@ S67: defaults for new tokens. Read the "S67" section of docs/PLAN.md.
 
 ## Proof
 
-- `pnpm check` on this branch: **exit 1**. Four WebKit `Select` tests in `test:layout` time out, twice in
-  a row; `packages/` is identical to `main`. The other steps pass. CI on PR #114 passed, e2e included.
+- `pnpm check` on this branch: exit 0, the WebKit `Select` layout tests included (they timed out on 2026-12-18).

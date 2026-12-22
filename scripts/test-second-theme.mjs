@@ -1,8 +1,9 @@
 // Self-test for the theme machinery: a scratch copy of tokens/ gets a second
 // theme ("scratch", a copy of Base with a few values changed) and we assert
 // that it validates, builds into themes/scratch.{css,json} and passes the
-// contrast check. Then two broken variants must fail: a theme missing a Base
-// key (completeness, D-048) and a theme with a low-contrast primary colour.
+// contrast check. Then broken variants must fail: a theme missing a Base key
+// (completeness, D-048), one with an unknown key and one with a low-contrast
+// primary colour. A planted default shows themes may omit or override it (D-095).
 import { execFileSync } from "node:child_process";
 import {
   cpSync,
@@ -117,7 +118,79 @@ try {
     "a low-contrast theme fails the contrast check",
   );
 
-  // 4. The pre-2025.10 string forms are rejected (D-090).
+  // 4. A key that neither Base nor the defaults have fails validation.
+  const unknown = scratchTokens(tmp, "unknown", ({ color }) => {
+    color.color.brand["975"] = color.color.brand["900"];
+  });
+  const u = run("validate-tokens.mjs", unknown);
+  expect(
+    !u.ok && u.output.includes("theme scratch defines color.brand.975"),
+    "a theme with an unknown key fails validation",
+  );
+
+  // 5. Defaults (D-095): a theme may leave one out or override it, whole.
+  const withDefaults = scratchTokens(tmp, "defaults", ({ dir, color }) => {
+    writeJson(join(dir, "defaults/tokens.json"), {
+      color: {
+        $type: "color",
+        // Base defines this one too: the layer must still hold the default.
+        white: { $value: hexToColor("#fefefe") },
+        probe: {
+          $value: { ...hexToColor("#112233"), alpha: 0.5 },
+        },
+      },
+      probe: {
+        role: {
+          $type: "color",
+          $value: "{color.probe}",
+          $description: "A role added after a theme was written.",
+        },
+      },
+    });
+    color.color.probe = { $value: hexToColor("#445566") };
+  });
+  const d = run("validate-tokens.mjs", withDefaults);
+  expect(d.ok, "a theme may override a default, and others may leave it out");
+  const defaultsOut = join(tmp, "defaults-out");
+  await buildTokens(defaultsOut, withDefaults);
+  const mapOf = (name) =>
+    readJson(join(defaultsOut, `themes/${name}.json`)).vars;
+  expect(
+    mapOf("scratch")["--ds-color-probe"] === "#445566" &&
+      mapOf("scratch")["--ds-probe-role"] === "#445566",
+    "an override replaces the whole default, and the role follows it",
+  );
+  expect(
+    mapOf("base")["--ds-color-probe"] === "rgba(17, 34, 51, 0.5)",
+    "a theme without the key gets the default",
+  );
+  const layer = readFileSync(join(defaultsOut, "defaults.css"), "utf8");
+  expect(
+    layer.includes("@layer theme.ds-defaults") &&
+      layer.includes("--ds-color-probe: rgba(17, 34, 51, 0.5);") &&
+      layer.includes("--ds-probe-role: var(--ds-color-probe);") &&
+      layer.includes("--ds-color-white: #fefefe;") &&
+      mapOf("base")["--ds-color-white"] === "#ffffff" &&
+      !layer.includes("--ds-color-brand"),
+    "defaults.css holds the defaults and nothing else, in a layer",
+  );
+
+  // 6. A default does not excuse an override of another type.
+  writeJson(join(withDefaults, "themes/scratch/color.json"), {
+    ...readJson(join(withDefaults, "themes/scratch/color.json")),
+    color: {
+      ...readJson(join(withDefaults, "themes/scratch/color.json")).color,
+      probe: { $type: "number", $value: 1 },
+    },
+  });
+  const wrong = run("validate-tokens.mjs", withDefaults);
+  expect(
+    !wrong.ok &&
+      wrong.output.includes("color.probe is number, its default is color"),
+    "an override of another type fails validation",
+  );
+
+  // 7. The pre-2025.10 string forms are rejected (D-090).
   const legacy = scratchTokens(tmp, "legacy", ({ color }) => {
     color.color.brand["600"].$value = "#1e3a8a";
   });
