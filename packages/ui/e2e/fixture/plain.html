@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-ds-theme="base">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>themes, modes and directions</title>
+    <link rel="stylesheet" href="/plain.css" />
+  </head>
+  <body class="box">
+    <!-- data-expect: the theme and mode each box must show. "page" is the
+         mode set on <html>. -->
+    <div class="box" data-testid="plain" data-expect="base page">page</div>
+
+    <div class="box" data-ds-mode="dark" data-expect="base dark">
+      dark
+      <div class="box" data-ds-mode="light" data-expect="base light">
+        light in dark
+        <div class="box" data-ds-mode="dark" data-expect="base dark">
+          dark again
+        </div>
+      </div>
+      <div class="box" data-ds-theme="nature" data-expect="nature dark">
+        nature takes the dark mode around it
+      </div>
+    </div>
+
+    <div class="box" data-ds-theme="nature" data-expect="nature page">
+      nature
+      <div class="box" data-ds-mode="dark" data-expect="nature dark">
+        a mode keeps the theme around it
+        <div class="box" data-ds-theme="quirky" data-expect="quirky dark">
+          quirky
+          <div class="box" data-ds-mode="light" data-expect="quirky light">
+            quirky light
+            <div
+              class="box"
+              data-ds-theme="corporate"
+              data-expect="corporate light"
+            >
+              corporate
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="box"
+      data-ds-theme="corporate"
+      data-ds-mode="dark"
+      data-expect="corporate dark"
+    >
+      both on one element
+      <div class="box" data-ds-theme="base" data-expect="base dark">base</div>
+    </div>
+
+    <div class="box" data-ds-mode="system" data-expect="base system">
+      system
+      <div class="box" data-ds-theme="nature" data-expect="nature system">
+        nature in system
+      </div>
+    </div>
+
+    <div class="box" dir="rtl" data-testid="rtl" data-ds-mode="dark">
+      rtl
+      <div class="box" dir="ltr" data-testid="ltr" data-ds-theme="nature">
+        ltr in rtl
+        <div class="box" dir="rtl" data-testid="rtl-again">rtl again</div>
+      </div>
+    </div>
+  </body>
+</html>
