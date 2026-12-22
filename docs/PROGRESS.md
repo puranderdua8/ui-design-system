@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** finish S74 (draft PR, waits for S73b). See `docs/HANDOFF.md`.
+- **Next session:** the site pin of 1.1.0, then S75. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -131,7 +131,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S71 Springs, tempo, character                                                | M24       | ☑      |
 | S72 Sizes, corners, density, contrast                                        | M24       | ☑      |
 | S73 Flagship theme                                                           | M24       | ☑      |
-| S74 ui 1.1.0 release prep                                                    | M24       | ☐      |
+| S74 ui 1.1.0 release prep                                                    | M24       | ☑      |
 | S75 Trial and gate G1                                                        | M25       | ☐      |
 | S76 Three packages                                                           | M25       | ☐      |
 | S77 Conventions and manifest                                                 | M25       | ☐      |
@@ -1270,9 +1270,17 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Decisions: D-192.
 - Next: after #125, merge `main`, rerun the checks, decide the override finding.
 
+### S74, second part — 2026-12-22
+
+- Started after #125 was merged.
+- Done: merged `main`; theme stylesheets no longer apply to a `ThemeScope`; partial contrast roles moved to `scopedRoles` (D-193).
+- Verified: `pnpm check`, `check:rsc`, clean install, site e2e (620 passed, 7 skipped), `pnpm audit`; the site on 1.1.0 shows no style or box difference in Chromium and WebKit.
+- Not verified: site e2e against a deployment; a screen reader.
+- Next: the maintainer merges, tags and publishes; then the site pin.
+
 ## Parking lot (out of scope, later)
 
-- S74: inside `ThemeScope theme="base"` without `vars`, or any `data-ds-theme` element, the imported theme now beats the app's `:root` overrides. Decide before tagging 1.1.0.
+- S74: the site pin of 1.1.0 needs Builder work: 44 unit tests fail against it, and `evaluateContrast` needs `scopedRoles`.
 - S73: the site cannot offer Aurora until it pins a `ui` that ships it; `themeNames`, fonts and `e2e/themes.spec.ts` in `apps/site` need it then.
 - S72: `Heading` has no `hero` variant; the role is reached through `.ds-type-hero` or `text-ds-hero`.
 - S72: `ScopedPortal` takes the density from `ThemeScope` only, as with the mode (S69).
