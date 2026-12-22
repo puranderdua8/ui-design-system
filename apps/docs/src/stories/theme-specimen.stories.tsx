@@ -354,3 +354,4 @@ export const Corporate: Story = {
 };
 export const Nature: Story = { render: specimen, globals: { theme: "nature" } };
 export const Quirky: Story = { render: specimen, globals: { theme: "quirky" } };
+export const Aurora: Story = { render: specimen, globals: { theme: "aurora" } };

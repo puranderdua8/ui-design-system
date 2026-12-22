@@ -10,20 +10,22 @@ const read = (path) =>
 const defaults = read("../../tokens/defaults/tokens.json");
 
 // Every spring the system ships: the defaults, then each theme's overrides.
-const shipped = ["base", "corporate", "nature", "quirky"].flatMap((theme) => {
-  const own = read(`../../tokens/themes/${theme}/effects.json`).spring ?? {};
-  return ["spatial", "effects"].flatMap((kind) =>
-    ["fast", "normal", "slow"].map((speed) => {
-      const token = own[kind]?.[speed] ?? defaults.spring[kind][speed];
-      return {
-        name: `${theme} ${kind} ${speed}`,
-        kind,
-        stiffness: token.stiffness.$value,
-        damping: token.damping.$value,
-      };
-    }),
-  );
-});
+const shipped = ["base", "corporate", "nature", "quirky", "aurora"].flatMap(
+  (theme) => {
+    const own = read(`../../tokens/themes/${theme}/effects.json`).spring ?? {};
+    return ["spatial", "effects"].flatMap((kind) =>
+      ["fast", "normal", "slow"].map((speed) => {
+        const token = own[kind]?.[speed] ?? defaults.spring[kind][speed];
+        return {
+          name: `${theme} ${kind} ${speed}`,
+          kind,
+          stiffness: token.stiffness.$value,
+          damping: token.damping.$value,
+        };
+      }),
+    );
+  },
+);
 
 // The points of a linear() as [position 0..1, value].
 const points = (easing) =>

@@ -1,5 +1,6 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
 import { ThemeScope, type ThemeMode } from "@puranderdua/ui";
+import aurora from "@puranderdua/ui/themes/aurora.json";
 import base from "@puranderdua/ui/themes/base.json";
 import corporate from "@puranderdua/ui/themes/corporate.json";
 import nature from "@puranderdua/ui/themes/nature.json";
@@ -7,7 +8,7 @@ import quirky from "@puranderdua/ui/themes/quirky.json";
 import "../src/styles.css";
 
 // Each theme's resolved var map (D-048: apps never hand-write theme values).
-const themes = { base, corporate, nature, quirky } as const;
+const themes = { base, corporate, nature, quirky, aurora } as const;
 type ThemeName = keyof typeof themes;
 
 const isThemeName = (value: unknown): value is ThemeName =>
@@ -80,6 +81,7 @@ const preview: Preview = {
           { value: "corporate", title: "Corporate" },
           { value: "nature", title: "Nature" },
           { value: "quirky", title: "Quirky" },
+          { value: "aurora", title: "Aurora" },
         ],
       },
     },

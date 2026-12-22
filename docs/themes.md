@@ -1,8 +1,8 @@
 # Themes
 
-Four themes ship with `@puranderdua/ui`: **Base** (the default grey and Inter), **Corporate**, **Nature** and **Quirky** (D-053). A theme is only tokens: `tokens/themes/<name>/{color,dimension,effects,typography}.json`. Components never branch on the theme (D-048). Every theme defines Base's keys, except those with a [default](#token-defaults), which are optional; `pnpm tokens:check` fails on a missing or unknown key or a failing contrast pair.
+Five themes ship with `@puranderdua/ui`: **Base** (the default grey and Inter), **Corporate**, **Nature**, **Quirky** (D-053) and the flagship **Aurora** (D-190). A theme is only tokens: `tokens/themes/<name>/{color,dimension,effects,typography}.json`. Components never branch on the theme (D-048). Every theme defines Base's keys, except those with a [default](#token-defaults), which are optional; `pnpm tokens:check` fails on a missing or unknown key or a failing contrast pair.
 
-> Status: **all four themes are final (S30, S31)** and ship in 0.7.0. The maintainer reviewed Corporate, Nature and Quirky in Storybook on 2026-11-13 with no adjustments; every story passes axe under each theme.
+> Status: **all five themes are final.** Aurora (S73) ships in 1.1.0. The other four (S30, S31) ship in 0.7.0. The maintainer reviewed Corporate, Nature and Quirky in Storybook on 2026-11-13 with no adjustments; every story passes axe under each theme.
 
 ## Using a theme
 
@@ -199,6 +199,7 @@ Other themes, same pattern (swap the `family=` parts):
 
 - Corporate: `family=IBM+Plex+Sans:wght@400;500;600;700`
 - Quirky: `family=Bricolage+Grotesque:wght@400;500;600;700`
+- Aurora: `family=Sora:wght@400;500;600;700&family=Manrope:wght@400;500;600;700`
 
 ### With `next/font` (Next.js)
 
@@ -240,7 +241,7 @@ export default function RootLayout({
 }
 ```
 
-Corporate uses `IBM_Plex_Sans` for both vars (`variable: "--font-plex"`); Quirky uses `Bricolage_Grotesque` (`--font-bricolage`). Both families are mapped onto the same two `--ds-font-family-*` vars. If you switch themes at run time with a JSON map, the map sets those vars too, and an inline value beats your `:root` mapping. The map names the family ("Fraunces, Georgia, serif"), which `next/font` does not use (it generates its own family name), so map it yourself when applying the vars: replace the leading family with `var(--font-fraunces)` and keep the fallback stack.
+Corporate uses `IBM_Plex_Sans` for both vars (`variable: "--font-plex"`); Quirky uses `Bricolage_Grotesque` (`--font-bricolage`). Aurora uses `Sora` for headings (`--font-sora`) and `Manrope` for body text (`--font-manrope`). Every theme's families are mapped onto the same two `--ds-font-family-*` vars. If you switch themes at run time with a JSON map, the map sets those vars too, and an inline value beats your `:root` mapping. The map names the family ("Fraunces, Georgia, serif"), which `next/font` does not use (it generates its own family name), so map it yourself when applying the vars: replace the leading family with `var(--font-fraunces)` and keep the fallback stack.
 
 **How this repo's site does it (S32):** `apps/site/src/app/layout.tsx` declares all five fonts with `next/font` (Inter preloads, the others set `preload: false`, so a page downloads a theme's font file only once text uses it). `apps/site/src/lib/theme.ts` `import()`s the chosen `themes/<name>.json` (one chunk per theme), swaps the two font-family vars as above and caches it in `localStorage` (`ds-theme`). Since S50 (D-155) nothing is applied to `<html>`: the site's chrome is always Base, and `ExamplesScope` (a `ThemeScope`) wraps every example and takes the chosen look from the store. A small inline script in `<head>` turns the cached map into one `[data-examples-scope]{…}` style rule (only `--ds-*` keys, values with no `;{}<>`, double quote or backslash), so a reload does not flash Base in the examples.
 
@@ -250,6 +251,9 @@ Corporate uses `IBM_Plex_Sans` for both vars (`variable: "--font-plex"`); Quirky
 | Corporate | IBM Plex Sans       | IBM Plex Sans       |
 | Nature    | Fraunces (serif)    | Nunito Sans         |
 | Quirky    | Bricolage Grotesque | Bricolage Grotesque |
+| Aurora    | Sora                | Manrope             |
+
+The site does not offer Aurora yet: it is pinned to a published `ui` without it.
 
 ## Directions and rationale
 
@@ -268,6 +272,16 @@ Palettes are built in OKLCH (fixed lightness per step, chroma and hue per theme,
 | Density             | compact: space steps from 3 up about 12% tighter, controls 28 / 36px, sidebar 15rem | relaxed: steps from 3 up 12–25% roomier, controls 36 / 44px, sidebar 17rem | Base spacing, controls 36 / 44px                     |
 | Type scale          | 12–40px, line height 1.45                                                           | 12–52px, base 17px, line height 1.6                                        | 12–56px, tight 1.1 headings, letter spacing -0.03em  |
 | Motion              | 80 / 150ms, standard curves                                                         | 200 / 350ms, slow in and out                                               | 150 / 300ms, overshooting curves (bounce)            |
+
+### Aurora, the flagship (S73, D-190)
+
+It must feel like a lit night sky and never look like a gaming rig. One brand ramp drifts in hue from mint (light steps) to indigo (dark steps), so the main action is blue-indigo by day (`brand.600`, `#3655cd`) and mint at night (`brand.300`). No neon on black, no angular corners, no colour cycling.
+
+- **Colour:** ink-blue neutrals (hue 265 to 274), deep navy in dark mode; violet accent (310).
+- **Type:** Sora and Manrope; 12–52px, hero 52–96px, letter spacing -0.025em.
+- **Shape:** radius 8 / 12 / 20px, controls 12px, cards 20px, overlays 28px, feature blocks 36px. Borders 1 / 2px.
+- **Shadows:** wide and indigo, a shadow by day and a faint halo at night.
+- **Motion:** spatial springs overshoot slightly (600 / 260 / 150, damping about 0.75), tempo 1.15, 150 / 300ms.
 
 Pointer targets never go below `size.target.min` (24px, WCAG 2.5.8): Corporate's smallest control is 28px.
 

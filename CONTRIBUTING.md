@@ -1,6 +1,6 @@
 # Contributing to `@puranderdua/ui`
 
-This repository builds one npm package, [`@puranderdua/ui`](packages/ui): React components, a Tailwind v4 bridge and four themes, all generated from design tokens. Read this page before opening a pull request. (`CLAUDE.md`, and the one in each of `packages/ui`, `tokens` and `apps/site`, hold the same rules in a form written for AI sessions.)
+This repository builds one npm package, [`@puranderdua/ui`](packages/ui): React components, a Tailwind v4 bridge and five themes, all generated from design tokens. Read this page before opening a pull request. (`CLAUDE.md`, and the one in each of `packages/ui`, `tokens` and `apps/site`, hold the same rules in a form written for AI sessions.)
 
 ## Set up
 

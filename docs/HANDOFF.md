@@ -1,17 +1,16 @@
 # Handoff
 
-Updated: S72, commit b8b2db6
+Updated: S73, commit e2a4792
 
 ## Now
 
-S72 added control sizes `xs`, `lg`, `xl`, a fluid `hero` type role (`.ds-type-hero`), radius roles
-`detail`, `overlay`, `feature` with `.ds-nest`, `data-ds-density` (also a `ThemeScope` prop) and
-`prefers-contrast: more` (D-189, `docs/themes.md`). Defaults look as on `main`.
+S73 added the flagship theme, `aurora`, in light and dark (D-190, `docs/themes.md`). The other four
+themes are unchanged. The site does not offer it: it is pinned to a published `ui` without it.
 
 ## Next
 
-S73: flagship theme. Read the "S73" section of docs/PLAN.md. The maintainer first names the theme,
-one thing it must feel like and one it must never look like.
+S74: ui 1.1.0 release prep. Read the "S74" section of docs/PLAN.md and the Definition of Done.
+The maintainer approved the built Aurora theme (`docs/evidence/release-3-s73-aurora/`).
 
 ## Do not repeat
 
@@ -37,4 +36,4 @@ one thing it must feel like and one it must never look like.
 ## Proof
 
 - `pnpm check`: exit 0 on the branch, display held awake.
-- Geometry and computed styles of eight fixture cases: identical to `main` in three browsers.
+- Contrast: 357 pairs pass for each of 5 themes × 2 modes.

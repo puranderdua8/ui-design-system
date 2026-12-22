@@ -195,6 +195,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-187 Field roles, state layer and chart-colour check
 - D-188 Springs, tempo, character and travel
 - D-189 Density is one scale applied in the bridge; more contrast uses `!important`
+- D-190 The flagship theme is Aurora, built from tokens alone
 
 ### D-001
 
@@ -1287,3 +1288,9 @@ A spring is two number tokens, a stiffness and a damping ratio (mass 1), in `tok
 `data-ds-density` only sets `--ds-density-scale`. The Tailwind bridge in `theme.css` multiplies control heights, control and menu item padding and gaps by it, with `control.target-min` as the floor for heights; no `--ds-control-*` variable changes. A compact tab trigger is 28px in Base, under the 32px of D-076 and over the 24px minimum. `prefers-contrast: more` re-points muted text and border roles with `!important` in `foundations.css`. The `hero` role's token size is its smallest; `hero.max-size` and the fluid middle value are applied in the bridge.
 
 **Why:** a theme file declares the `--ds-control-*` roles unlayered on the theme element, so a density rule that re-declared them would lose on the same element, and an older theme file would ignore it. The contrast rule has to beat those files too.
+
+### D-190
+
+The flagship theme (spec 3.7) is **Aurora**: it must feel like a lit night sky and never look like a gaming rig (maintainer, S73). It is tokens only. Its brand ramp drifts in hue from mint (light steps) to indigo (dark steps), so the primary action is indigo in light and mint in dark. Fonts are Sora and Manrope. The sky effect stops at the two-stop `gradient` tone; layered bands of light would need a new token and component styling, and were left out.
+
+**Why:** a theme that needs component branches breaks D-048, and the hue drift gives day and night their own character with no new role.
