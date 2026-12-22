@@ -4,6 +4,21 @@
 
 :where(:root),
 [data-ds-theme="corporate"] {
+  --ds-color-green-50: #ecf9ee; /** Success scale (OKLCH hue 150). */
+  --ds-color-green-600: #2d8949;
+  --ds-color-green-700: #206b38;
+  --ds-color-amber-50: #fef3e7; /** Warning scale (OKLCH hue 70). */
+  --ds-color-amber-600: #a06604;
+  --ds-color-amber-700: #7e4f04;
+  --ds-color-blue-50: #eef6fe; /** Information scale (OKLCH hue 250). */
+  --ds-color-blue-600: #2d78bd;
+  --ds-color-blue-700: #215d96;
+  --ds-color-viz-light-1: #103f82; /** Chart series colours for light surfaces; distinct under the three common colour-vision deficiencies. */
+  --ds-color-viz-light-2: #d66200;
+  --ds-color-viz-light-3: #097470;
+  --ds-color-viz-light-4: #a962bd;
+  --ds-color-viz-light-5: #745500;
+  --ds-color-viz-light-6: #6a192b;
   --ds-color-white: #ffffff; /** Pure white; page canvas and inverse text. */
   --ds-color-scrim: rgba(7, 11, 17, 0.7); /** Neutral 950 at 70% opacity; the backdrop behind overlays. */
   --ds-color-red-50: #fef0ee;
@@ -41,6 +56,10 @@
   --ds-color-neutral-800: #2e333a;
   --ds-color-neutral-900: #191d24;
   --ds-color-neutral-950: #070b11;
+  --ds-state-layer-hover: 0.08; /** Strength of the content colour laid over a fill on hover (.ds-state-layer). */
+  --ds-state-layer-focus: 0.1; /** State layer strength on keyboard focus. */
+  --ds-state-layer-press: 0.1; /** State layer strength while pressed. */
+  --ds-state-layer-drag: 0.16; /** State layer strength while dragged. */
   --ds-space-1: 0.25rem;
   --ds-space-1-5: 0.375rem;
   --ds-space-2: 0.5rem;
@@ -99,6 +118,56 @@
   --ds-font-letter-spacing-normal: 0em;
   --ds-elevation-raised: 0px 1px 2px 0px #070b1126; /** Shadow of raised surfaces such as cards. */
   --ds-elevation-overlay: 0px 4px 10px -1px #070b1133; /** Shadow of floating layers: menus, popovers, dialogs. */
+  --ds-accent-bg: var(--ds-color-accent-100); /** Soft accent fill: a tinted chip or highlighted block; content on it uses accent.fg. */
+  --ds-accent-fg: var(--ds-color-accent-800); /** Text and icons on accent.bg; 4.5:1. */
+  --ds-accent-border: var(--ds-color-accent-600); /** Accent marker: selected-tab bar, highlight edge, accent underline. Meets 3:1 against the canvas and subtle and raised surfaces. */
+  --ds-surface-muted: var(--ds-color-neutral-100); /** Muted fill behind grouped or secondary content, one step past surface.subtle. */
+  --ds-surface-canvas: var(--ds-color-white); /** Page background. */
+  --ds-surface-subtle: var(--ds-color-neutral-50); /** Quiet panel or band behind content, one step off the canvas. */
+  --ds-surface-raised: var(--ds-color-white); /** Cards and floating layers; pair with the elevation tokens. */
+  --ds-surface-inverse: var(--ds-color-neutral-900); /** Dark surface; text on it uses text.inverse. */
+  --ds-surface-brand: var(--ds-color-brand-600); /** Brand-filled surface; text on it uses text.on-brand. */
+  --ds-surface-gradient-start: var(--ds-color-brand-600); /** Start (top left) of the .ds-tone-gradient surface. Roles inside the gradient tone are checked against both stops. */
+  --ds-surface-gradient-end: var(--ds-color-brand-800); /** End (bottom right) of the .ds-tone-gradient surface. Keep it at least as dark as gradient-start: the tone reuses the on-brand roles, which are light on dark. */
+  --ds-input-fg: var(--ds-color-neutral-900); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
+  --ds-input-fg-muted: var(--ds-color-neutral-600); /** Secondary text and icons on the field fill. */
+  --ds-input-accent: var(--ds-color-brand-600); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
+  --ds-input-accent-fg: var(--ds-color-white); /** Icons on input.accent. */
+  --ds-input-bg: var(--ds-color-white); /** Text input and select fill. */
+  --ds-input-border: var(--ds-color-neutral-500); /** Input outline; meets 3:1 against the input fill and the canvas. */
+  --ds-input-border-hover: var(--ds-color-neutral-700); /** Input outline on hover. */
+  --ds-input-placeholder: var(--ds-color-neutral-600); /** Placeholder text; 4.5:1 on the input fill. */
+  --ds-action-tonal-bg: var(--ds-color-brand-100); /** Tonal action fill: quieter than primary; hover and press use the state layer. */
+  --ds-action-tonal-fg: var(--ds-color-brand-800); /** Text and icons on action.tonal.bg; 4.5:1. */
+  --ds-action-danger-bg: var(--ds-color-red-700); /** Destructive action fill; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-action-danger-fg: var(--ds-color-white); /** Text and icons on action.danger.bg; 4.5:1. */
+  --ds-action-primary-bg: var(--ds-color-brand-600); /** Primary action fill. */
+  --ds-action-primary-bg-hover: var(--ds-color-brand-700); /** Primary action fill on hover. */
+  --ds-action-primary-bg-active: var(--ds-color-brand-800); /** Primary action fill when pressed. */
+  --ds-action-primary-fg: var(--ds-color-white); /** Text and icons on the primary action fill. */
+  --ds-action-secondary-bg: var(--ds-color-white); /** Secondary action fill. */
+  --ds-action-secondary-bg-hover: var(--ds-color-brand-50); /** Secondary action fill on hover. */
+  --ds-action-secondary-bg-active: var(--ds-color-brand-100); /** Secondary action fill when pressed. */
+  --ds-action-secondary-fg: var(--ds-color-brand-700); /** Text and icons on the secondary action fill. */
+  --ds-action-secondary-border: var(--ds-color-brand-500); /** Secondary action outline; meets 3:1 against its fills. */
+  --ds-feedback-success-fg: var(--ds-color-green-700); /** Success text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.success.bg. */
+  --ds-feedback-success-border: var(--ds-color-green-600); /** Success outline; 3:1 against the same surfaces and feedback.success.bg. */
+  --ds-feedback-success-bg: var(--ds-color-green-50); /** Success message background. */
+  --ds-feedback-warning-fg: var(--ds-color-amber-700); /** Warning text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.warning.bg. */
+  --ds-feedback-warning-border: var(--ds-color-amber-600); /** Warning outline; 3:1 against the same surfaces and feedback.warning.bg. */
+  --ds-feedback-warning-bg: var(--ds-color-amber-50); /** Warning message background. */
+  --ds-feedback-info-fg: var(--ds-color-blue-700); /** Information text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.info.bg. */
+  --ds-feedback-info-border: var(--ds-color-blue-600); /** Information outline; 3:1 against the same surfaces and feedback.info.bg. */
+  --ds-feedback-info-bg: var(--ds-color-blue-50); /** Information message background. */
+  --ds-feedback-danger-fg: var(--ds-color-red-700); /** Error text and icons; 4.5:1 on the canvas and feedback.danger.bg. */
+  --ds-feedback-danger-border: var(--ds-color-red-600); /** Error outline; meets 3:1 against the canvas and feedback.danger.bg. */
+  --ds-feedback-danger-bg: var(--ds-color-red-50); /** Error message or field background. */
+  --ds-viz-1: var(--ds-color-viz-light-1); /** Chart series 1; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-viz-2: var(--ds-color-viz-light-2); /** Chart series 2; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-viz-3: var(--ds-color-viz-light-3); /** Chart series 3; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-viz-4: var(--ds-color-viz-light-4); /** Chart series 4; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-viz-5: var(--ds-color-viz-light-5); /** Chart series 5; 3:1 against the canvas, subtle and raised surfaces. */
+  --ds-viz-6: var(--ds-color-viz-light-6); /** Chart series 6; 3:1 against the canvas, subtle and raised surfaces. */
   --ds-radius-control: var(--ds-radius-md); /** Corner radius shared by controls. */
   --ds-radius-card: var(--ds-radius-lg); /** Corner radius of cards and panels. */
   --ds-radius-pill: var(--ds-radius-full); /** Fully rounded ends: badges, chips, pills. */
@@ -111,34 +180,10 @@
   --ds-text-link-hover: var(--ds-color-brand-800); /** Link text on hover. */
   --ds-text-on-brand: var(--ds-color-white); /** Text and icons on surface.brand. */
   --ds-text-accent: var(--ds-color-accent-700); /** Accent text and icons (selected tab label, highlight eyebrow); 4.5:1 on the canvas and subtle and raised surfaces. A second voice beside the brand, never the action colour. */
-  --ds-accent-border: var(--ds-color-accent-600); /** Accent marker: selected-tab bar, highlight edge, accent underline. Meets 3:1 against the canvas and subtle and raised surfaces. */
-  --ds-surface-canvas: var(--ds-color-white); /** Page background. */
-  --ds-surface-subtle: var(--ds-color-neutral-50); /** Quiet panel or band behind content, one step off the canvas. */
-  --ds-surface-raised: var(--ds-color-white); /** Cards and floating layers; pair with the elevation tokens. */
-  --ds-surface-inverse: var(--ds-color-neutral-900); /** Dark surface; text on it uses text.inverse. */
-  --ds-surface-brand: var(--ds-color-brand-600); /** Brand-filled surface; text on it uses text.on-brand. */
-  --ds-surface-gradient-start: var(--ds-color-brand-600); /** Start (top left) of the .ds-tone-gradient surface. Roles inside the gradient tone are checked against both stops. */
-  --ds-surface-gradient-end: var(--ds-color-brand-800); /** End (bottom right) of the .ds-tone-gradient surface. Keep it at least as dark as gradient-start: the tone reuses the on-brand roles, which are light on dark. */
   --ds-border-default: var(--ds-color-neutral-300); /** Decorative separators and neutral outlines. Not a control boundary (3:1 not guaranteed). */
   --ds-border-strong: var(--ds-color-neutral-400); /** Emphasised separators and outlines. Not a control boundary (3:1 not guaranteed). */
   --ds-border-control: var(--ds-color-neutral-500); /** Boundary of an interactive control; meets 3:1 against the canvas. */
-  --ds-input-bg: var(--ds-color-white); /** Text input and select fill. */
-  --ds-input-border: var(--ds-color-neutral-500); /** Input outline; meets 3:1 against the input fill and the canvas. */
-  --ds-input-border-hover: var(--ds-color-neutral-700); /** Input outline on hover. */
-  --ds-input-placeholder: var(--ds-color-neutral-600); /** Placeholder text; 4.5:1 on the input fill. */
-  --ds-feedback-danger-fg: var(--ds-color-red-700); /** Error text and icons; 4.5:1 on the canvas and feedback.danger.bg. */
-  --ds-feedback-danger-border: var(--ds-color-red-600); /** Error outline; meets 3:1 against the canvas and feedback.danger.bg. */
-  --ds-feedback-danger-bg: var(--ds-color-red-50); /** Error message or field background. */
   --ds-overlay-scrim: var(--ds-color-scrim); /** Translucent backdrop behind modal layers (has alpha, so no contrast pair). */
-  --ds-action-primary-bg: var(--ds-color-brand-600); /** Primary action fill. */
-  --ds-action-primary-bg-hover: var(--ds-color-brand-700); /** Primary action fill on hover. */
-  --ds-action-primary-bg-active: var(--ds-color-brand-800); /** Primary action fill when pressed. */
-  --ds-action-primary-fg: var(--ds-color-white); /** Text and icons on the primary action fill. */
-  --ds-action-secondary-bg: var(--ds-color-white); /** Secondary action fill. */
-  --ds-action-secondary-bg-hover: var(--ds-color-brand-50); /** Secondary action fill on hover. */
-  --ds-action-secondary-bg-active: var(--ds-color-brand-100); /** Secondary action fill when pressed. */
-  --ds-action-secondary-fg: var(--ds-color-brand-700); /** Text and icons on the secondary action fill. */
-  --ds-action-secondary-border: var(--ds-color-brand-500); /** Secondary action outline; meets 3:1 against its fills. */
   --ds-focus-ring: var(--ds-color-brand-600); /** Keyboard focus ring colour; meets 3:1 against the canvas. */
   --ds-focus-ring-width: var(--ds-ring-width); /** Keyboard focus ring thickness. */
   --ds-focus-ring-offset: var(--ds-ring-offset); /** Gap between a control and its focus ring. */
@@ -310,26 +355,26 @@
 
 :where(:root),
 [data-ds-theme="corporate"] {
-  --_ds-light-text-primary: var(--ds-color-neutral-900);
-  --_ds-light-text-muted: var(--ds-color-neutral-600);
-  --_ds-light-text-link: var(--ds-color-brand-700);
-  --_ds-light-text-link-hover: var(--ds-color-brand-800);
-  --_ds-light-text-accent: var(--ds-color-accent-700);
+  --_ds-light-accent-bg: var(--ds-color-accent-100);
+  --_ds-light-accent-fg: var(--ds-color-accent-800);
   --_ds-light-accent-border: var(--ds-color-accent-600);
+  --_ds-light-surface-muted: var(--ds-color-neutral-100);
   --_ds-light-surface-canvas: var(--ds-color-white);
   --_ds-light-surface-subtle: var(--ds-color-neutral-50);
   --_ds-light-surface-raised: var(--ds-color-white);
   --_ds-light-surface-inverse: var(--ds-color-neutral-900);
-  --_ds-light-border-default: var(--ds-color-neutral-300);
-  --_ds-light-border-strong: var(--ds-color-neutral-400);
-  --_ds-light-border-control: var(--ds-color-neutral-500);
+  --_ds-light-input-fg: var(--ds-color-neutral-900);
+  --_ds-light-input-fg-muted: var(--ds-color-neutral-600);
+  --_ds-light-input-accent: var(--ds-color-brand-600);
+  --_ds-light-input-accent-fg: var(--ds-color-white);
   --_ds-light-input-bg: var(--ds-color-white);
   --_ds-light-input-border: var(--ds-color-neutral-500);
   --_ds-light-input-border-hover: var(--ds-color-neutral-700);
   --_ds-light-input-placeholder: var(--ds-color-neutral-600);
-  --_ds-light-feedback-danger-fg: var(--ds-color-red-700);
-  --_ds-light-feedback-danger-border: var(--ds-color-red-600);
-  --_ds-light-feedback-danger-bg: var(--ds-color-red-50);
+  --_ds-light-action-tonal-bg: var(--ds-color-brand-100);
+  --_ds-light-action-tonal-fg: var(--ds-color-brand-800);
+  --_ds-light-action-danger-bg: var(--ds-color-red-700);
+  --_ds-light-action-danger-fg: var(--ds-color-white);
   --_ds-light-action-primary-bg: var(--ds-color-brand-600);
   --_ds-light-action-primary-bg-hover: var(--ds-color-brand-700);
   --_ds-light-action-primary-bg-active: var(--ds-color-brand-800);
@@ -339,6 +384,32 @@
   --_ds-light-action-secondary-bg-active: var(--ds-color-brand-100);
   --_ds-light-action-secondary-fg: var(--ds-color-brand-700);
   --_ds-light-action-secondary-border: var(--ds-color-brand-500);
+  --_ds-light-feedback-success-fg: var(--ds-color-green-700);
+  --_ds-light-feedback-success-border: var(--ds-color-green-600);
+  --_ds-light-feedback-success-bg: var(--ds-color-green-50);
+  --_ds-light-feedback-warning-fg: var(--ds-color-amber-700);
+  --_ds-light-feedback-warning-border: var(--ds-color-amber-600);
+  --_ds-light-feedback-warning-bg: var(--ds-color-amber-50);
+  --_ds-light-feedback-info-fg: var(--ds-color-blue-700);
+  --_ds-light-feedback-info-border: var(--ds-color-blue-600);
+  --_ds-light-feedback-info-bg: var(--ds-color-blue-50);
+  --_ds-light-feedback-danger-fg: var(--ds-color-red-700);
+  --_ds-light-feedback-danger-border: var(--ds-color-red-600);
+  --_ds-light-feedback-danger-bg: var(--ds-color-red-50);
+  --_ds-light-viz-1: var(--ds-color-viz-light-1);
+  --_ds-light-viz-2: var(--ds-color-viz-light-2);
+  --_ds-light-viz-3: var(--ds-color-viz-light-3);
+  --_ds-light-viz-4: var(--ds-color-viz-light-4);
+  --_ds-light-viz-5: var(--ds-color-viz-light-5);
+  --_ds-light-viz-6: var(--ds-color-viz-light-6);
+  --_ds-light-text-primary: var(--ds-color-neutral-900);
+  --_ds-light-text-muted: var(--ds-color-neutral-600);
+  --_ds-light-text-link: var(--ds-color-brand-700);
+  --_ds-light-text-link-hover: var(--ds-color-brand-800);
+  --_ds-light-text-accent: var(--ds-color-accent-700);
+  --_ds-light-border-default: var(--ds-color-neutral-300);
+  --_ds-light-border-strong: var(--ds-color-neutral-400);
+  --_ds-light-border-control: var(--ds-color-neutral-500);
   --_ds-light-focus-ring: var(--ds-color-brand-600);
   --_ds-light-menu-highlight-bg: var(--ds-color-accent-700);
   --_ds-light-menu-highlight-fg: var(--ds-color-white);
@@ -364,29 +435,38 @@
   --_ds-light-on-raised-action-secondary-border: var(--ds-color-brand-500);
   --ds-color-red-300: #ffa69b;
   --ds-color-red-950: #2f0a08;
-  --_ds-dark-text-primary: var(--ds-color-neutral-50);
-  --_ds-dark-text-muted: var(--ds-color-neutral-300);
-  --_ds-dark-text-link: var(--ds-color-brand-200);
-  --_ds-dark-text-link-hover: var(--ds-color-brand-100);
-  --_ds-dark-text-accent: var(--ds-color-accent-300);
+  --ds-color-green-300: #89da9b;
+  --ds-color-green-950: #06210d;
+  --ds-color-amber-300: #f6b669;
+  --ds-color-amber-950: #281600;
+  --ds-color-blue-300: #96c9fe;
+  --ds-color-blue-950: #061c31;
+  --ds-color-viz-dark-1: #99b3f4;
+  --ds-color-viz-dark-2: #f19a0a;
+  --ds-color-viz-dark-3: #55fff4;
+  --ds-color-viz-dark-4: #ab60d2;
+  --ds-color-viz-dark-5: #ffdf78;
+  --ds-color-viz-dark-6: #da5915;
+  --_ds-dark-accent-bg: var(--ds-color-accent-800);
+  --_ds-dark-accent-fg: var(--ds-color-accent-100);
+  --_ds-dark-accent-border: var(--ds-color-accent-400);
+  --_ds-dark-surface-muted: var(--ds-color-neutral-800);
   --_ds-dark-surface-canvas: var(--ds-color-neutral-950);
   --_ds-dark-surface-subtle: var(--ds-color-neutral-900);
   --_ds-dark-surface-raised: var(--ds-color-neutral-900);
   --_ds-dark-surface-inverse: var(--ds-color-neutral-900);
-  --_ds-dark-focus-ring: var(--ds-color-brand-300);
-  --_ds-dark-menu-highlight-bg: var(--ds-color-accent-300);
-  --_ds-dark-menu-highlight-fg: var(--ds-color-accent-900);
-  --_ds-dark-accent-border: var(--ds-color-accent-400);
-  --_ds-dark-border-default: var(--ds-color-neutral-800);
-  --_ds-dark-border-strong: var(--ds-color-neutral-600);
-  --_ds-dark-border-control: var(--ds-color-neutral-400);
+  --_ds-dark-input-fg: var(--ds-color-neutral-50);
+  --_ds-dark-input-fg-muted: var(--ds-color-neutral-300);
+  --_ds-dark-input-accent: var(--ds-color-brand-300);
+  --_ds-dark-input-accent-fg: var(--ds-color-brand-900);
   --_ds-dark-input-bg: var(--ds-color-neutral-950);
   --_ds-dark-input-border: var(--ds-color-neutral-300);
   --_ds-dark-input-border-hover: var(--ds-color-neutral-50);
   --_ds-dark-input-placeholder: var(--ds-color-neutral-400);
-  --_ds-dark-feedback-danger-fg: var(--ds-color-red-300);
-  --_ds-dark-feedback-danger-border: var(--ds-color-red-300);
-  --_ds-dark-feedback-danger-bg: var(--ds-color-red-950);
+  --_ds-dark-action-tonal-bg: var(--ds-color-brand-800);
+  --_ds-dark-action-tonal-fg: var(--ds-color-brand-100);
+  --_ds-dark-action-danger-bg: var(--ds-color-red-300);
+  --_ds-dark-action-danger-fg: var(--ds-color-red-950);
   --_ds-dark-action-primary-bg: var(--ds-color-brand-300);
   --_ds-dark-action-primary-bg-hover: var(--ds-color-brand-200);
   --_ds-dark-action-primary-bg-active: var(--ds-color-brand-100);
@@ -396,6 +476,35 @@
   --_ds-dark-action-secondary-bg-active: var(--ds-color-neutral-700);
   --_ds-dark-action-secondary-fg: var(--ds-color-brand-100);
   --_ds-dark-action-secondary-border: var(--ds-color-brand-400);
+  --_ds-dark-feedback-success-fg: var(--ds-color-green-300);
+  --_ds-dark-feedback-success-border: var(--ds-color-green-300);
+  --_ds-dark-feedback-success-bg: var(--ds-color-green-950);
+  --_ds-dark-feedback-warning-fg: var(--ds-color-amber-300);
+  --_ds-dark-feedback-warning-border: var(--ds-color-amber-300);
+  --_ds-dark-feedback-warning-bg: var(--ds-color-amber-950);
+  --_ds-dark-feedback-info-fg: var(--ds-color-blue-300);
+  --_ds-dark-feedback-info-border: var(--ds-color-blue-300);
+  --_ds-dark-feedback-info-bg: var(--ds-color-blue-950);
+  --_ds-dark-feedback-danger-fg: var(--ds-color-red-300);
+  --_ds-dark-feedback-danger-border: var(--ds-color-red-300);
+  --_ds-dark-feedback-danger-bg: var(--ds-color-red-950);
+  --_ds-dark-viz-1: var(--ds-color-viz-dark-1);
+  --_ds-dark-viz-2: var(--ds-color-viz-dark-2);
+  --_ds-dark-viz-3: var(--ds-color-viz-dark-3);
+  --_ds-dark-viz-4: var(--ds-color-viz-dark-4);
+  --_ds-dark-viz-5: var(--ds-color-viz-dark-5);
+  --_ds-dark-viz-6: var(--ds-color-viz-dark-6);
+  --_ds-dark-text-primary: var(--ds-color-neutral-50);
+  --_ds-dark-text-muted: var(--ds-color-neutral-300);
+  --_ds-dark-text-link: var(--ds-color-brand-200);
+  --_ds-dark-text-link-hover: var(--ds-color-brand-100);
+  --_ds-dark-text-accent: var(--ds-color-accent-300);
+  --_ds-dark-focus-ring: var(--ds-color-brand-300);
+  --_ds-dark-menu-highlight-bg: var(--ds-color-accent-300);
+  --_ds-dark-menu-highlight-fg: var(--ds-color-accent-900);
+  --_ds-dark-border-default: var(--ds-color-neutral-800);
+  --_ds-dark-border-strong: var(--ds-color-neutral-600);
+  --_ds-dark-border-control: var(--ds-color-neutral-400);
   --_ds-dark-disabled-bg: var(--ds-color-neutral-800);
   --_ds-dark-disabled-fg: var(--ds-color-neutral-500);
   --_ds-dark-disabled-border: var(--ds-color-neutral-700);
@@ -421,26 +530,26 @@
 :where(:root),
 [data-ds-theme],
 [data-ds-mode] {
-  --ds-text-primary: var(--_ds-is-light, var(--_ds-light-text-primary)) var(--_ds-is-dark, var(--_ds-dark-text-primary));
-  --ds-text-muted: var(--_ds-is-light, var(--_ds-light-text-muted)) var(--_ds-is-dark, var(--_ds-dark-text-muted));
-  --ds-text-link: var(--_ds-is-light, var(--_ds-light-text-link)) var(--_ds-is-dark, var(--_ds-dark-text-link));
-  --ds-text-link-hover: var(--_ds-is-light, var(--_ds-light-text-link-hover)) var(--_ds-is-dark, var(--_ds-dark-text-link-hover));
-  --ds-text-accent: var(--_ds-is-light, var(--_ds-light-text-accent)) var(--_ds-is-dark, var(--_ds-dark-text-accent));
+  --ds-accent-bg: var(--_ds-is-light, var(--_ds-light-accent-bg)) var(--_ds-is-dark, var(--_ds-dark-accent-bg));
+  --ds-accent-fg: var(--_ds-is-light, var(--_ds-light-accent-fg)) var(--_ds-is-dark, var(--_ds-dark-accent-fg));
   --ds-accent-border: var(--_ds-is-light, var(--_ds-light-accent-border)) var(--_ds-is-dark, var(--_ds-dark-accent-border));
+  --ds-surface-muted: var(--_ds-is-light, var(--_ds-light-surface-muted)) var(--_ds-is-dark, var(--_ds-dark-surface-muted));
   --ds-surface-canvas: var(--_ds-is-light, var(--_ds-light-surface-canvas)) var(--_ds-is-dark, var(--_ds-dark-surface-canvas));
   --ds-surface-subtle: var(--_ds-is-light, var(--_ds-light-surface-subtle)) var(--_ds-is-dark, var(--_ds-dark-surface-subtle));
   --ds-surface-raised: var(--_ds-is-light, var(--_ds-light-surface-raised)) var(--_ds-is-dark, var(--_ds-dark-surface-raised));
   --ds-surface-inverse: var(--_ds-is-light, var(--_ds-light-surface-inverse)) var(--_ds-is-dark, var(--_ds-dark-surface-inverse));
-  --ds-border-default: var(--_ds-is-light, var(--_ds-light-border-default)) var(--_ds-is-dark, var(--_ds-dark-border-default));
-  --ds-border-strong: var(--_ds-is-light, var(--_ds-light-border-strong)) var(--_ds-is-dark, var(--_ds-dark-border-strong));
-  --ds-border-control: var(--_ds-is-light, var(--_ds-light-border-control)) var(--_ds-is-dark, var(--_ds-dark-border-control));
+  --ds-input-fg: var(--_ds-is-light, var(--_ds-light-input-fg)) var(--_ds-is-dark, var(--_ds-dark-input-fg));
+  --ds-input-fg-muted: var(--_ds-is-light, var(--_ds-light-input-fg-muted)) var(--_ds-is-dark, var(--_ds-dark-input-fg-muted));
+  --ds-input-accent: var(--_ds-is-light, var(--_ds-light-input-accent)) var(--_ds-is-dark, var(--_ds-dark-input-accent));
+  --ds-input-accent-fg: var(--_ds-is-light, var(--_ds-light-input-accent-fg)) var(--_ds-is-dark, var(--_ds-dark-input-accent-fg));
   --ds-input-bg: var(--_ds-is-light, var(--_ds-light-input-bg)) var(--_ds-is-dark, var(--_ds-dark-input-bg));
   --ds-input-border: var(--_ds-is-light, var(--_ds-light-input-border)) var(--_ds-is-dark, var(--_ds-dark-input-border));
   --ds-input-border-hover: var(--_ds-is-light, var(--_ds-light-input-border-hover)) var(--_ds-is-dark, var(--_ds-dark-input-border-hover));
   --ds-input-placeholder: var(--_ds-is-light, var(--_ds-light-input-placeholder)) var(--_ds-is-dark, var(--_ds-dark-input-placeholder));
-  --ds-feedback-danger-fg: var(--_ds-is-light, var(--_ds-light-feedback-danger-fg)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-fg));
-  --ds-feedback-danger-border: var(--_ds-is-light, var(--_ds-light-feedback-danger-border)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-border));
-  --ds-feedback-danger-bg: var(--_ds-is-light, var(--_ds-light-feedback-danger-bg)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-bg));
+  --ds-action-tonal-bg: var(--_ds-is-light, var(--_ds-light-action-tonal-bg)) var(--_ds-is-dark, var(--_ds-dark-action-tonal-bg));
+  --ds-action-tonal-fg: var(--_ds-is-light, var(--_ds-light-action-tonal-fg)) var(--_ds-is-dark, var(--_ds-dark-action-tonal-fg));
+  --ds-action-danger-bg: var(--_ds-is-light, var(--_ds-light-action-danger-bg)) var(--_ds-is-dark, var(--_ds-dark-action-danger-bg));
+  --ds-action-danger-fg: var(--_ds-is-light, var(--_ds-light-action-danger-fg)) var(--_ds-is-dark, var(--_ds-dark-action-danger-fg));
   --ds-action-primary-bg: var(--_ds-is-light, var(--_ds-light-action-primary-bg)) var(--_ds-is-dark, var(--_ds-dark-action-primary-bg));
   --ds-action-primary-bg-hover: var(--_ds-is-light, var(--_ds-light-action-primary-bg-hover)) var(--_ds-is-dark, var(--_ds-dark-action-primary-bg-hover));
   --ds-action-primary-bg-active: var(--_ds-is-light, var(--_ds-light-action-primary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-action-primary-bg-active));
@@ -450,6 +559,32 @@
   --ds-action-secondary-bg-active: var(--_ds-is-light, var(--_ds-light-action-secondary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-bg-active));
   --ds-action-secondary-fg: var(--_ds-is-light, var(--_ds-light-action-secondary-fg)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-fg));
   --ds-action-secondary-border: var(--_ds-is-light, var(--_ds-light-action-secondary-border)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-border));
+  --ds-feedback-success-fg: var(--_ds-is-light, var(--_ds-light-feedback-success-fg)) var(--_ds-is-dark, var(--_ds-dark-feedback-success-fg));
+  --ds-feedback-success-border: var(--_ds-is-light, var(--_ds-light-feedback-success-border)) var(--_ds-is-dark, var(--_ds-dark-feedback-success-border));
+  --ds-feedback-success-bg: var(--_ds-is-light, var(--_ds-light-feedback-success-bg)) var(--_ds-is-dark, var(--_ds-dark-feedback-success-bg));
+  --ds-feedback-warning-fg: var(--_ds-is-light, var(--_ds-light-feedback-warning-fg)) var(--_ds-is-dark, var(--_ds-dark-feedback-warning-fg));
+  --ds-feedback-warning-border: var(--_ds-is-light, var(--_ds-light-feedback-warning-border)) var(--_ds-is-dark, var(--_ds-dark-feedback-warning-border));
+  --ds-feedback-warning-bg: var(--_ds-is-light, var(--_ds-light-feedback-warning-bg)) var(--_ds-is-dark, var(--_ds-dark-feedback-warning-bg));
+  --ds-feedback-info-fg: var(--_ds-is-light, var(--_ds-light-feedback-info-fg)) var(--_ds-is-dark, var(--_ds-dark-feedback-info-fg));
+  --ds-feedback-info-border: var(--_ds-is-light, var(--_ds-light-feedback-info-border)) var(--_ds-is-dark, var(--_ds-dark-feedback-info-border));
+  --ds-feedback-info-bg: var(--_ds-is-light, var(--_ds-light-feedback-info-bg)) var(--_ds-is-dark, var(--_ds-dark-feedback-info-bg));
+  --ds-feedback-danger-fg: var(--_ds-is-light, var(--_ds-light-feedback-danger-fg)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-fg));
+  --ds-feedback-danger-border: var(--_ds-is-light, var(--_ds-light-feedback-danger-border)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-border));
+  --ds-feedback-danger-bg: var(--_ds-is-light, var(--_ds-light-feedback-danger-bg)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-bg));
+  --ds-viz-1: var(--_ds-is-light, var(--_ds-light-viz-1)) var(--_ds-is-dark, var(--_ds-dark-viz-1));
+  --ds-viz-2: var(--_ds-is-light, var(--_ds-light-viz-2)) var(--_ds-is-dark, var(--_ds-dark-viz-2));
+  --ds-viz-3: var(--_ds-is-light, var(--_ds-light-viz-3)) var(--_ds-is-dark, var(--_ds-dark-viz-3));
+  --ds-viz-4: var(--_ds-is-light, var(--_ds-light-viz-4)) var(--_ds-is-dark, var(--_ds-dark-viz-4));
+  --ds-viz-5: var(--_ds-is-light, var(--_ds-light-viz-5)) var(--_ds-is-dark, var(--_ds-dark-viz-5));
+  --ds-viz-6: var(--_ds-is-light, var(--_ds-light-viz-6)) var(--_ds-is-dark, var(--_ds-dark-viz-6));
+  --ds-text-primary: var(--_ds-is-light, var(--_ds-light-text-primary)) var(--_ds-is-dark, var(--_ds-dark-text-primary));
+  --ds-text-muted: var(--_ds-is-light, var(--_ds-light-text-muted)) var(--_ds-is-dark, var(--_ds-dark-text-muted));
+  --ds-text-link: var(--_ds-is-light, var(--_ds-light-text-link)) var(--_ds-is-dark, var(--_ds-dark-text-link));
+  --ds-text-link-hover: var(--_ds-is-light, var(--_ds-light-text-link-hover)) var(--_ds-is-dark, var(--_ds-dark-text-link-hover));
+  --ds-text-accent: var(--_ds-is-light, var(--_ds-light-text-accent)) var(--_ds-is-dark, var(--_ds-dark-text-accent));
+  --ds-border-default: var(--_ds-is-light, var(--_ds-light-border-default)) var(--_ds-is-dark, var(--_ds-dark-border-default));
+  --ds-border-strong: var(--_ds-is-light, var(--_ds-light-border-strong)) var(--_ds-is-dark, var(--_ds-dark-border-strong));
+  --ds-border-control: var(--_ds-is-light, var(--_ds-light-border-control)) var(--_ds-is-dark, var(--_ds-dark-border-control));
   --ds-focus-ring: var(--_ds-is-light, var(--_ds-light-focus-ring)) var(--_ds-is-dark, var(--_ds-dark-focus-ring));
   --ds-menu-highlight-bg: var(--_ds-is-light, var(--_ds-light-menu-highlight-bg)) var(--_ds-is-dark, var(--_ds-dark-menu-highlight-bg));
   --ds-menu-highlight-fg: var(--_ds-is-light, var(--_ds-light-menu-highlight-fg)) var(--_ds-is-dark, var(--_ds-dark-menu-highlight-fg));

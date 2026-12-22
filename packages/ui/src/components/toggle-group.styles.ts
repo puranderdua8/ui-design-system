@@ -8,7 +8,7 @@ export const toggleGroupClasses =
 
 export const toggleGroupItemClasses =
   "inline-flex min-h-ds-control-md shrink-0 items-center justify-center gap-ds-control-gap px-ds-control-px-md " +
-  "ds-field-roles ds-border ds-border-selected border-ds-border-control bg-ds-input font-ds-body text-ds-control-md font-ds-control text-ds-text rounded-ds-control whitespace-nowrap ds-transition ds-focus-ring " +
+  "ds-field-content ds-border ds-border-selected border-ds-border-control bg-ds-input font-ds-body text-ds-control-md font-ds-control text-ds-input-fg rounded-ds-control whitespace-nowrap ds-transition ds-focus-ring " +
   "hover:border-ds-input-border-hover " +
   "data-[state=on]:border-ds-primary data-[state=on]:bg-ds-primary data-[state=on]:text-ds-primary-fg " +
   "forced-colors:data-[state=on]:outline-solid forced-colors:data-[state=on]:outline-2 forced-colors:data-[state=on]:-outline-offset-2 " +

@@ -79,7 +79,7 @@ Without `mode` such a scope follows the `data-ds-mode` around it. A scope withou
 
 ## Token defaults
 
-A token added after 1.0.0 goes in `tokens/defaults/`, so that a theme written before it keeps working (D-095, D-183). The set is empty until the first such token.
+A token added after 1.0.0 goes in `tokens/defaults/`, so that a theme written before it keeps working (D-095, D-183).
 
 | In `tokens/defaults/` | It is               | A theme                                             |
 | --------------------- | ------------------- | --------------------------------------------------- |
@@ -105,7 +105,28 @@ Every theme has a dark mode, built from its own palette. Put `data-ds-mode="dark
 
 `tokens/modes/dark.json` lists only the roles that change and points them at other steps of the theme (D-184). A role it does not list keeps its light value, so the brand and inverse tones are dark surfaces in both modes. Each `themes/<name>.css` holds both values of those roles and a switch that the attribute flips, with `color-scheme`; each `themes/<name>.json` gets `dark.vars` and `dark.refs`, to be applied over `vars`. The `vars` of the map are what they were before, and so is the look of a light page.
 
-A default primitive that only dark mode uses (`color.red.300` and `950`) is written with the dark values, not in the light block. A theme may override it like any default.
+A default primitive that only dark mode uses (`color.red.300`, the dark chart colours) is written with the dark values, not in the light block. A theme may override it like any default.
+
+## Colour roles and state layers
+
+Each role is a `--ds-*` variable with a light and a dark value. None has a component yet except the `input.*` roles.
+
+| Role                                    | For                                                           |
+| --------------------------------------- | ------------------------------------------------------------- |
+| `action.tonal.bg`, `.fg`                | a quiet filled action                                         |
+| `action.danger.bg`, `.fg`               | a destructive action                                          |
+| `accent.bg`, `.fg`                      | a soft accent chip or block                                   |
+| `feedback.success`, `.warning`, `.info` | status messages: `fg`, `border`, `bg` (as `feedback.danger`)  |
+| `surface.muted`                         | a fill one step past `surface.subtle`                         |
+| `viz.1` to `viz.6`                      | chart series                                                  |
+| `input.fg`, `.fg-muted`                 | text on a field's fill, whatever tone is around the field     |
+| `input.accent`, `.accent-fg`            | a selection mark on a field's fill (radio dot, selected card) |
+
+Status, chart and danger colours are for the canvas, subtle, raised and muted surfaces. The inverse, brand and gradient tones do not re-point them, and the matrix does not check them there.
+
+The chart colours stay apart for normal vision, protanopia, deuteranopia and tritanopia: `scripts/contrast.mjs` simulates each and needs every pair at least 0.1 apart in OKLab. Do not rely on colour alone all the same: label the series.
+
+**State layer.** `.ds-state-layer` lays the content colour over an element's fill: 8% on hover, 10% on keyboard focus, 10% while pressed, 16% while dragged (`[data-dragged]`), from the `state.layer.*` tokens. A disabled control gets none. Use it on a fill with one colour, in place of hover and pressed colour tokens.
 
 ## Fonts
 
@@ -204,7 +225,7 @@ Every theme has a `color.accent` scale (Base steel-blue, hue 250, restrained bes
 
 ## Contrast
 
-`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **232 checks per theme and mode, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky). Headline ratios (text 4.5:1, UI 3:1):
+`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **357 pairs per theme and mode, plus the scrim and chart-colour checks, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky). Headline ratios (text 4.5:1, UI 3:1):
 
 | Pair                                              | Base  | Corporate | Nature | Quirky |
 | ------------------------------------------------- | ----- | --------- | ------ | ------ |

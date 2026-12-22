@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { closestPairs } from "./lib/cvd.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const themesDir = join(root, "packages/ui/src/styles/generated/themes");
@@ -25,7 +26,7 @@ const MINIMUMS = {
 // [foreground, background, minimum] as var names without --ds-
 // (text.on-brand -> text-on-brand). The pairs, and what is left out on
 // purpose, live in tokens/contrast-pairs.json.
-const { pairs, contexts, roles, exclusions, scrim } = JSON.parse(
+const { pairs, contexts, roles, exclusions, scrim, distinct } = JSON.parse(
   // CONTRAST_PAIRS_FILE lets a test run the script on another copy of the pairs, such
   // as the one in the npm package the site is pinned to (engine.test.ts).
   readFileSync(
@@ -58,7 +59,8 @@ let skipped = 0;
 for (const [name, { surface, surfaceEnd, map }] of Object.entries(
   contexts ?? {},
 ))
-  for (const { fg, bg, or, min } of roles ?? []) {
+  for (const { fg, bg, or, min, on } of roles ?? []) {
+    if (on && !on.includes(name)) continue;
     if (excluded.has(`${name}|${fg}`) && !bg) {
       skipped++;
       continue;
@@ -168,9 +170,29 @@ for (const { theme, vars } of runs) {
       );
     }
   }
+  // Chart series colours: each must stay apart from the others.
+  if (distinct) {
+    const names = distinct.tokens.map(varName);
+    try {
+      const colours = names.map((n) => {
+        if (!vars[`--ds-${n}`]) throw new Error(`${n}: token missing`);
+        return rgb(vars[`--ds-${n}`]);
+      });
+      for (const { vision, a, b, distance } of closestPairs(colours)) {
+        const ok = distance >= distinct.min;
+        if (!ok) themeFailed++;
+        console.log(
+          `${ok ? "ok  " : "FAIL"} [${theme}] ${vision}: closest chart colours ${names[a]} (${vars[`--ds-${names[a]}`]}) and ${names[b]} (${vars[`--ds-${names[b]}`]}) = ${distance.toFixed(3)} apart (min ${distinct.min})`,
+        );
+      }
+    } catch (e) {
+      console.error(`FAIL [${theme}] chart colours: ${e.message}`);
+      themeFailed++;
+    }
+  }
   if (themeFailed)
     console.error(
-      `contrast [${theme}]: ${themeFailed} pair(s) below their minimum`,
+      `contrast [${theme}]: ${themeFailed} check(s) below their minimum`,
     );
   else
     console.log(

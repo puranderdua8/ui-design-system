@@ -10,10 +10,13 @@
   },
   "accent": {
     "$type": "color",
-    "border": { "$value": "{color.accent.400}" }
+    "border": { "$value": "{color.accent.400}" },
+    "bg": { "$value": "{color.accent.800}" },
+    "fg": { "$value": "{color.accent.100}" }
   },
   "surface": {
     "$type": "color",
+    "muted": { "$value": "{color.neutral.800}" },
     "canvas": { "$value": "{color.neutral.950}" },
     "subtle": { "$value": "{color.neutral.900}" },
     "raised": { "$value": "{color.neutral.900}" },
@@ -33,7 +36,11 @@
       "$description": "Lighter than border.control: on a coloured band the dark fill does not stand out, so this outline is the field's boundary."
     },
     "border-hover": { "$value": "{color.neutral.50}" },
-    "placeholder": { "$value": "{color.neutral.400}" }
+    "placeholder": { "$value": "{color.neutral.400}" },
+    "fg": { "$value": "{color.neutral.50}" },
+    "fg-muted": { "$value": "{color.neutral.300}" },
+    "accent": { "$value": "{color.brand.300}" },
+    "accent-fg": { "$value": "{color.brand.900}" }
   },
   "feedback": {
     "$type": "color",
@@ -41,10 +48,42 @@
       "fg": { "$value": "{color.red.300}" },
       "border": { "$value": "{color.red.300}" },
       "bg": { "$value": "{color.red.950}" }
+    },
+    "success": {
+      "fg": { "$value": "{color.green.300}" },
+      "border": { "$value": "{color.green.300}" },
+      "bg": { "$value": "{color.green.950}" }
+    },
+    "warning": {
+      "fg": { "$value": "{color.amber.300}" },
+      "border": { "$value": "{color.amber.300}" },
+      "bg": { "$value": "{color.amber.950}" }
+    },
+    "info": {
+      "fg": { "$value": "{color.blue.300}" },
+      "border": { "$value": "{color.blue.300}" },
+      "bg": { "$value": "{color.blue.950}" }
     }
+  },
+  "viz": {
+    "$type": "color",
+    "1": { "$value": "{color.viz.dark.1}" },
+    "2": { "$value": "{color.viz.dark.2}" },
+    "3": { "$value": "{color.viz.dark.3}" },
+    "4": { "$value": "{color.viz.dark.4}" },
+    "5": { "$value": "{color.viz.dark.5}" },
+    "6": { "$value": "{color.viz.dark.6}" }
   },
   "action": {
     "$type": "color",
+    "tonal": {
+      "bg": { "$value": "{color.brand.800}" },
+      "fg": { "$value": "{color.brand.100}" }
+    },
+    "danger": {
+      "bg": { "$value": "{color.red.300}" },
+      "fg": { "$value": "{color.red.950}" }
+    },
     "primary": {
       "bg": { "$value": "{color.brand.300}" },
       "bg-hover": { "$value": "{color.brand.200}" },
@@ -84,8 +123,7 @@
     "accent-border": { "$value": "{color.accent.400}" },
     "focus-ring": { "$value": "{color.brand.300}" },
     "border-control": {
-      "$value": "{color.neutral.300}",
-      "$description": "Also the outline of a toggle or radio card on a coloured band (.ds-field-roles), hence as light as input.border."
+      "$value": "{color.neutral.300}"
     },
     "action": {
       "primary": {

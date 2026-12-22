@@ -278,7 +278,7 @@ for (const [themeName, themePrims] of Object.entries(themed)) {
 // Also the tone matrix: contexts (surface + role replacements), roles, and
 // exclusions with a reason.
 try {
-  const { pairs, contexts, roles, exclusions } = JSON.parse(
+  const { pairs, contexts, roles, exclusions, distinct } = JSON.parse(
     readFileSync(join(root, "contrast-pairs.json"), "utf8"),
   );
   const colour = (name, where) => {
@@ -305,9 +305,20 @@ try {
     fail("contrast-pairs.json: needs a non-empty contexts object");
   if (!Array.isArray(roles) || !roles.length)
     fail("contrast-pairs.json: needs a non-empty roles array");
+  if (distinct) {
+    for (const name of distinct.tokens ?? []) colour(name, "distinct token");
+    if (!(distinct.tokens?.length > 1) || !(distinct.min > 0))
+      fail("contrast-pairs.json: distinct needs two or more tokens and a min");
+  }
+
   const roleNames = new Set();
-  for (const { fg, bg, or, min } of roles ?? []) {
+  for (const { fg, bg, or, min, on } of roles ?? []) {
     colour(fg, "role fg");
+    for (const context of on ?? [])
+      if (!(context in (contexts ?? {})))
+        fail(
+          `contrast-pairs.json: role ${fg} is on unknown context ${context}`,
+        );
     if (or !== undefined) colour(or, "role or");
     if (bg !== undefined) colour(bg, "role bg");
     minOk(min, `role ${fg}`);

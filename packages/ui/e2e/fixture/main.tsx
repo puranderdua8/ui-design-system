@@ -443,6 +443,11 @@ const cases: Record<string, ReactNode> = {
                 value="a"
                 label="Card label"
                 description="Card description"
+                media={
+                  <Text as="span" data-testid={`fmedia-${t}`}>
+                    App content
+                  </Text>
+                }
                 data-testid={`fcard-${t}`}
               />
               <RadioGroupItem
@@ -590,6 +595,30 @@ const cases: Record<string, ReactNode> = {
   ),
   // Banner (S27): every tone with the roles a component reads inside it, the
   // heights, and the scrim over the lightest possible image.
+  "state-layer": (
+    <Stack gap="sm" align="start">
+      <Button data-testid="before">Before</Button>
+      <button type="button" className="ds-state-layer" data-testid="layer">
+        State layer
+      </button>
+      <button
+        type="button"
+        className="ds-state-layer"
+        data-dragged=""
+        data-testid="dragged"
+      >
+        Dragged
+      </button>
+      <button
+        type="button"
+        className="ds-state-layer"
+        disabled
+        data-testid="off"
+      >
+        Disabled
+      </button>
+    </Stack>
+  ),
   "banner-tones": (
     <>
       {(["canvas", "brand", "inverse", "gradient"] as const).map((t) => (

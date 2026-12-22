@@ -76,7 +76,7 @@ export const SelectTrigger = ({
       <SelectPrimitive.Icon asChild>
         <ChevronDownIcon
           aria-hidden="true"
-          className="size-ds-icon-md text-ds-text-muted"
+          className="size-ds-icon-md text-ds-input-fg-muted"
         />
       </SelectPrimitive.Icon>
     </SelectPrimitive.Trigger>
