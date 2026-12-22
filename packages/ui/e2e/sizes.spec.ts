@@ -2,7 +2,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;
-const themes = ["base", "corporate", "nature", "quirky"] as const;
+const themes = ["base", "corporate", "nature", "quirky", "aurora"] as const;
 const densities = ["compact", "comfortable", "spacious"] as const;
 
 const height = async (locator: Locator) =>

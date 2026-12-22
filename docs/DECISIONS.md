@@ -196,6 +196,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-188 Springs, tempo, character and travel
 - D-189 Density is one scale applied in the bridge; more contrast uses `!important`
 - D-190 The flagship theme is Aurora, built from tokens alone
+- D-191 A default role may follow an existing role; the `input.*` marks and text do
 
 ### D-001
 
@@ -1294,3 +1295,9 @@ A spring is two number tokens, a stiffness and a damping ratio (mass 1), in `tok
 The flagship theme (spec 3.7) is **Aurora**: it must feel like a lit night sky and never look like a gaming rig (maintainer, S73). It is tokens only. Its brand ramp drifts in hue from mint (light steps) to indigo (dark steps), so the primary action is indigo in light and mint in dark. Fonts are Sora and Manrope. The sky effect stops at the two-stop `gradient` tone; layered bands of light would need a new token and component styling, and were left out.
 
 **Why:** a theme that needs component branches breaks D-048, and the hue drift gives day and night their own character with no new role.
+
+### D-191
+
+A role in `tokens/defaults/` may alias an existing semantic role, one step. `input.fg`, `input.fg-muted`, `input.accent` and `input.accent-fg` now follow `on-raised.text-primary`, `on-raised.text-muted` and `on-raised.action.primary.bg`/`.fg`; the values are what they were. The build declares such a role again on every element with `data-ds-theme` or `data-ds-mode`, and `dark.json` does not list it. Roles in `semantic/` still alias primitives only. This amends D-187.
+
+**Why:** 1.0.x fields read the `on-raised` roles, so an app that re-coloured them got near-black text on a dark field after upgrading (M24-01). `versioning.md` already allows a default alias to a primitive or a token. The cost: an override of an `on-raised` role on an element with neither attribute no longer reaches fields there.

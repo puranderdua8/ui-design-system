@@ -76,7 +76,11 @@ To change the mode later, set the attribute and `localStorage.setItem("ds-mode",
 </ThemeScope>
 ```
 
-Without `mode` such a scope follows the `data-ds-mode` around it. A scope without `darkVars` is light, as before. An open `Select` or `AlertDialog` keeps the mode of its `ThemeScope`. A portal cannot see a `data-ds-mode` on a plain element between `<html>` and the scope: set `mode` on the scope there.
+Without `mode` such a scope follows the `data-ds-mode` around it. A scope without `darkVars` is light, as before, also for a `data-ds-mode` element inside it. An open `Select` or `AlertDialog` keeps the mode of its `ThemeScope`.
+
+**Overlays and plain wrappers.** An open `Select` or `AlertDialog` is moved to `<body>`, so it cannot see a `data-ds-mode` on a plain element such as `<div data-ds-mode="dark">`, with or without a `ThemeScope` inside that element. Set the mode on `<html>`, or wrap the part in a `ThemeScope` with `darkVars` and `mode`.
+
+If you put a JSON map on your own element as inline variables, do not put a `data-ds-mode` element inside it: that element takes the colours of the theme CSS around the map. `ThemeScope` does not have this limit.
 
 ## Token defaults
 
@@ -122,6 +126,8 @@ Each role is a `--ds-*` variable with a light and a dark value. None has a compo
 | `viz.1` to `viz.6`                      | chart series                                                  |
 | `input.fg`, `.fg-muted`                 | text on a field's fill, whatever tone is around the field     |
 | `input.accent`, `.accent-fg`            | a selection mark on a field's fill (radio dot, selected card) |
+
+The `input.*` text and mark roles follow the roles a raised surface uses (D-191): `input.fg` is `on-raised.text-primary`, `input.fg-muted` is `on-raised.text-muted`, `input.accent` and `.accent-fg` are `on-raised.action.primary.bg` and `.fg`. So an app that re-colours those roles keeps its fields, as in 1.0.x. Override `input.*` to change fields only. They are re-read on `:root` and on any element with `data-ds-theme` or `data-ds-mode`: if you override an `on-raised` role on some other element, set the matching `--ds-input-*` there too.
 
 Status, chart and danger colours are for the canvas, subtle, raised and muted surfaces. The inverse, brand and gradient tones do not re-point them, and the matrix does not check them there.
 
@@ -291,16 +297,16 @@ Every theme has a `color.accent` scale (Base steel-blue, hue 250, restrained bes
 
 ## Contrast
 
-`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **357 pairs per theme and mode, plus the scrim and chart-colour checks, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky). Headline ratios (text 4.5:1, UI 3:1):
+`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **357 pairs per theme and mode, plus the scrim and chart-colour checks, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky); Aurora 7.46 and 5.58. Headline ratios (text 4.5:1, UI 3:1):
 
-| Pair                                              | Base  | Corporate | Nature | Quirky |
-| ------------------------------------------------- | ----- | --------- | ------ | ------ |
-| text.primary on canvas                            | 16.88 | 16.90     | 16.72  | 16.97  |
-| text.muted on subtle                              | 6.07  | 5.50      | 5.52   | 5.51   |
-| text.link on canvas                               | 9.59  | 8.58      | 8.04   | 9.27   |
-| text.on-brand on surface.brand (= primary action) | 7.00  | 6.07      | 5.63   | 6.62   |
-| focus.ring on canvas (3:1)                        | 7.00  | 6.07      | 5.63   | 6.62   |
-| border.control on subtle (3:1)                    | 4.14  | 3.92      | 3.94   | 3.93   |
-| feedback.danger.fg on canvas                      | 7.42  | 8.83      | 8.67   | 8.84   |
+| Pair                                              | Base  | Corporate | Nature | Quirky | Aurora |
+| ------------------------------------------------- | ----- | --------- | ------ | ------ | ------ |
+| text.primary on canvas                            | 16.88 | 16.90     | 16.72  | 16.97  | 17.05  |
+| text.muted on subtle                              | 6.07  | 5.50      | 5.52   | 5.51   | 5.87   |
+| text.link on canvas                               | 9.59  | 8.58      | 8.04   | 9.27   | 8.28   |
+| text.on-brand on surface.brand (= primary action) | 7.00  | 6.07      | 5.63   | 6.62   | 6.29   |
+| focus.ring on canvas (3:1)                        | 7.00  | 6.07      | 5.63   | 6.62   | 6.29   |
+| border.control on subtle (3:1)                    | 4.14  | 3.92      | 3.94   | 3.93   | 3.69   |
+| feedback.danger.fg on canvas                      | 7.42  | 8.83      | 8.67   | 8.84   | 7.47   |
 
-Storybook runs axe on the **Theme specimen** story once per theme (`Foundations/Theme specimen`: Base, Corporate, Nature, Quirky), so the story test run covers all four. To run every story under one theme: `VITE_DS_THEME=nature pnpm --filter docs exec vitest run` (unset means Base). S30 ran all 111 story tests under Corporate and Nature, 0 axe violations; S31 does Quirky.
+Storybook runs axe on the **Theme specimen** story once per theme (`Foundations/Theme specimen`: all five), so the story test run covers them. To run every story under one theme: `VITE_DS_THEME=nature pnpm --filter docs exec vitest run` (unset means Base). S30 ran all 111 story tests under Corporate and Nature, 0 axe violations; S31 does Quirky.
