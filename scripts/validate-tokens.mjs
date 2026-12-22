@@ -7,7 +7,8 @@
 // - a key in tokens/defaults/ is optional in every theme; an override keeps its
 //   type. An alias there is a role and follows the semantic rules (D-095)
 // - aliases resolve to existing tokens of the matching $type, in every theme
-// - semantic tokens alias primitives only (no raw values, no semantic -> semantic)
+// - semantic tokens alias primitives only (no raw values, no semantic -> semantic),
+//   except that a default role may follow an existing role (D-191)
 // - semantic tokens carry a $description
 // - a mode (tokens/modes/) only re-points existing semantic tokens, keeping their
 //   type, at primitives
@@ -205,6 +206,16 @@ for (const [name, token] of collect(resolver.defaults)) {
     semantic.set(name, token);
   else defaults.set(name, token);
 }
+// A default role may follow an existing role (D-191), so that an app which
+// overrides that role keeps reaching the new one. One step only.
+const roleNames = new Set(semantic.keys());
+const followers = new Set(
+  [...collect(resolver.defaults)]
+    .filter(([, token]) =>
+      leaves(token).some(({ value }) => roleNames.has(ALIAS.exec(value)?.[1])),
+    )
+    .map(([name]) => name),
+);
 const modes = Object.entries(resolver.modes).map(([mode, files]) => [
   mode,
   collect(files),
@@ -390,7 +401,13 @@ function checkAlias(token, primitives, where) {
       continue;
     }
     const target = primitives.get(m[1]);
-    if (semantic.has(m[1]))
+    const followed = followers.has(token.name) && semantic.get(m[1]);
+    if (followed && !followers.has(m[1])) {
+      if (type && followed.type !== type)
+        fail(
+          `${token.where}: ${label} is ${type} but follows ${m[1]} which is ${followed.type}`,
+        );
+    } else if (semantic.has(m[1]))
       fail(
         `${token.where}: ${label} aliases semantic token ${m[1]} (primitives only)`,
       );

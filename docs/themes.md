@@ -85,7 +85,11 @@ To change the mode later, set the attribute and `localStorage.setItem("ds-mode",
 </ThemeScope>
 ```
 
-Without `mode` such a scope follows the `data-ds-mode` around it. A scope without `darkVars` is light, as before. An open `Select` or `AlertDialog` keeps the mode of its `ThemeScope`. A portal cannot see a `data-ds-mode` on a plain element between `<html>` and the scope: set `mode` on the scope there.
+Without `mode` such a scope follows the `data-ds-mode` around it. A scope without `darkVars` is light, as before, also for a `data-ds-mode` element inside it. An open `Select` or `AlertDialog` keeps the mode of its `ThemeScope`.
+
+**Overlays and plain wrappers.** An open `Select` or `AlertDialog` is moved to `<body>`, so it cannot see a `data-ds-mode` on a plain element such as `<div data-ds-mode="dark">`, with or without a `ThemeScope` inside that element. Set the mode on `<html>`, or wrap the part in a `ThemeScope` with `darkVars` and `mode`.
+
+If you put a JSON map on your own element as inline variables, do not put a `data-ds-mode` element inside it: that element takes the colours of the theme CSS around the map. `ThemeScope` does not have this limit.
 
 ## Token defaults
 
@@ -131,6 +135,8 @@ Each role is a `--ds-*` variable with a light and a dark value. None has a compo
 | `viz.1` to `viz.6`                      | chart series                                                  |
 | `input.fg`, `.fg-muted`                 | text on a field's fill, whatever tone is around the field     |
 | `input.accent`, `.accent-fg`            | a selection mark on a field's fill (radio dot, selected card) |
+
+The `input.*` text and mark roles follow the roles a raised surface uses (D-191): `input.fg` is `on-raised.text-primary`, `input.fg-muted` is `on-raised.text-muted`, `input.accent` and `.accent-fg` are `on-raised.action.primary.bg` and `.fg`. So an app that re-colours those roles keeps its fields, as in 1.0.x. Override `input.*` to change fields only. They are re-read on `:root` and on any element with `data-ds-theme` or `data-ds-mode`: if you override an `on-raised` role on some other element, set the matching `--ds-input-*` there too.
 
 Status, chart and danger colours are for the canvas, subtle, raised and muted surfaces. The inverse, brand and gradient tones do not re-point them, and the matrix does not check them there.
 

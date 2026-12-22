@@ -36,11 +36,7 @@
       "$description": "Lighter than border.control: on a coloured band the dark fill does not stand out, so this outline is the field's boundary."
     },
     "border-hover": { "$value": "{color.neutral.50}" },
-    "placeholder": { "$value": "{color.neutral.400}" },
-    "fg": { "$value": "{color.neutral.50}" },
-    "fg-muted": { "$value": "{color.neutral.300}" },
-    "accent": { "$value": "{color.brand.300}" },
-    "accent-fg": { "$value": "{color.brand.900}" }
+    "placeholder": { "$value": "{color.neutral.400}" }
   },
   "feedback": {
     "$type": "color",

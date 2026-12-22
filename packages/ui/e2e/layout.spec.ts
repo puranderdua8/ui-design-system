@@ -450,6 +450,41 @@ test.describe("surface tones (F02)", () => {
     }
   }
 
+  // M24-01: an app that re-coloured 1.0.x by overriding these roles, on the page
+  // or on a theme scope, keeps its fields. The input.* roles follow them.
+  for (const [where, selector] of [
+    ["the page", "html"],
+    ["a theme scope with a 1.0.x map", "#frame"],
+  ] as const)
+    test(`role overrides on ${where} reach the fields`, async ({ page }) => {
+      await open(page, "field-tones", 600);
+      await page.addStyleTag({ content: "* { transition: none !important }" });
+      await page.evaluate((target) => {
+        const element = document.querySelector<HTMLElement>(target)!;
+        if (target !== "html") element.setAttribute("data-ds-theme", "custom");
+        for (const [name, value] of [
+          ["--ds-on-raised-text-primary", "rgb(1, 2, 3)"],
+          ["--ds-on-raised-text-muted", "rgb(4, 5, 6)"],
+          ["--ds-on-raised-action-primary-bg", "rgb(7, 8, 9)"],
+          ["--ds-on-raised-action-primary-fg", "rgb(10, 11, 12)"],
+        ])
+          element.style.setProperty(name!, value!);
+      }, selector);
+      await expect(page.getByTestId("finput-canvas")).toHaveCSS(
+        "color",
+        "rgb(1, 2, 3)",
+      );
+      await expect(page.getByTestId("fdot-canvas")).toHaveCSS(
+        "color",
+        "rgb(7, 8, 9)",
+      );
+      await expect(
+        page
+          .getByTestId("fcard-canvas")
+          .locator("[data-slot=radio-card-description]"),
+      ).toHaveCSS("color", "rgb(4, 5, 6)");
+    });
+
   // B06: text typed into a field was white on white inside an inverse or brand tone.
   for (const [mode, tone] of ["light", "dark"].flatMap((m) =>
     ["canvas", "inverse", "brand", "gradient"].map((t) => [m, t] as const),

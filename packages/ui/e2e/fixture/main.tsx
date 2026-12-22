@@ -40,6 +40,7 @@ import {
   ToggleGroupItem,
   type SectionTone,
 } from "../../src";
+import aurora from "../../src/styles/generated/themes/aurora.json";
 import base from "../../src/styles/generated/themes/base.json";
 import corporate from "../../src/styles/generated/themes/corporate.json";
 import nature from "../../src/styles/generated/themes/nature.json";
@@ -218,6 +219,7 @@ const cases: Record<string, ReactNode> = {
         ["corporate", corporate],
         ["nature", nature],
         ["quirky", quirky],
+        ["aurora", aurora],
       ].map(([theme, json]) => (
         <ThemeScope
           key={theme as string}

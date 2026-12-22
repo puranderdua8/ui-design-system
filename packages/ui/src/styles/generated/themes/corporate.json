@@ -389,10 +389,10 @@
     "--ds-surface-brand": "--ds-color-brand-600",
     "--ds-surface-gradient-start": "--ds-color-brand-600",
     "--ds-surface-gradient-end": "--ds-color-brand-800",
-    "--ds-input-fg": "--ds-color-neutral-900",
-    "--ds-input-fg-muted": "--ds-color-neutral-600",
-    "--ds-input-accent": "--ds-color-brand-600",
-    "--ds-input-accent-fg": "--ds-color-white",
+    "--ds-input-fg": "--ds-on-raised-text-primary",
+    "--ds-input-fg-muted": "--ds-on-raised-text-muted",
+    "--ds-input-accent": "--ds-on-raised-action-primary-bg",
+    "--ds-input-accent-fg": "--ds-on-raised-action-primary-fg",
     "--ds-input-bg": "--ds-color-white",
     "--ds-input-border": "--ds-color-neutral-500",
     "--ds-input-border-hover": "--ds-color-neutral-700",
@@ -630,10 +630,6 @@
       "--ds-surface-subtle": "#191d24",
       "--ds-surface-raised": "#191d24",
       "--ds-surface-inverse": "#191d24",
-      "--ds-input-fg": "#eff6ff",
-      "--ds-input-fg-muted": "#c1c8d0",
-      "--ds-input-accent": "#9dc7fe",
-      "--ds-input-accent-fg": "#001e44",
       "--ds-input-bg": "#070b11",
       "--ds-input-border": "#c1c8d0",
       "--ds-input-border-hover": "#eff6ff",
@@ -699,7 +695,11 @@
       "--ds-on-raised-action-secondary-bg-hover": "#2e333a",
       "--ds-on-raised-action-secondary-bg-active": "#484e55",
       "--ds-on-raised-action-secondary-fg": "#e1eeff",
-      "--ds-on-raised-action-secondary-border": "#67a7f7"
+      "--ds-on-raised-action-secondary-border": "#67a7f7",
+      "--ds-input-fg": "#eff6ff",
+      "--ds-input-fg-muted": "#c1c8d0",
+      "--ds-input-accent": "#9dc7fe",
+      "--ds-input-accent-fg": "#001e44"
     },
     "refs": {
       "--ds-accent-bg": "--ds-color-accent-800",
@@ -710,10 +710,6 @@
       "--ds-surface-subtle": "--ds-color-neutral-900",
       "--ds-surface-raised": "--ds-color-neutral-900",
       "--ds-surface-inverse": "--ds-color-neutral-900",
-      "--ds-input-fg": "--ds-color-neutral-50",
-      "--ds-input-fg-muted": "--ds-color-neutral-300",
-      "--ds-input-accent": "--ds-color-brand-300",
-      "--ds-input-accent-fg": "--ds-color-brand-900",
       "--ds-input-bg": "--ds-color-neutral-950",
       "--ds-input-border": "--ds-color-neutral-300",
       "--ds-input-border-hover": "--ds-color-neutral-50",
@@ -779,7 +775,11 @@
       "--ds-on-raised-action-secondary-bg-hover": "--ds-color-neutral-800",
       "--ds-on-raised-action-secondary-bg-active": "--ds-color-neutral-700",
       "--ds-on-raised-action-secondary-fg": "--ds-color-brand-100",
-      "--ds-on-raised-action-secondary-border": "--ds-color-brand-400"
+      "--ds-on-raised-action-secondary-border": "--ds-color-brand-400",
+      "--ds-input-fg": "--ds-on-raised-text-primary",
+      "--ds-input-fg-muted": "--ds-on-raised-text-muted",
+      "--ds-input-accent": "--ds-on-raised-action-primary-bg",
+      "--ds-input-accent-fg": "--ds-on-raised-action-primary-fg"
     }
   }
 }

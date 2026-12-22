@@ -1257,6 +1257,10 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-190.
 - Next: S74.
 
+### S73b — Fixes from the M24 review — 2026-12-22
+
+Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-review.md`): the `input.*` roles follow the `on-raised` roles (D-191), a light-only `ThemeScope` keeps its colours under a `data-ds-mode`, Aurora has rendered tests, and `themes.md` is up to date. No CHANGELOG line: S74 writes the release notes.
+
 ### S74 — ui 1.1.0 release prep — 2026-12-22
 
 - Branch `s74-ui-1.1.0-prep` cut from `main` (17e6d69) at 18:46 IST. Ended 20:24 IST. Not finished.
