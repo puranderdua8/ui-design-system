@@ -139,7 +139,7 @@
     "min": 0.1
   },
 
-  "contextsDescription": "Surface tones (.ds-tone-* in theme.css). Each context has a surface and a map from a base role to the token that replaces it inside that tone. scripts/contrast.mjs expands every context x every role per theme: a role's fg and bg (bg defaults to the tone surface) are looked up in the map first, so a tone checks the roles a component actually sees there. scripts/check-tone-recipes.mjs fails if a recipe in theme.css re-points anything other than this map. A role with `or` passes when fg or that second colour meets the minimum: a field is bounded by its fill or by its outline (WCAG 1.4.11). A role with `on` is checked in those contexts only: nothing draws it on the other tones. Add a role here when a component puts a new colour role on a tone surface; add a context when a new .ds-tone-* recipe appears.",
+  "contextsDescription": "Surface tones (.ds-tone-* in theme.css). Each context has a surface and a map from a base role to the token that replaces it inside that tone. scripts/contrast.mjs expands every context x every role per theme: a role's fg and bg (bg defaults to the tone surface) are looked up in the map first, so a tone checks the roles a component actually sees there. scripts/check-tone-recipes.mjs fails if a recipe in theme.css re-points anything other than this map. A role with `or` passes when fg or that second colour meets the minimum: a field is bounded by its fill or by its outline (WCAG 1.4.11). `scopedRoles` work the same way in some contexts only. Add a role here when a component puts a new colour role on a tone surface; add a context when a new .ds-tone-* recipe appears.",
   "contexts": {
     "canvas": { "surface": "surface.canvas", "map": {} },
     "subtle": { "surface": "surface.subtle", "map": {} },
@@ -265,47 +265,6 @@
     },
     { "fg": "feedback.info.fg", "bg": "feedback.info.bg", "min": "text" },
     { "fg": "feedback.info.border", "bg": "feedback.info.bg", "min": "ui" },
-    {
-      "fg": "action.danger.bg",
-      "min": "ui",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    {
-      "fg": "feedback.success.fg",
-      "min": "text",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    {
-      "fg": "feedback.success.border",
-      "min": "ui",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    {
-      "fg": "feedback.warning.fg",
-      "min": "text",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    {
-      "fg": "feedback.warning.border",
-      "min": "ui",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    {
-      "fg": "feedback.info.fg",
-      "min": "text",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    {
-      "fg": "feedback.info.border",
-      "min": "ui",
-      "on": ["canvas", "subtle", "raised"]
-    },
-    { "fg": "viz.1", "min": "ui", "on": ["canvas", "subtle", "raised"] },
-    { "fg": "viz.2", "min": "ui", "on": ["canvas", "subtle", "raised"] },
-    { "fg": "viz.3", "min": "ui", "on": ["canvas", "subtle", "raised"] },
-    { "fg": "viz.4", "min": "ui", "on": ["canvas", "subtle", "raised"] },
-    { "fg": "viz.5", "min": "ui", "on": ["canvas", "subtle", "raised"] },
-    { "fg": "viz.6", "min": "ui", "on": ["canvas", "subtle", "raised"] },
     { "fg": "feedback.danger.fg", "min": "text" },
     { "fg": "feedback.danger.border", "min": "ui" },
 
@@ -351,6 +310,50 @@
       "bg": "action.secondary.bg-active",
       "min": "ui"
     }
+  ],
+  "scopedRolesDescription": "Roles checked only in the contexts listed in `on`, because nothing draws them on the other tones. They are not in `roles`, so that a reader written for 1.0.x, which checks every role on every context, skips them.",
+  "scopedRoles": [
+    {
+      "fg": "action.danger.bg",
+      "min": "ui",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    {
+      "fg": "feedback.success.fg",
+      "min": "text",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    {
+      "fg": "feedback.success.border",
+      "min": "ui",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    {
+      "fg": "feedback.warning.fg",
+      "min": "text",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    {
+      "fg": "feedback.warning.border",
+      "min": "ui",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    {
+      "fg": "feedback.info.fg",
+      "min": "text",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    {
+      "fg": "feedback.info.border",
+      "min": "ui",
+      "on": ["canvas", "subtle", "raised"]
+    },
+    { "fg": "viz.1", "min": "ui", "on": ["canvas", "subtle", "raised"] },
+    { "fg": "viz.2", "min": "ui", "on": ["canvas", "subtle", "raised"] },
+    { "fg": "viz.3", "min": "ui", "on": ["canvas", "subtle", "raised"] },
+    { "fg": "viz.4", "min": "ui", "on": ["canvas", "subtle", "raised"] },
+    { "fg": "viz.5", "min": "ui", "on": ["canvas", "subtle", "raised"] },
+    { "fg": "viz.6", "min": "ui", "on": ["canvas", "subtle", "raised"] }
   ],
   "exclusions": [
     {

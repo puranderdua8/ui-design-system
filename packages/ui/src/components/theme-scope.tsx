@@ -24,6 +24,8 @@ type ScopeValue = {
   style: Vars;
   mode: ThemeMode | undefined;
   density: ThemeDensity | undefined;
+  /** Written to `data-ds-scope`, which the theme CSS reads. */
+  kind: "light" | "dual";
 };
 
 // Without `darkVars` the scope is light and writes `vars` as they are. With
@@ -130,6 +132,7 @@ export const ScopedPortal = ({
   const scopeProps = {
     "data-slot": "scoped-portal",
     "data-ds-theme": scope?.theme,
+    "data-ds-scope": scope?.kind,
     "data-ds-mode": scope?.mode,
     "data-ds-density": scope?.density,
     dir,
@@ -222,12 +225,14 @@ export const ThemeScope = ({
       "ThemeScope `mode` needs `darkVars` (`dark.vars` from the theme JSON); the scope stays light.",
     );
   const own = scopeStyle(vars, darkVars);
+  const kind = darkVars ? "dual" : "light";
   return (
     <div
       {...props}
       dir={dir}
       data-slot="theme-scope"
       data-ds-theme={theme}
+      data-ds-scope={kind}
       data-ds-mode={mode}
       data-ds-density={density}
       style={{ ...own, ...style }}
@@ -240,6 +245,7 @@ export const ThemeScope = ({
           style: own,
           mode: mode ?? parent?.mode,
           density: density ?? parent?.density,
+          kind,
         }}
       >
         {dir ? (

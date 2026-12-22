@@ -21,7 +21,7 @@ Everything below is public. Changing it incompatibly is a **major** change.
 
 ## Not public
 
-Changing these is **not** breaking: the class strings a component applies (only the `ds-*` recipe class names are public, not which Tailwind utilities a component uses), the internal DOM structure beyond the `data-slot` and role contract, the exact **values** of tokens (a theme may change colours, sizes and fonts in a minor), generated files, private helpers, `sourcemap` and `dist` file names, test ids, and anything in `apps/`.
+Changing these is **not** breaking: the `data-ds-scope` attribute that `ThemeScope` and its portals write (D-193), the class strings a component applies (only the `ds-*` recipe class names are public, not which Tailwind utilities a component uses), the internal DOM structure beyond the `data-slot` and role contract, the exact **values** of tokens (a theme may change colours, sizes and fonts in a minor), generated files, private helpers, `sourcemap` and `dist` file names, test ids, and anything in `apps/`.
 
 ## What counts as breaking (major)
 

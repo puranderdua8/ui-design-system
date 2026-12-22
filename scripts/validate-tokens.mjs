@@ -289,9 +289,8 @@ for (const [themeName, themePrims] of Object.entries(themed)) {
 // Also the tone matrix: contexts (surface + role replacements), roles, and
 // exclusions with a reason.
 try {
-  const { pairs, contexts, roles, exclusions, distinct } = JSON.parse(
-    readFileSync(join(root, "contrast-pairs.json"), "utf8"),
-  );
+  const { pairs, contexts, roles, scopedRoles, exclusions, distinct } =
+    JSON.parse(readFileSync(join(root, "contrast-pairs.json"), "utf8"));
   const colour = (name, where) => {
     if (semantic.get(name)?.type !== "color")
       fail(
@@ -323,7 +322,16 @@ try {
   }
 
   const roleNames = new Set();
-  for (const { fg, bg, or, min, on } of roles ?? []) {
+  // `roles` is what a 1.0.x reader knows: it checks each on every context.
+  for (const { fg, on } of roles ?? [])
+    if (on)
+      fail(`contrast-pairs.json: role ${fg} has "on": move it to scopedRoles`);
+  for (const { fg, on } of scopedRoles ?? [])
+    if (!on?.length) fail(`contrast-pairs.json: scoped role ${fg} needs "on"`);
+  for (const { fg, bg, or, min, on } of [
+    ...(roles ?? []),
+    ...(scopedRoles ?? []),
+  ]) {
     colour(fg, "role fg");
     for (const context of on ?? [])
       if (!(context in (contexts ?? {})))

@@ -26,14 +26,16 @@ const MINIMUMS = {
 // [foreground, background, minimum] as var names without --ds-
 // (text.on-brand -> text-on-brand). The pairs, and what is left out on
 // purpose, live in tokens/contrast-pairs.json.
-const { pairs, contexts, roles, exclusions, scrim, distinct } = JSON.parse(
-  // CONTRAST_PAIRS_FILE lets a test run the script on another copy of the pairs, such
-  // as the one in the npm package the site is pinned to (engine.test.ts).
-  readFileSync(
-    process.env.CONTRAST_PAIRS_FILE ?? join(root, "tokens/contrast-pairs.json"),
-    "utf8",
-  ),
-);
+const { pairs, contexts, roles, scopedRoles, exclusions, scrim, distinct } =
+  JSON.parse(
+    // CONTRAST_PAIRS_FILE lets a test run the script on another copy of the pairs, such
+    // as the one in the npm package the site is pinned to (engine.test.ts).
+    readFileSync(
+      process.env.CONTRAST_PAIRS_FILE ??
+        join(root, "tokens/contrast-pairs.json"),
+      "utf8",
+    ),
+  );
 const varName = (token) => token.replaceAll(".", "-");
 const minimum = (min, what) => {
   if (!(min in MINIMUMS))
@@ -59,7 +61,10 @@ let skipped = 0;
 for (const [name, { surface, surfaceEnd, map }] of Object.entries(
   contexts ?? {},
 ))
-  for (const { fg, bg, or, min, on } of roles ?? []) {
+  for (const { fg, bg, or, min, on } of [
+    ...(roles ?? []),
+    ...(scopedRoles ?? []),
+  ]) {
     if (on && !on.includes(name)) continue;
     if (excluded.has(`${name}|${fg}`) && !bg) {
       skipped++;

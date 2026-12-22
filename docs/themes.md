@@ -48,6 +48,8 @@ To switch at run time, apply the resolved var map from `@puranderdua/ui/themes/<
 
 With several theme files imported and no `data-ds-theme` on `<html>`, the page takes the last one.
 
+A plain element with `data-ds-theme` declares the whole theme again, so a rule of yours on `:root` (a brand colour, a `next/font` family) does not reach inside it. Write such a rule for `:root, [data-ds-theme]`, after the theme import. A `ThemeScope` is different: it applies its own `vars` and nothing else, and what they leave out is inherited. So a `ThemeScope` without the full map does not switch theme.
+
 The attributes set variables. Paint the element with them (`background`, `color`, `font-family`), as a `Section` tone or your own CSS does. Do not put them on an element that has a `.ds-tone-*` class: the theme file would replace the roles the tone re-points. Put them on a wrapper.
 
 ### A stored mode, before first paint
