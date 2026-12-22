@@ -192,6 +192,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-184 How dark mode is built
 - D-185 A field on a tone is bounded by its fill or its outline
 - D-186 How theme and mode nest as attributes
+- D-187 Field roles, state layer and chart-colour check
 
 ### D-001
 
@@ -1266,3 +1267,9 @@ A role in the contrast matrix may name a second colour (`or`). `input.bg` on a t
 A theme element (`:root`, `[data-ds-theme="<name>"]`) holds both values of every role dark changes, as private `--_ds-light-*` and `--_ds-dark-*`. `data-ds-mode` only flips two flags, and every element with either attribute picks the value again with `var()` fallbacks. `[data-ds-mode="light"]` no longer repeats the theme. `ThemeScope` can be dark only with `darkVars`, because it applies values inline; without them it behaves as before. This replaces the mode block of D-184.
 
 **Why:** a mode block named one theme's values and a light block reset the theme, so theme and mode could not nest. `light-dark()` would have done it but is newer than the browsers Tailwind v4 supports, and would have broken light mode there too.
+
+### D-187
+
+A field has its own roles, `input.fg`, `input.fg-muted`, `input.accent` and `input.accent-fg`, which no tone re-points; they replace the B06 recipes. A field that holds app content (Select, toggle item, radio card) uses `.ds-field-content`, which gives that content the field's text colours. Hover, focus, press and drag are one recipe, `.ds-state-layer` (`currentColor` at 8, 10, 10 and 16 percent), so new actions have no hover or active tokens. In the contrast matrix a role may name its tones with `on`, and `distinct` lists colours that must stay 0.1 apart in OKLab for normal, protan, deutan and tritan vision. Only the ramp steps a role uses were added. D-185 is kept: the outline follows the tone through `border.control`.
+
+**Why:** `input.fg` alone left the card description, the radio dot and the check mark unreadable on dark tones. A dark fill still cannot stand out 3:1 from a dark band.

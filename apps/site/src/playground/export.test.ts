@@ -37,6 +37,17 @@ const state = (
   overrides,
 });
 
+// Tokens added after the pinned package come from tokens/defaults/: the repo
+// build gives them to any theme, so the pinned export cannot list them.
+const defaultNames = new Set(
+  readFileSync(
+    join(root, "packages/ui/src/styles/generated/defaults.css"),
+    "utf8",
+  ).match(/--ds-[\w-]+(?=:)/g),
+);
+const isNewer = (name: string, pinned: Set<string>) =>
+  defaultNames.has(name) && !pinned.has(name);
+
 const run = (script: string, ...args: string[]) => {
   try {
     const output = execFileSync(
@@ -160,9 +171,12 @@ describe("round trip through the repo scripts", () => {
       const built = readVars(out);
       // The built theme has the same var names as the one the playground resolved,
       // and the same values (font weights are numbers in both).
-      expect(Object.keys(built).sort()).toEqual(
-        Object.keys(resolved.vars).sort(),
-      );
+      const listed = new Set(Object.keys(resolved.vars));
+      expect(
+        Object.keys(built)
+          .filter((name) => !isNewer(name, listed))
+          .sort(),
+      ).toEqual([...listed].sort());
       for (const [key, value] of Object.entries(resolved.vars))
         expect([key, String(built[key]).replace(/['"]/g, "")]).toEqual([
           key,
@@ -217,8 +231,12 @@ describe("round trip through the repo scripts", () => {
         .map((line) => line.replace(/\s*\/\*\*.*\*\/\s*$/, "").trim())
         .sort();
     const exported = files.find((f) => f.name.endsWith(".css"))!.content;
-    expect(decls(exported)).toEqual(
-      decls(readFileSync(join(out, "themes/custom.css"), "utf8")),
+    const pinned = decls(exported);
+    const listed = new Set(pinned.map((line) => line.split(":")[0]));
+    expect(pinned).toEqual(
+      decls(readFileSync(join(out, "themes/custom.css"), "utf8")).filter(
+        (line) => !isNewer(line.split(":")[0], listed),
+      ),
     );
   }, 60_000);
 });

@@ -8,9 +8,14 @@
 - `data-ds-theme` and `data-ds-mode` (`light`, `dark`, `system`) work on any element, without React, nested in any order. `themes/<name>.css` now matches `[data-ds-theme="<name>"]`.
 - `ThemeScope` takes `mode` and `darkVars`, and `ScopedPortal` carries the mode. `ThemeMode` type.
 - A script, to copy from `docs/themes.md`, that applies a stored mode before first paint.
+- Colour roles, in light and dark: tonal and danger actions, soft accent, success, warning, information, a muted surface, six chart colours (kept apart for the three common colour-vision deficiencies) and `input.fg`, `input.fg-muted`, `input.accent`, `input.accent-fg`. All have defaults, so an older theme gets them.
+- `.ds-state-layer`: one hover, focus, press and drag layer for a filled control, from the `state.layer.*` tokens.
 
 **Changed:**
 
+- Fields (`Input`, `Select`, `RadioGroupItem`, `RadioCard`, `ToggleGroup`) take their text and selection colours from the `input.*` roles. Inside a dark surface their outline now follows the tone.
+- The `.ds-field-roles` and `.ds-field-primary` classes of 1.0.1, used inside the components, are gone.
+- `contrast-pairs.json`: a role may list the contexts it is checked in (`on`), and `distinct` names colours that must stay apart.
 - Each `themes/<name>.css` is about 0.8 KB larger gzipped (4.9 to 5.7 KB for Base), for the mode switch.
 - In `themes/<name>.css`, `[data-ds-mode="light"]` now sets only the mode. It no longer repeats the whole theme on that element, so it keeps the theme around it. The `:root` values have no specificity, so your own `:root` rule wins even if it comes before the import.
 - `contrast-pairs.json`: a role may name a second colour in `or`; the check passes if either one meets the minimum.

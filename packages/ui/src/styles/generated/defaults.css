@@ -1,3 +1,53 @@
 /**
  * Do not edit directly, this file was auto-generated.
  */
+
+@layer theme.ds-defaults {
+  :root {
+    --ds-color-green-50: #ecf9ee; /** Success scale (OKLCH hue 150). */
+    --ds-color-green-600: #2d8949;
+    --ds-color-green-700: #206b38;
+    --ds-color-amber-50: #fef3e7; /** Warning scale (OKLCH hue 70). */
+    --ds-color-amber-600: #a06604;
+    --ds-color-amber-700: #7e4f04;
+    --ds-color-blue-50: #eef6fe; /** Information scale (OKLCH hue 250). */
+    --ds-color-blue-600: #2d78bd;
+    --ds-color-blue-700: #215d96;
+    --ds-color-viz-light-1: #103f82; /** Chart series colours for light surfaces; distinct under the three common colour-vision deficiencies. */
+    --ds-color-viz-light-2: #d66200;
+    --ds-color-viz-light-3: #097470;
+    --ds-color-viz-light-4: #a962bd;
+    --ds-color-viz-light-5: #745500;
+    --ds-color-viz-light-6: #6a192b;
+    --ds-state-layer-hover: 0.08; /** Strength of the content colour laid over a fill on hover (.ds-state-layer). */
+    --ds-state-layer-focus: 0.1; /** State layer strength on keyboard focus. */
+    --ds-state-layer-press: 0.1; /** State layer strength while pressed. */
+    --ds-state-layer-drag: 0.16; /** State layer strength while dragged. */
+    --ds-accent-bg: var(--ds-color-accent-100); /** Soft accent fill: a tinted chip or highlighted block; content on it uses accent.fg. */
+    --ds-accent-fg: var(--ds-color-accent-800); /** Text and icons on accent.bg; 4.5:1. */
+    --ds-surface-muted: var(--ds-color-neutral-100); /** Muted fill behind grouped or secondary content, one step past surface.subtle. */
+    --ds-input-fg: var(--ds-color-neutral-900); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
+    --ds-input-fg-muted: var(--ds-color-neutral-600); /** Secondary text and icons on the field fill. */
+    --ds-input-accent: var(--ds-color-brand-600); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
+    --ds-input-accent-fg: var(--ds-color-white); /** Icons on input.accent. */
+    --ds-feedback-success-fg: var(--ds-color-green-700); /** Success text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.success.bg. */
+    --ds-feedback-success-border: var(--ds-color-green-600); /** Success outline; 3:1 against the same surfaces and feedback.success.bg. */
+    --ds-feedback-success-bg: var(--ds-color-green-50); /** Success message background. */
+    --ds-feedback-warning-fg: var(--ds-color-amber-700); /** Warning text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.warning.bg. */
+    --ds-feedback-warning-border: var(--ds-color-amber-600); /** Warning outline; 3:1 against the same surfaces and feedback.warning.bg. */
+    --ds-feedback-warning-bg: var(--ds-color-amber-50); /** Warning message background. */
+    --ds-feedback-info-fg: var(--ds-color-blue-700); /** Information text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.info.bg. */
+    --ds-feedback-info-border: var(--ds-color-blue-600); /** Information outline; 3:1 against the same surfaces and feedback.info.bg. */
+    --ds-feedback-info-bg: var(--ds-color-blue-50); /** Information message background. */
+    --ds-action-tonal-bg: var(--ds-color-brand-100); /** Tonal action fill: quieter than primary; hover and press use the state layer. */
+    --ds-action-tonal-fg: var(--ds-color-brand-800); /** Text and icons on action.tonal.bg; 4.5:1. */
+    --ds-action-danger-bg: var(--ds-color-red-700); /** Destructive action fill; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-action-danger-fg: var(--ds-color-white); /** Text and icons on action.danger.bg; 4.5:1. */
+    --ds-viz-1: var(--ds-color-viz-light-1); /** Chart series 1; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-viz-2: var(--ds-color-viz-light-2); /** Chart series 2; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-viz-3: var(--ds-color-viz-light-3); /** Chart series 3; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-viz-4: var(--ds-color-viz-light-4); /** Chart series 4; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-viz-5: var(--ds-color-viz-light-5); /** Chart series 5; 3:1 against the canvas, subtle and raised surfaces. */
+    --ds-viz-6: var(--ds-color-viz-light-6); /** Chart series 6; 3:1 against the canvas, subtle and raised surfaces. */
+  }
+}

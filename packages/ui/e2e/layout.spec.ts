@@ -451,11 +451,19 @@ test.describe("surface tones (F02)", () => {
   }
 
   // B06: text typed into a field was white on white inside an inverse or brand tone.
-  for (const tone of ["canvas", "inverse", "brand", "gradient"]) {
-    test(`inside ${tone}, every field reads on its own fill`, async ({
+  for (const [mode, tone] of ["light", "dark"].flatMap((m) =>
+    ["canvas", "inverse", "brand", "gradient"].map((t) => [m, t] as const),
+  )) {
+    test(`inside ${tone} in ${mode}, every field reads on its own fill`, async ({
       page,
     }) => {
       await open(page, "field-tones", 600);
+      await page.evaluate(
+        (value) => document.documentElement.setAttribute("data-ds-mode", value),
+        mode,
+      );
+      // Colours change through a transition; read them once they have landed.
+      await page.addStyleTag({ content: "* { transition: none !important }" });
       const style = (id: string, prop: string, inner?: string) => {
         const el = page.getByTestId(`${id}-${tone}`);
         return (inner ? el.locator(inner) : el).evaluate(
@@ -504,7 +512,13 @@ test.describe("surface tones (F02)", () => {
         `selected card border in ${tone}`,
       ).toBeGreaterThanOrEqual(ui);
 
-      // The radio dot and the checked radio border read on the white fill.
+      // A Text the app puts inside a card reads on the card, not on the tone.
+      expect(
+        contrast(await style("fmedia", "color"), card),
+        `app content in a card in ${tone}`,
+      ).toBeGreaterThanOrEqual(text);
+
+      // The radio dot and the checked radio border read on the field's fill.
       const dotFill = await style("fdot", "backgroundColor");
       expect(
         contrast(await style("fdot", "color"), dotFill),
@@ -523,6 +537,37 @@ test.describe("surface tones (F02)", () => {
       ).toBeGreaterThanOrEqual(text);
     });
   }
+
+  test("the state layer is the content colour at each state's strength", async ({
+    page,
+    browserName,
+  }) => {
+    await open(page, "state-layer", 600);
+    const layer = (id: string) =>
+      page.getByTestId(id).evaluate((node) => {
+        const image = getComputedStyle(node).backgroundImage;
+        // The alpha of the mixed colour; browsers write it in different forms.
+        const alpha = /(?:\/|rgba\([^)]*,)\s*([\d.]+)\)/.exec(image)?.[1];
+        return alpha ? Number(Number(alpha).toFixed(2)) : image;
+      });
+
+    expect(await layer("layer")).toBe("none");
+    await page.getByTestId("layer").hover();
+    expect(await layer("layer")).toBe(0.08);
+    await page.mouse.down();
+    expect(await layer("layer")).toBe(0.1);
+    await page.mouse.up();
+    await page.mouse.move(0, 0);
+
+    await page.getByTestId("before").focus();
+    // Safari reaches buttons with Option+Tab unless the system setting is on.
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    expect(await layer("layer")).toBe(0.1);
+    expect(await layer("dragged")).toBe(0.16);
+
+    await page.getByTestId("off").hover({ force: true });
+    expect(await layer("off")).toBe("none");
+  });
 
   test("a tone changes the roles, not only the surface", async ({ page }) => {
     await open(page, "tones", 600);

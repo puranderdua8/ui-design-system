@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** S70. See `docs/HANDOFF.md`.
+- **Next session:** S71. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -127,7 +127,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S67 Defaults for new tokens                                                  | M24       | ☑      |
 | S68 Dark role map                                                            | M24       | ☑      |
 | S69 Theme, mode and direction as attributes                                  | M24       | ☑      |
-| S70 Colour roles and state layers                                            | M24       | ☐      |
+| S70 Colour roles and state layers                                            | M24       | ☑      |
 | S71 Springs, tempo, character                                                | M24       | ☐      |
 | S72 Sizes, corners, density, contrast                                        | M24       | ☐      |
 | S73 Flagship theme                                                           | M24       | ☐      |
@@ -1147,6 +1147,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-184, D-185.
 - Next: S69.
 
+### S70 — Colour roles and state layers — 2026-12-22
+
+- Branch `s70-colour-roles` cut from `main` (7dd5758) at 14:53 IST. Ended 16:15 IST.
+- Done: the new colour roles in light and dark, `input.*` in place of the B06 recipes, `.ds-field-content`, `.ds-state-layer`, `on` and `distinct` in the contrast matrix, `scripts/lib/cvd.mjs`.
+- Verified: 357 pairs per theme and mode and the chart-colour check pass in 4 themes × 2 modes; fields read on canvas, inverse, brand and gradient, light and dark, in three browsers; a planted look-alike chart colour fails; `pnpm check` exit 0. Screenshots: `docs/evidence/release-3-s70-roles/`.
+- Not verified: rendered field test for Corporate, Nature and Quirky (matrix only); site e2e; `.ds-state-layer` on a real component (none uses it yet).
+- Decisions: D-187.
+- Next: S71.
+
 ## Retro (Release 1)
 
 - **Time per session:** not tracked per session. From merge times: S13–S25 and H1 on 2026-10-19 and 10-20 (thirteen sessions in about two days, the plan's 60-minute slots were not the limit); MH H1–H10 from 10-21 to 11-12 (H3–H7 within about 4 hours on 11-11); S26–S28 on 11-12 and 11-13 (18:10 to 18:42 on 11-12 for S26–S28 prep); S29–S31 on 11-13 (14:35 to 15:44); S32 on 11-14 (11:22 to 11:49), S33 12:52, A1 13:06 to 13:20, S34 14:52, S35 the same day. The maintainer: add real figures.
@@ -1222,6 +1231,9 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Next: S70.
 
 ## Parking lot (out of scope, later)
+
+- S70: status, chart and danger colours are checked on canvas, subtle and raised only; add the other tones when a component draws them there.
+- S70: only the `input.*` roles of the new roles have a Tailwind bridge; bridge the others with the first component that uses them.
 
 - S69: a `.ds-tone-*` element with `data-ds-theme` or `data-ds-mode` on it loses the tone's roles; the docs say to use a wrapper.
 - S69: `ScopedPortal` takes the mode from `ThemeScope` only, not from a `data-ds-mode` on a plain element inside the page.

@@ -35,6 +35,10 @@
   --color-ds-input-border: var(--ds-input-border);
   --color-ds-input-border-hover: var(--ds-input-border-hover);
   --color-ds-placeholder: var(--ds-input-placeholder);
+  --color-ds-input-fg: var(--ds-input-fg);
+  --color-ds-input-fg-muted: var(--ds-input-fg-muted);
+  --color-ds-input-accent: var(--ds-input-accent);
+  --color-ds-input-accent-fg: var(--ds-input-accent-fg);
 
   --color-ds-danger-fg: var(--ds-feedback-danger-fg);
   --color-ds-danger-border: var(--ds-feedback-danger-border);
@@ -494,25 +498,42 @@
     --ds-action-secondary-border: var(--ds-on-raised-action-secondary-border);
   }
 
-  /* Field roles (B06). A field keeps its own light fill (input.bg) on every tone,
-     but inside an inverse, brand or gradient tone text.primary, text.muted and
-     border.control are re-pointed to light values: white text on a white field.
-     A field therefore hands those three roles back to the base look, as raised
-     does. No new token: the values are the on-raised roles, which the contrast
-     matrix checks on input.bg. The focus ring is left alone: it sits outside the
-     field, on the tone surface. */
-  .ds-field-roles {
-    --ds-text-primary: var(--ds-on-raised-text-primary);
-    --ds-text-muted: var(--ds-on-raised-text-muted);
-    --ds-border-control: var(--ds-on-raised-border-control);
+  /* A field is a surface of its own (input.bg), whatever tone is around it. A
+     field that holds content of the app's (a select option, a toggle label, a
+     radio card) points the text roles at the field's, so a Text inside it reads
+     on the fill. Border and focus ring keep following the tone. */
+  .ds-field-content {
+    --ds-text-primary: var(--ds-input-fg);
+    --ds-text-muted: var(--ds-input-fg-muted);
   }
-  /* For a field that also shows a checked colour on its light fill (the radio dot,
-     the check on a radio card): the action colour is handed back too. */
-  .ds-field-primary {
-    --ds-action-primary-bg: var(--ds-on-raised-action-primary-bg);
-    --ds-action-primary-bg-hover: var(--ds-on-raised-action-primary-bg-hover);
-    --ds-action-primary-bg-active: var(--ds-on-raised-action-primary-bg-active);
-    --ds-action-primary-fg: var(--ds-on-raised-action-primary-fg);
+
+  /* One state layer for every fill: the content colour over it, at the strength
+     of the state (tokens state.layer.*). Put it on a variant that has a single
+     fill colour; there is no hover or pressed colour token to pick. A later
+     state wins, and a disabled control gets no layer. */
+  .ds-state-layer:hover {
+    --_ds-state: var(--ds-state-layer-hover);
+  }
+  .ds-state-layer:focus-visible {
+    --_ds-state: var(--ds-state-layer-focus);
+  }
+  .ds-state-layer:active {
+    --_ds-state: var(--ds-state-layer-press);
+  }
+  .ds-state-layer[data-dragged] {
+    --_ds-state: var(--ds-state-layer-drag);
+  }
+  .ds-state-layer:where(:hover, :focus-visible, :active, [data-dragged]):where(
+      :not(:disabled, [aria-disabled="true"], [data-disabled])
+    ) {
+    background-image: linear-gradient(
+      color-mix(
+          in srgb,
+          currentColor calc(var(--_ds-state) * 100%),
+          transparent
+        )
+        0 0
+    );
   }
 
   /* Print (R24). Browsers do not print backgrounds by default, so text that

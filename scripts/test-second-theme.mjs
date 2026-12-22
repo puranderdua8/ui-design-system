@@ -188,7 +188,8 @@ try {
       layer.includes("--ds-probe-role: var(--ds-color-probe);") &&
       layer.includes("--ds-color-white: #fefefe;") &&
       mapOf("base")["--ds-color-white"] === "#ffffff" &&
-      !layer.includes("--ds-color-brand"),
+      // Roles refer to theme primitives; the layer declares none of them.
+      !layer.includes("--ds-color-brand-600:"),
     "defaults.css holds the defaults and nothing else, in a layer",
   );
 
@@ -240,11 +241,14 @@ try {
     "a field with neither a visible fill nor outline on a band fails",
   );
 
-  // The same for a toggle or radio card, whose outline is the field roles'.
+  // The same for a toggle or radio card, whose outline follows the tone.
   const toggle = scratchTokens(tmp, "toggle", ({ dir }) => {
     const file = join(dir, "modes/dark.json");
     const dark = readJson(file);
-    dark["on-raised"]["border-control"].$value = "{color.neutral.700}";
+    dark["on-brand"] = {
+      $type: "color",
+      "border-control": { $value: "{color.brand.700}" },
+    };
     writeJson(file, dark);
   });
   const toggleOut = join(tmp, "toggle-out");
@@ -253,6 +257,28 @@ try {
   expect(
     !tg.ok && /FAIL \[base dark\] input-bg .* in brand /.test(tg.output),
     "a toggle outline that does not show on a band fails",
+  );
+
+  // Chart colours that differ to normal vision and merge without red-green
+  // vision: olive #745500 (series 5) and a green of the same lightness.
+  const alike = scratchTokens(tmp, "alike", ({ dir }) => {
+    const file = join(dir, "defaults/tokens.json");
+    const tokens = readJson(file);
+    tokens.color.viz.light["6"].$value = {
+      colorSpace: "srgb",
+      components: [0.2392, 0.4196, 0],
+      hex: "#3d6b00",
+    };
+    writeJson(file, tokens);
+  });
+  const alikeOut = join(tmp, "alike-out");
+  await buildTokens(alikeOut, alike);
+  const al = run("contrast.mjs", join(alikeOut, "themes/base.json"));
+  expect(
+    !al.ok &&
+      al.output.includes("ok   [base light] normal vision") &&
+      al.output.includes("FAIL [base light] deuteranopia"),
+    "look-alike chart colours fail",
   );
 
   const stray = scratchTokens(tmp, "stray", ({ dir }) => {
