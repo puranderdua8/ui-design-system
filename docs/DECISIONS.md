@@ -187,6 +187,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-179 Where the CLAUDE.md rules live
 - D-180 Light surfaces nested in dark tones
 - D-181 Fixed conditions for eval runs
+- D-182 Site e2e runs once per milestone
 
 ### D-001
 
@@ -1231,3 +1232,9 @@ A `canvas` or `subtle` surface nested in an `inverse`, `brand` or `gradient` one
 Eval runs (S66, spec 5.7) are compared only under the same conditions: the ones listed in `docs/evidence/release-3-s66-baseline.md` and set in `evals/run.mjs` (model `claude-sonnet-5-5`, effort `medium`, `--safe-mode`, sandboxed Bash, no web). The baseline is one run per prompt, not three (maintainer). The prompts, the scripts and the counts are committed; the saved runs (`evals/baseline-*`) are git-ignored and stay on the maintainer's machine. They are also left out of ESLint and Prettier so the output stays as the run left it.
 
 **Why:** a change of model or tools moves the score more than a skill would. 36 runs cost three times the usage. The maintainer does not want generated files in the repository.
+
+### D-182
+
+The site e2e is no longer part of `ci.yml`. It is its own workflow, `e2e.yml`, started by hand once per milestone (maintainer), and a milestone is not complete until it passes. `check`, which has the package's layout tests, still runs on every PR.
+
+**Why:** the job took about 10 minutes on every session. The cost is that a change that breaks the site is found at the end of the milestone, not in its PR.

@@ -81,7 +81,8 @@ scripts/check-release-tag.sh "v$(node -p "require('./packages/ui/package.json').
 
 - Every action is pinned to a full commit SHA with a `# vX.Y.Z` comment; Dependabot (`github-actions`) proposes bumps weekly.
 - `ci.yml` has `permissions: contents: read`, cancels superseded runs per ref and sets `timeout-minutes` per job.
-- A PR whose changed files are all under `docs/` or `*.md` runs only the `lint` job (`pnpm lint`: ESLint and Prettier); anything else, and every push to `main`, runs `check` and the site `e2e` job in parallel (`pnpm check` includes the hook test, `pnpm test:hooks`). Playwright browsers are cached by `pnpm-lock.yaml`.
+- A PR whose changed files are all under `docs/` or `*.md` runs only the `lint` job (`pnpm lint`: ESLint and Prettier); anything else, and every push to `main`, runs `check` (`pnpm check` includes the hook test, `pnpm test:hooks`). Playwright browsers are cached by `pnpm-lock.yaml`.
+- The site e2e is in `e2e.yml` and runs only when started by hand, once per milestone (D-182): `gh workflow run e2e.yml --ref main`.
 - Playwright runs Chromium, Firefox and WebKit with `retries: 0` and `failOnFlakyTests` in CI: a flake fails the run.
 - `pnpm audit --prod --audit-level high` fails CI on a high or critical advisory in production dependencies.
 - `check-rsc` runs on every push to `main` and on PRs that touch `packages/ui/**` or `scripts/check-rsc.sh`.
