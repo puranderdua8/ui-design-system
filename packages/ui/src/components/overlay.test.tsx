@@ -1,6 +1,6 @@
 import * as React from "react";
 import { renderToString } from "react-dom/server";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { render, renderHook, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { cn } from "@/lib/utils";
@@ -63,6 +63,37 @@ describe("ThemeScope", () => {
     expect(scope.style.getPropertyValue("--ds-color-surface-raised")).toBe(
       "rgb(1, 2, 3)",
     );
+  });
+
+  it("with darkVars, writes both values and leaves the role to the theme CSS", () => {
+    render(
+      <ThemeScope
+        theme="nature"
+        vars={{ "--ds-text-primary": "black", "--ds-radius-card": "2px" }}
+        darkVars={{
+          "--ds-text-primary": "white",
+          "--ds-color-red-300": "pink",
+        }}
+        mode="system"
+        data-testid="scope"
+      />,
+    );
+    const scope = screen.getByTestId("scope");
+    const value = (name: string) => scope.style.getPropertyValue(name);
+    expect(scope.getAttribute("data-ds-mode")).toBe("system");
+    expect(value("--_ds-light-text-primary")).toBe("black");
+    expect(value("--_ds-dark-text-primary")).toBe("white");
+    expect(value("--ds-text-primary")).toBe("");
+    expect(value("--ds-radius-card")).toBe("2px");
+    expect(value("--ds-color-red-300")).toBe("pink");
+    expect(scope.style.colorScheme).toBe("");
+  });
+
+  it("warns when a dark mode is asked for without darkVars", () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    render(<ThemeScope theme="nature" vars={vars} mode="dark" />);
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("darkVars"));
+    warn.mockRestore();
   });
 
   it("lets a caller style win over a var and forwards the ref", () => {

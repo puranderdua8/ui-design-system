@@ -4,7 +4,15 @@
 
 **Added:**
 
-- Dark mode in all four themes: set `data-ds-mode="dark"` on the page or an element. `themes/<name>.json` gains `dark.vars` and `dark.refs`. Light output is unchanged.
+- Dark mode in all four themes: set `data-ds-mode="dark"` on the page or an element. `themes/<name>.json` gains `dark.vars` and `dark.refs`. A light page looks as before.
+- `data-ds-theme` and `data-ds-mode` (`light`, `dark`, `system`) work on any element, without React, nested in any order. `themes/<name>.css` now matches `[data-ds-theme="<name>"]`.
+- `ThemeScope` takes `mode` and `darkVars`, and `ScopedPortal` carries the mode. `ThemeMode` type.
+- A script, to copy from `docs/themes.md`, that applies a stored mode before first paint.
+
+**Changed:**
+
+- Each `themes/<name>.css` is about 0.8 KB larger gzipped (4.9 to 5.7 KB for Base), for the mode switch.
+- In `themes/<name>.css`, `[data-ds-mode="light"]` now sets only the mode. It no longer repeats the whole theme on that element, so it keeps the theme around it. The `:root` values have no specificity, so your own `:root` rule wins even if it comes before the import.
 - `contrast-pairs.json`: a role may name a second colour in `or`; the check passes if either one meets the minimum.
 
 **Fixed:**

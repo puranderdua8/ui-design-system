@@ -16,6 +16,67 @@ Import `foundations.css` plus **one** theme file, and load the theme's fonts (th
 
 To switch at run time, apply the resolved var map from `@puranderdua/ui/themes/<name>.json` (`vars`) as inline CSS variables, for example with `ThemeScope`. Storybook does this with the **Theme** toolbar; portals (Select) stay themed because they portal to `body` through `ScopedPortal`, which re-applies the nearest `ThemeScope`'s theme, vars and direction (D-091).
 
+## Attributes
+
+`data-ds-theme`, `data-ds-mode` and `dir` work on any element, in any framework, and nest in any order. No JavaScript is needed. Import the CSS of each theme the page uses.
+
+```html
+<html data-ds-theme="base" data-ds-mode="system">
+  <body>
+    <div data-ds-theme="nature">
+      <div data-ds-mode="dark" dir="rtl">Nature, dark, right to left.</div>
+    </div>
+  </body>
+</html>
+```
+
+| Attribute       | Values                                        | Without it              |
+| --------------- | --------------------------------------------- | ----------------------- |
+| `data-ds-theme` | a theme whose CSS is on the page              | the theme around it     |
+| `data-ds-mode`  | `light`, `dark`, `system` (follows the OS)    | the mode around it      |
+| `dir`           | `ltr`, `rtl` (the HTML attribute, no library) | the direction around it |
+
+With several theme files imported and no `data-ds-theme` on `<html>`, the page takes the last one.
+
+The attributes set variables. Paint the element with them (`background`, `color`, `font-family`), as a `Section` tone or your own CSS does. Do not put them on an element that has a `.ds-tone-*` class: the theme file would replace the roles the tone re-points. Put them on a wrapper.
+
+### A stored mode, before first paint
+
+To keep a visitor's choice across reloads, store `light`, `dark` or `system` under `ds-mode` and copy this script into `<head>`, before the stylesheets. It runs before anything is painted.
+
+<!-- boot script -->
+
+```html
+<script>
+  try {
+    const mode = localStorage.getItem("ds-mode");
+    if (mode === "light" || mode === "dark" || mode === "system")
+      document.documentElement.setAttribute("data-ds-mode", mode);
+  } catch {
+    // Storage is blocked: the page keeps the mode in its markup.
+  }
+</script>
+```
+
+To change the mode later, set the attribute and `localStorage.setItem("ds-mode", mode)`. In a server-rendered React app the script changes `<html>` before hydration, so give `<html>` `suppressHydrationWarning`.
+
+### React
+
+`ThemeScope` writes the same attributes. To allow dark, pass `darkVars` (`dark.vars` from the theme JSON); `mode` needs it.
+
+```tsx
+<ThemeScope
+  theme="nature"
+  vars={nature.vars}
+  darkVars={nature.dark.vars}
+  mode="dark"
+>
+  {children}
+</ThemeScope>
+```
+
+Without `mode` such a scope follows the `data-ds-mode` around it. A scope without `darkVars` is light, as before. An open `Select` or `AlertDialog` keeps the mode of its `ThemeScope`. A portal cannot see a `data-ds-mode` on a plain element between `<html>` and the scope: set `mode` on the scope there.
+
 ## Token defaults
 
 A token added after 1.0.0 goes in `tokens/defaults/`, so that a theme written before it keeps working (D-095, D-183). The set is empty until the first such token.
@@ -42,11 +103,9 @@ Every theme has a dark mode, built from its own palette. Put `data-ds-mode="dark
 <html data-ds-mode="dark"></html>
 ```
 
-`tokens/modes/dark.json` lists only the roles that change and points them at other steps of the theme (D-184). A role it does not list keeps its light value, so the brand and inverse tones are dark surfaces in both modes. Each `themes/<name>.css` gets a `[data-ds-mode="dark"]` block with `color-scheme: dark`, and each `themes/<name>.json` gets `dark.vars` and `dark.refs`, to be applied over `vars`. The `vars` of the map and the light CSS are what they were before.
+`tokens/modes/dark.json` lists only the roles that change and points them at other steps of the theme (D-184). A role it does not list keeps its light value, so the brand and inverse tones are dark surfaces in both modes. Each `themes/<name>.css` holds both values of those roles and a switch that the attribute flips, with `color-scheme`; each `themes/<name>.json` gets `dark.vars` and `dark.refs`, to be applied over `vars`. The `vars` of the map are what they were before, and so is the look of a light page.
 
-A default primitive that only dark mode uses (`color.red.300` and `950`) is written into the dark block, not the light one. A theme may override it like any default.
-
-Not there yet: `ThemeScope` has no `mode` (an inline `vars` map beats the dark block inside it) and there is no `system` mode. Both come in S69.
+A default primitive that only dark mode uses (`color.red.300` and `950`) is written with the dark values, not in the light block. A theme may override it like any default.
 
 ## Fonts
 

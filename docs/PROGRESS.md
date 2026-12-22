@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** S69. See `docs/HANDOFF.md`.
+- **Next session:** S70. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -126,7 +126,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S66 Eval prompts and baseline                                                | M23       | ☑      |
 | S67 Defaults for new tokens                                                  | M24       | ☑      |
 | S68 Dark role map                                                            | M24       | ☑      |
-| S69 Theme, mode and direction as attributes                                  | M24       | ☐      |
+| S69 Theme, mode and direction as attributes                                  | M24       | ☑      |
 | S70 Colour roles and state layers                                            | M24       | ☐      |
 | S71 Springs, tempo, character                                                | M24       | ☐      |
 | S72 Sizes, corners, density, contrast                                        | M24       | ☐      |
@@ -1203,6 +1203,15 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Gotchas found while planning: (1) with `outputReferences`, a semantic var declared on `:root` does not re-resolve when a descendant overrides a primitive, so live switching uses fully resolved maps. (2) Media queries can't read custom properties, so breakpoints are shared. (3) Radix portals render outside a scoped theme, so portal components need `container`. (4) tsup's single bundle strips `"use client"`, which S22 must solve. (5) Style Dictionary support for the DTCG resolver is unverified, so our build resolves the manifest.
 - Next: S13 Remove the registry, on `m7-foundations`.
 
+### S69 — Theme, mode and direction as attributes — 2026-12-22
+
+- Branch `s69-theme-mode-dir` cut from `main` (d37f5fc) at 13:00 IST. Ended 13:25 IST.
+- Done: theme CSS matches `[data-ds-theme]` and switches modes by flags (D-186); `system` mode; `ThemeScope` `mode` and `darkVars`, carried by `ScopedPortal`; boot script in `docs/themes.md`; Storybook **Mode** switch; `modes.spec.ts` and a plain HTML fixture.
+- Verified: `modes.spec.ts` 21 passed in Chromium, Firefox, WebKit, including the docs' script before first paint. Computed `--ds-*` values match `main` in the three browsers, except that `color.red.300` and `950` are now also declared on light pages; theme JSON byte-identical. Planted faults (no `data-ds-theme` in the switch, no mode on the portal) failed three tests. `base.css` gzip 4958 to 5744 bytes. `pnpm check` exit 1: four old WebKit `Select` tests (parking lot, S66), which also fail on a clean copy of `main`.
+- Not verified: the site and Builder with the new CSS (they install 1.0.1); a real Safari.
+- Decisions: D-186.
+- Next: S70.
+
 ### S69b — WebKit Select tests — 2026-12-22
 
 - Branch `s69b-webkit-select-tests` cut from `main` (d37f5fc) at 13:35 IST. Ended 14:25 IST. The Mac slept for much of it.
@@ -1210,10 +1219,13 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Done: the four tests in `layout.spec.ts` open the `Select` with Enter; R22 also picks its option with End and Enter, after the hit test that was already there.
 - Verified: `test:layout` 273 passed, 3 skipped, three runs in a row; `pnpm check` exit 0. All with the display on. Then with the display off (`pmset displaysleepnow`, 14:27:49 to 14:29:35): `test:layout` 273 passed, and in WebKit three of the old tests from `main` (lines 955, 1085, 1238) timed out; the fourth was not in the control's filter.
 - Decisions: none.
-- Next: S70, after PR 118.
+- Next: S70.
 
 ## Parking lot (out of scope, later)
 
+- S69: a `.ds-tone-*` element with `data-ds-theme` or `data-ds-mode` on it loses the tone's roles; the docs say to use a wrapper.
+- S69: `ScopedPortal` takes the mode from `ThemeScope` only, not from a `data-ds-mode` on a plain element inside the page.
+- ~~S69: the S66 WebKit timeouts are a click on a Radix `Select` trigger: Playwright reports that `<html>` intercepts pointer events and retries.~~ Cause found and fixed in S69b.
 - S68: the Playground checks and previews light only. An exported theme gets a dark block when built in this repo, and `tokens:check` can reject it in dark although the Playground said it passes.
 - S68: the site's `evaluateContrast` does not know `or` or dark; it needs both when the site takes a package with dark mode (S132 or the pin bump).
 - S68: printing a dark-mode page gives light text on white paper; the print block in `theme.css` only resets tones.

@@ -5,16 +5,46 @@ import { createPortal } from "react-dom";
 import { Slot } from "@radix-ui/react-slot";
 import { Provider as DirectionPrimitive } from "@radix-ui/react-direction";
 import type { CSSProperties, ReactNode } from "react";
+import { warnOnce } from "@/lib/deprecate";
 import type { ElementProps } from "@/lib/types";
 
 export type TextDirection = "ltr" | "rtl";
 
+/** Colour mode of a subtree; `system` follows `prefers-color-scheme`. */
+export type ThemeMode = "light" | "dark" | "system";
+
+type Vars = Record<string, string | number>;
+
 type ScopeValue = {
   theme: string;
-  vars: Record<string, string | number>;
+  /** The inline style the scope puts on its element. */
+  style: Vars;
+  mode: ThemeMode | undefined;
 };
 
-// The nearest ThemeScope's theme name and resolved vars, for ScopedPortal.
+// Without `darkVars` the scope is light and writes `vars` as they are. With
+// them it writes both values of each role that dark changes under the private
+// names the theme CSS reads, and leaves the role itself to the CSS, so that a
+// `data-ds-mode` on the scope or around it can choose.
+const scopeStyle = (vars: Vars, darkVars: Vars | undefined): Vars => {
+  if (!darkVars) return { colorScheme: "light", ...vars };
+  const style: Vars = { ...vars };
+  for (const [name, value] of Object.entries(darkVars)) {
+    const light = vars[name];
+    // A primitive that only dark uses has no light value to switch with.
+    if (light === undefined) {
+      style[name] = value;
+      continue;
+    }
+    const role = name.slice("--ds-".length);
+    style[`--_ds-light-${role}`] = light;
+    style[`--_ds-dark-${role}`] = value;
+    delete style[name];
+  }
+  return style;
+};
+
+// The nearest ThemeScope's theme name, style and mode, for ScopedPortal.
 const ScopeContext = React.createContext<ScopeValue | null>(null);
 
 // The nearest explicit direction (a DirectionProvider or a ThemeScope `dir`).
@@ -54,8 +84,8 @@ export type ScopedPortalProps = {
 
 /**
  * Portals its children to `document.body` (or `container`) and re-applies what
- * a portal loses by leaving the tree: the nearest `ThemeScope`'s `data-ds-theme`
- * and resolved vars, its text direction, and the raised surface tone
+ * a portal loses by leaving the tree: the nearest `ThemeScope`'s `data-ds-theme`,
+ * `data-ds-mode` and resolved vars, its text direction, and the raised surface tone
  * (`ds-tone-raised`), because overlays are raised surfaces. The enclosing
  * Section or Banner tone is deliberately not carried over: a list that opens
  * from a dark band is still a light, raised layer.
@@ -78,10 +108,9 @@ export const ScopedPortal = ({
   const scopeProps = {
     "data-slot": "scoped-portal",
     "data-ds-theme": scope?.theme,
+    "data-ds-mode": scope?.mode,
     dir,
-    style: scope
-      ? ({ colorScheme: "light", ...scope.vars } as CSSProperties)
-      : undefined,
+    style: scope?.style as CSSProperties | undefined,
   };
 
   return createPortal(
@@ -124,6 +153,17 @@ export type ThemeScopeProps = Omit<ElementProps<"div">, "style" | "dir"> & {
   /** The theme's resolved var map: `vars` from `@puranderdua/ui/themes/<name>.json`. */
   vars: Record<string, string | number>;
   /**
+   * The theme's dark values: `dark.vars` from the same JSON. With them the scope
+   * can be dark, and follows a `data-ds-mode` set on it or around it. Needs the
+   * CSS of a theme (`themes/<name>.css`) on the page. Without them it is light.
+   */
+  darkVars?: Record<string, string | number> | undefined;
+  /**
+   * Colour mode, written to `data-ds-mode`. Needs `darkVars`. Omit it to
+   * inherit the mode around the scope.
+   */
+  mode?: ThemeMode | undefined;
+  /**
    * Text direction of the scope. Sets the `dir` attribute and tells Radix
    * components (see `DirectionProvider`). Omit it to inherit the page.
    */
@@ -139,24 +179,37 @@ export type ThemeScopeProps = Omit<ElementProps<"div">, "style" | "dir"> & {
 export const ThemeScope = ({
   theme,
   vars,
+  darkVars,
+  mode,
   dir,
   style,
   children,
   ...props
-}: ThemeScopeProps) => (
-  <div
-    {...props}
-    dir={dir}
-    data-slot="theme-scope"
-    data-ds-theme={theme}
-    style={{ colorScheme: "light", ...vars, ...style }}
-  >
-    <ScopeContext value={{ theme, vars }}>
-      {dir ? (
-        <DirectionProvider dir={dir}>{children}</DirectionProvider>
-      ) : (
-        children
-      )}
-    </ScopeContext>
-  </div>
-);
+}: ThemeScopeProps) => {
+  const parent = React.use(ScopeContext);
+  if (mode && mode !== "light" && !darkVars)
+    warnOnce(
+      "theme-scope-mode",
+      "ThemeScope `mode` needs `darkVars` (`dark.vars` from the theme JSON); the scope stays light.",
+    );
+  const own = scopeStyle(vars, darkVars);
+  return (
+    <div
+      {...props}
+      dir={dir}
+      data-slot="theme-scope"
+      data-ds-theme={theme}
+      data-ds-mode={mode}
+      style={{ ...own, ...style }}
+    >
+      {/* A portal leaves this element, so it needs the mode set further out. */}
+      <ScopeContext value={{ theme, style: own, mode: mode ?? parent?.mode }}>
+        {dir ? (
+          <DirectionProvider dir={dir}>{children}</DirectionProvider>
+        ) : (
+          children
+        )}
+      </ScopeContext>
+    </div>
+  );
+};

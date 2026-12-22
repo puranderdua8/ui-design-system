@@ -1,5 +1,5 @@
 import type { Decorator, Preview } from "@storybook/react-vite";
-import { ThemeScope } from "@puranderdua/ui";
+import { ThemeScope, type ThemeMode } from "@puranderdua/ui";
 import base from "@puranderdua/ui/themes/base.json";
 import corporate from "@puranderdua/ui/themes/corporate.json";
 import nature from "@puranderdua/ui/themes/nature.json";
@@ -13,16 +13,24 @@ type ThemeName = keyof typeof themes;
 const isThemeName = (value: unknown): value is ThemeName =>
   typeof value === "string" && value in themes;
 
+const isMode = (value: unknown): value is ThemeMode =>
+  value === "light" || value === "dark" || value === "system";
+
 // Wraps every story in a ThemeScope so the theme's vars apply and portals
 // (Select, later Dialog and Tooltip) render inside the theme.
 const withTheme: Decorator = (Story, context) => {
   const name: ThemeName = isThemeName(context.globals.theme)
     ? context.globals.theme
     : "base";
+  const mode: ThemeMode = isMode(context.globals.mode)
+    ? context.globals.mode
+    : "light";
   return (
     <ThemeScope
       theme={name}
       vars={themes[name].vars}
+      darkVars={themes[name].dark.vars}
+      mode={mode}
       style={{
         backgroundColor: "var(--ds-surface-canvas)",
         color: "var(--ds-text-primary)",
@@ -45,8 +53,22 @@ const preview: Preview = {
     theme: isThemeName(import.meta.env.VITE_DS_THEME)
       ? import.meta.env.VITE_DS_THEME
       : "base",
+    mode: "light",
   },
   globalTypes: {
+    mode: {
+      description: "Colour mode",
+      toolbar: {
+        title: "Mode",
+        icon: "contrast",
+        dynamicTitle: true,
+        items: [
+          { value: "light", title: "Light" },
+          { value: "dark", title: "Dark" },
+          { value: "system", title: "System" },
+        ],
+      },
+    },
     theme: {
       description: "Design-system theme",
       toolbar: {
