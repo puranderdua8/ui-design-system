@@ -1,13 +1,15 @@
 // Builds generated token output per theme from the DTCG source in tokens/,
 // following tokens/resolver.json (theme x mode).
-//   <outDir>/themes/<name>.css   light vars on :root, prefix --ds-, references
-//                                kept, then one block per other mode
+//   <outDir>/themes/<name>.css   light vars on :root and
+//                                [data-ds-theme="<name>"], prefix --ds-,
+//                                references kept; then the mode switch (see
+//                                modeRules)
 //   <outDir>/themes/<name>.json  { vars: resolved map, refs: semantic -> primitive,
 //                                dark?: { vars, refs } (only what the mode changes) }
 //   <outDir>/layers.css          shared stacking scale --ds-layer-* (not per theme)
 //   <outDir>/defaults.css        tokens/defaults/ in a low-priority layer
 // Each theme file includes the defaults it does not override. A default
-// primitive that only a mode uses is in that mode's block, not in light.
+// primitive that only a mode uses is with that mode's values, not in light.
 // Other shared primitives (breakpoints) are validated, not emitted.
 // Usage: node scripts/build-tokens.mjs [outDir]
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -57,11 +59,7 @@ StyleDictionary.registerFormat({
       outputReferences: options?.outputReferences,
       usesDtcg: true,
     });
-    // color-scheme belongs to the mode, so a dark mode block sets its own (D-092).
-    const scheme = options?.colorScheme
-      ? `  color-scheme: ${options.colorScheme};\n`
-      : "";
-    return `${await fileHeader({ file })}${options?.selector ?? ":root"} {\n${scheme}${variables}\n}\n`;
+    return `${await fileHeader({ file })}${options?.selector ?? ":root"} {\n${variables}\n}\n`;
   },
 });
 
@@ -207,28 +205,100 @@ const declarations = ({ dictionary, tokens }) =>
     usesDtcg: true,
   });
 
-// Appends a mode's block to a built theme (css and json). Only what the mode
-// changes is written; the rest is inherited from the light values.
-async function writeMode(mode, { theme, defaults, only, path }) {
-  const names = new Set(tokenPaths(theme.mode));
-  const resolved = await resolveTokens(
-    [
-      prune(defaults, theme.overridden),
-      prune(theme.light, names),
-      prune(theme.mode, new Set()),
-    ],
-    (t) => {
-      const name = t.path.join(".");
-      // `only`: the default primitives the light block leaves to the modes.
-      return names.has(name) || only.has(name);
-    },
+// How a theme and a mode meet on any element, nested in any order. A theme
+// element holds both values of every role dark changes (`--_ds-light-*` and
+// `--_ds-dark-*`); a mode element only flips two flags. Both inherit, and each
+// element with either attribute picks the value again. A flag set to `initial`
+// makes var() use its fallback; an empty one makes it vanish. The `--_ds-`
+// names are private. `color-scheme` belongs to the mode (D-092).
+const flags = (mode, indent = "  ") =>
+  [
+    `color-scheme: ${mode};`,
+    `--_ds-is-light: ${mode === "light" ? "initial" : ""};`,
+    `--_ds-is-dark: ${mode === "dark" ? "initial" : ""};`,
+  ]
+    .map((line) => indent + line)
+    .join("\n");
+
+// The root selectors have no specificity, so that with several themes loaded an
+// attribute on <html> still beats another file's root values.
+const modeRules = ({ theme, roles, values }) => `
+:where(:root),
+[data-ds-mode="light"] {
+${flags("light")}
+}
+
+[data-ds-mode="dark"] {
+${flags("dark")}
+}
+
+[data-ds-mode="system"] {
+${flags("light")}
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-ds-mode="system"] {
+${flags("dark", "    ")}
+  }
+}
+
+:where(:root),
+[data-ds-theme="${theme}"] {
+${values}
+}
+
+:where(:root),
+[data-ds-theme],
+[data-ds-mode] {
+${roles
+  .map(
+    (role) =>
+      `  --ds-${role}: var(--_ds-is-light, var(--_ds-light-${role})) var(--_ds-is-dark, var(--_ds-dark-${role}));`,
+  )
+  .join("\n")}
+}
+`;
+
+// Appends the mode switch to a built theme and writes what dark changes into
+// its json. Everything else is inherited from the light values.
+async function writeModes({ name, theme, defaults, only, path }) {
+  const names = new Set(tokenPaths(theme.dark));
+  // A role that points at a mode role would keep the value computed on the
+  // theme's element, so it has to be listed in the mode as well.
+  for (const token of tokenPaths(theme.light)) {
+    const { $value } = token.split(".").reduce((n, key) => n[key], theme.light);
+    if (names.has(ALIAS.exec($value)?.[1]) && !names.has(token))
+      throw new Error(`${token} points at a role that dark changes`);
+  }
+  const base = prune(defaults, theme.overridden);
+  const light = await resolveTokens(
+    [base, prune(theme.light, new Set())],
+    (t) => names.has(t.path.join(".")),
   );
+  const dark = await resolveTokens(
+    [base, prune(theme.light, names), prune(theme.dark, new Set())],
+    // `only`: the default primitives the light block leaves to the modes.
+    (t) => names.has(t.path.join(".")) || only.has(t.path.join(".")),
+  );
+  const roles = light.tokens.map((t) => t.name.slice("ds-".length));
+  const isRole = new Set(roles);
+  const table = (resolved, mode) =>
+    declarations(resolved)
+      .replace(/ *\/\*\*.*?\*\//g, "")
+      .replace(/^ *--ds-([\w-]+):/gm, (line, role) =>
+        isRole.has(role) ? `  --_ds-${mode}-${role}:` : line,
+      );
   writeFileSync(
     `${path}.css`,
-    `${readFileSync(`${path}.css`, "utf8")}\n[data-ds-mode="${mode}"] {\n  color-scheme: ${mode};\n${declarations(resolved)}\n}\n`,
+    readFileSync(`${path}.css`, "utf8") +
+      modeRules({
+        theme: name,
+        roles,
+        values: `${table(light, "light")}\n${table(dark, "dark")}`,
+      }),
   );
   const map = readJson(`${path}.json`);
-  map[mode] = themeMap(resolved.tokens);
+  map.dark = themeMap(dark.tokens);
   writeFileSync(`${path}.json`, toJson(map));
 }
 
@@ -268,9 +338,8 @@ export async function buildTokens(
               filter: inLight,
               options: {
                 outputReferences: true,
-                // The light mode: the page, or any element marked as light (D-092).
-                selector: ':root,\n[data-ds-mode="light"]',
-                colorScheme: "light",
+                // The page, or any element given this theme (D-092).
+                selector: `:where(:root),\n[data-ds-theme="${name}"]`,
               },
             },
             {
@@ -283,17 +352,17 @@ export async function buildTokens(
       },
     });
     await sd.buildAllPlatforms();
-    for (const [mode, files] of Object.entries(modes))
-      await writeMode(mode, {
-        theme: {
-          light: readTree([...sources, ...semantic]),
-          mode: readTree(files),
-          overridden,
-        },
-        defaults,
-        only,
-        path: `${buildPath}themes/${name}`,
-      });
+    await writeModes({
+      name,
+      theme: {
+        light: readTree([...sources, ...semantic]),
+        dark: readTree(modes.dark),
+        overridden,
+      },
+      defaults,
+      only,
+      path: `${buildPath}themes/${name}`,
+    });
   }
   writeLayers(shared, buildPath);
   await writeDefaults(

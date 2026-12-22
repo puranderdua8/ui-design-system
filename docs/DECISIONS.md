@@ -191,6 +191,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-183 `tokens/defaults/` holds new primitives and new roles
 - D-184 How dark mode is built
 - D-185 A field on a tone is bounded by its fill or its outline
+- D-186 How theme and mode nest as attributes
 
 ### D-001
 
@@ -1259,3 +1260,9 @@ A mode is a list of re-pointed roles in `tokens/modes/`, not a second theme. The
 A role in the contrast matrix may name a second colour (`or`). `input.bg` on a tone surface passes if the fill or the outline reaches 3:1, checked once with `input.border` (inputs, selects) and once with `on-raised.border-control` (toggle items, radio cards). Dark `input.border` and `on-raised.border-control` are `neutral.300` so that the outline does.
 
 **Why:** WCAG 1.4.11 asks for a visible boundary. A dark fill cannot stand out 3:1 from a dark band and still carry light text. S70 adds `input.fg` and should look at this again.
+
+### D-186
+
+A theme element (`:root`, `[data-ds-theme="<name>"]`) holds both values of every role dark changes, as private `--_ds-light-*` and `--_ds-dark-*`. `data-ds-mode` only flips two flags, and every element with either attribute picks the value again with `var()` fallbacks. `[data-ds-mode="light"]` no longer repeats the theme. `ThemeScope` can be dark only with `darkVars`, because it applies values inline; without them it behaves as before. This replaces the mode block of D-184.
+
+**Why:** a mode block named one theme's values and a light block reset the theme, so theme and mode could not nest. `light-dark()` would have done it but is newer than the browsers Tailwind v4 supports, and would have broken light mode there too.

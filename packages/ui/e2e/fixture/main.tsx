@@ -40,6 +40,7 @@ import {
   ToggleGroupItem,
   type SectionTone,
 } from "../../src";
+import base from "../../src/styles/generated/themes/base.json";
 import "./fixture.css";
 
 // `?case=<name>&w=<px>` renders one case inside a frame of that width, so the
@@ -141,8 +142,45 @@ const flexItems = (prefix: string) => [
   </Tabs>,
 ];
 
+// An open list keeps the mode of the scope it was opened from (S69).
+const Picker = () => (
+  <Select defaultValue="a">
+    <SelectTrigger aria-label="Pick">
+      <SelectValue />
+    </SelectTrigger>
+    <SelectContent>
+      <SelectItem value="a">A</SelectItem>
+      <SelectItem value="b">B</SelectItem>
+    </SelectContent>
+  </Select>
+);
+const scope = {
+  theme: "base",
+  vars: base.vars,
+  darkVars: base.dark.vars,
+};
+
 const cases: Record<string, ReactNode> = {
   environments: <Gallery />,
+  "mode-dark": (
+    <ThemeScope {...scope} mode="dark">
+      <Picker />
+    </ThemeScope>
+  ),
+  "mode-light-in-dark": (
+    <ThemeScope {...scope} mode="dark">
+      <ThemeScope {...scope} mode="light">
+        <Picker />
+      </ThemeScope>
+    </ThemeScope>
+  ),
+  "mode-inherited": (
+    <ThemeScope {...scope} mode="dark">
+      <ThemeScope {...scope}>
+        <Picker />
+      </ThemeScope>
+    </ThemeScope>
+  ),
   // State styles side by side, for the computed-style tests that replaced class
   // assertions (H19, R38): each pair differs only in the state under test.
   styles: (

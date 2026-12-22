@@ -1,30 +1,31 @@
 # Handoff
 
-Updated: S68, commit 145af90
+Updated: S69, commit d37f5fc
 
 ## Now
 
-S68 added dark mode to the tokens: `tokens/modes/dark.json`, a `[data-ds-mode="dark"]` block per
-theme and `dark.vars` in the JSON (D-184, `docs/themes.md`). Contrast passes in 4 themes × 2 modes.
-Proof and screenshots: `docs/evidence/release-3-s68-dark/`.
+S69 made `data-ds-theme`, `data-ds-mode` (`light`, `dark`, `system`) and `dir` work on any element,
+nested in any order (D-186, `docs/themes.md`). `ThemeScope` takes `mode` and `darkVars`; the boot
+script is in the docs; Storybook has a **Mode** switch. Screenshots: `docs/evidence/release-3-s69-attributes/`.
 
 ## Next
 
-S69: theme, mode and direction as attributes. Read the "S69" section of docs/PLAN.md.
+S70: colour roles and state layers. Read the "S70" section of docs/PLAN.md.
 
 ## Do not repeat
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
-- The D-043 hook rejects `cat`, `sed`, `echo >` and `node -e` or `-p` with `fs`, also in a chain or heredoc.
+- The D-043 hook rejects `cat`, `sed`, `echo >`, `playwright … >file` and `node -e` with `fs`.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
 - `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
+- After a planted fault in `build-tokens.mjs`, run `pnpm tokens:build`: the CSS stays broken.
+- In browser tests, open a `Select` with the keyboard: a click can hang Playwright's WebKit.
 
 ## Open
 
-- S69: an inline light `vars` map on `ThemeScope` beats the dark block inside it.
-- S69: a new role is resolved on `:root`; an older JSON map on a nested scope does not re-resolve it.
 - S70: review D-185 (field outline in place of fill) when adding `input.fg`.
+- A role that dark changes is listed in every theme's switch by the build; no other role may alias it.
 - S86 scores the saved runs. One run per prompt, under the conditions in D-181.
 - `evals/baseline-1.0/` is git-ignored: S86 must run where the folder still exists.
 - S63 looked undeployed on 2026-12-18: the live `/playground` answered 200, not a redirect. Deploy, then run the site e2e against it.
@@ -32,5 +33,6 @@ S69: theme, mode and direction as attributes. Read the "S69" section of docs/PLA
 
 ## Proof
 
-- `pnpm check` on this branch: exit 0 on the last run. Earlier runs the same day failed four WebKit
-  `Select` layout tests, on this branch and on a clean copy of `main`.
+- `pnpm check`: exit 1. Four old WebKit `Select` tests time out on a click; they fail the same way on
+  a clean copy of `main` (d37f5fc). Every step before and after `test:layout` passes.
+- `modes.spec.ts`: 21 passed, Chromium, Firefox, WebKit.

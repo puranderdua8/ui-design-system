@@ -2,9 +2,8 @@
  * Do not edit directly, this file was auto-generated.
  */
 
-:root,
-[data-ds-mode="light"] {
-  color-scheme: light;
+:where(:root),
+[data-ds-theme="quirky"] {
   --ds-color-white: #ffffff; /** Pure white; page canvas and inverse text. */
   --ds-color-scrim: rgba(12, 9, 18, 0.7); /** Neutral 950 at 70% opacity; the backdrop behind overlays. */
   --ds-color-red-50: #ffefee;
@@ -282,60 +281,196 @@
   --ds-type-label-letter-spacing: var(--ds-font-letter-spacing-normal);
 }
 
+:where(:root),
+[data-ds-mode="light"] {
+  color-scheme: light;
+  --_ds-is-light: initial;
+  --_ds-is-dark: ;
+}
+
 [data-ds-mode="dark"] {
   color-scheme: dark;
-  --ds-color-red-300: #ffa69b; /** Light red (OKLCH hue 27) for danger text and outlines on dark surfaces. */
-  --ds-color-red-950: #2f0a08; /** Darkest red (OKLCH hue 27) for danger fills in dark mode. */
-  --ds-text-primary: var(--ds-color-neutral-50);
-  --ds-text-muted: var(--ds-color-neutral-300);
-  --ds-text-link: var(--ds-color-brand-200);
-  --ds-text-link-hover: var(--ds-color-brand-100);
-  --ds-text-accent: var(--ds-color-accent-300);
-  --ds-surface-canvas: var(--ds-color-neutral-950);
-  --ds-surface-subtle: var(--ds-color-neutral-900);
-  --ds-surface-raised: var(--ds-color-neutral-900);
-  --ds-surface-inverse: var(--ds-color-neutral-900);
-  --ds-focus-ring: var(--ds-color-brand-300);
-  --ds-menu-highlight-bg: var(--ds-color-accent-300);
-  --ds-menu-highlight-fg: var(--ds-color-accent-900);
-  --ds-accent-border: var(--ds-color-accent-400);
-  --ds-border-default: var(--ds-color-neutral-800);
-  --ds-border-strong: var(--ds-color-neutral-600);
-  --ds-border-control: var(--ds-color-neutral-400);
-  --ds-input-bg: var(--ds-color-neutral-950);
-  --ds-input-border: var(--ds-color-neutral-300); /** Lighter than border.control: on a coloured band the dark fill does not stand out, so this outline is the field's boundary. */
-  --ds-input-border-hover: var(--ds-color-neutral-50);
-  --ds-input-placeholder: var(--ds-color-neutral-400);
-  --ds-feedback-danger-fg: var(--ds-color-red-300);
-  --ds-feedback-danger-border: var(--ds-color-red-300);
-  --ds-feedback-danger-bg: var(--ds-color-red-950);
-  --ds-action-primary-bg: var(--ds-color-brand-300);
-  --ds-action-primary-bg-hover: var(--ds-color-brand-200);
-  --ds-action-primary-bg-active: var(--ds-color-brand-100);
-  --ds-action-primary-fg: var(--ds-color-brand-900);
-  --ds-action-secondary-bg: var(--ds-color-neutral-900);
-  --ds-action-secondary-bg-hover: var(--ds-color-neutral-800);
-  --ds-action-secondary-bg-active: var(--ds-color-neutral-700);
-  --ds-action-secondary-fg: var(--ds-color-brand-100);
-  --ds-action-secondary-border: var(--ds-color-brand-400);
-  --ds-disabled-bg: var(--ds-color-neutral-800);
-  --ds-disabled-fg: var(--ds-color-neutral-500);
-  --ds-disabled-border: var(--ds-color-neutral-700);
-  --ds-on-raised-text-primary: var(--ds-color-neutral-50);
-  --ds-on-raised-text-muted: var(--ds-color-neutral-300);
-  --ds-on-raised-link: var(--ds-color-brand-200);
-  --ds-on-raised-link-hover: var(--ds-color-brand-100);
-  --ds-on-raised-text-accent: var(--ds-color-accent-300);
-  --ds-on-raised-accent-border: var(--ds-color-accent-400);
-  --ds-on-raised-focus-ring: var(--ds-color-brand-300);
-  --ds-on-raised-border-control: var(--ds-color-neutral-300); /** Also the outline of a toggle or radio card on a coloured band (.ds-field-roles), hence as light as input.border. */
-  --ds-on-raised-action-primary-bg: var(--ds-color-brand-300);
-  --ds-on-raised-action-primary-bg-hover: var(--ds-color-brand-200);
-  --ds-on-raised-action-primary-bg-active: var(--ds-color-brand-100);
-  --ds-on-raised-action-primary-fg: var(--ds-color-brand-900);
-  --ds-on-raised-action-secondary-bg: var(--ds-color-neutral-900);
-  --ds-on-raised-action-secondary-bg-hover: var(--ds-color-neutral-800);
-  --ds-on-raised-action-secondary-bg-active: var(--ds-color-neutral-700);
-  --ds-on-raised-action-secondary-fg: var(--ds-color-brand-100);
-  --ds-on-raised-action-secondary-border: var(--ds-color-brand-400);
+  --_ds-is-light: ;
+  --_ds-is-dark: initial;
+}
+
+[data-ds-mode="system"] {
+  color-scheme: light;
+  --_ds-is-light: initial;
+  --_ds-is-dark: ;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-ds-mode="system"] {
+    color-scheme: dark;
+    --_ds-is-light: ;
+    --_ds-is-dark: initial;
+  }
+}
+
+:where(:root),
+[data-ds-theme="quirky"] {
+  --_ds-light-text-primary: var(--ds-color-neutral-900);
+  --_ds-light-text-muted: var(--ds-color-neutral-600);
+  --_ds-light-text-link: var(--ds-color-brand-700);
+  --_ds-light-text-link-hover: var(--ds-color-brand-800);
+  --_ds-light-text-accent: var(--ds-color-accent-700);
+  --_ds-light-accent-border: var(--ds-color-accent-600);
+  --_ds-light-surface-canvas: var(--ds-color-white);
+  --_ds-light-surface-subtle: var(--ds-color-neutral-50);
+  --_ds-light-surface-raised: var(--ds-color-white);
+  --_ds-light-surface-inverse: var(--ds-color-neutral-900);
+  --_ds-light-border-default: var(--ds-color-neutral-300);
+  --_ds-light-border-strong: var(--ds-color-neutral-400);
+  --_ds-light-border-control: var(--ds-color-neutral-500);
+  --_ds-light-input-bg: var(--ds-color-white);
+  --_ds-light-input-border: var(--ds-color-neutral-500);
+  --_ds-light-input-border-hover: var(--ds-color-neutral-700);
+  --_ds-light-input-placeholder: var(--ds-color-neutral-600);
+  --_ds-light-feedback-danger-fg: var(--ds-color-red-700);
+  --_ds-light-feedback-danger-border: var(--ds-color-red-600);
+  --_ds-light-feedback-danger-bg: var(--ds-color-red-50);
+  --_ds-light-action-primary-bg: var(--ds-color-brand-600);
+  --_ds-light-action-primary-bg-hover: var(--ds-color-brand-700);
+  --_ds-light-action-primary-bg-active: var(--ds-color-brand-800);
+  --_ds-light-action-primary-fg: var(--ds-color-white);
+  --_ds-light-action-secondary-bg: var(--ds-color-white);
+  --_ds-light-action-secondary-bg-hover: var(--ds-color-brand-50);
+  --_ds-light-action-secondary-bg-active: var(--ds-color-brand-100);
+  --_ds-light-action-secondary-fg: var(--ds-color-brand-700);
+  --_ds-light-action-secondary-border: var(--ds-color-brand-500);
+  --_ds-light-focus-ring: var(--ds-color-brand-600);
+  --_ds-light-menu-highlight-bg: var(--ds-color-accent-700);
+  --_ds-light-menu-highlight-fg: var(--ds-color-white);
+  --_ds-light-disabled-bg: var(--ds-color-neutral-100);
+  --_ds-light-disabled-fg: var(--ds-color-neutral-500);
+  --_ds-light-disabled-border: var(--ds-color-neutral-200);
+  --_ds-light-on-raised-text-primary: var(--ds-color-neutral-900);
+  --_ds-light-on-raised-text-muted: var(--ds-color-neutral-600);
+  --_ds-light-on-raised-link: var(--ds-color-brand-700);
+  --_ds-light-on-raised-link-hover: var(--ds-color-brand-800);
+  --_ds-light-on-raised-text-accent: var(--ds-color-accent-700);
+  --_ds-light-on-raised-accent-border: var(--ds-color-accent-600);
+  --_ds-light-on-raised-focus-ring: var(--ds-color-brand-600);
+  --_ds-light-on-raised-border-control: var(--ds-color-neutral-500);
+  --_ds-light-on-raised-action-primary-bg: var(--ds-color-brand-600);
+  --_ds-light-on-raised-action-primary-bg-hover: var(--ds-color-brand-700);
+  --_ds-light-on-raised-action-primary-bg-active: var(--ds-color-brand-800);
+  --_ds-light-on-raised-action-primary-fg: var(--ds-color-white);
+  --_ds-light-on-raised-action-secondary-bg: var(--ds-color-white);
+  --_ds-light-on-raised-action-secondary-bg-hover: var(--ds-color-brand-50);
+  --_ds-light-on-raised-action-secondary-bg-active: var(--ds-color-brand-100);
+  --_ds-light-on-raised-action-secondary-fg: var(--ds-color-brand-700);
+  --_ds-light-on-raised-action-secondary-border: var(--ds-color-brand-500);
+  --ds-color-red-300: #ffa69b;
+  --ds-color-red-950: #2f0a08;
+  --_ds-dark-text-primary: var(--ds-color-neutral-50);
+  --_ds-dark-text-muted: var(--ds-color-neutral-300);
+  --_ds-dark-text-link: var(--ds-color-brand-200);
+  --_ds-dark-text-link-hover: var(--ds-color-brand-100);
+  --_ds-dark-text-accent: var(--ds-color-accent-300);
+  --_ds-dark-surface-canvas: var(--ds-color-neutral-950);
+  --_ds-dark-surface-subtle: var(--ds-color-neutral-900);
+  --_ds-dark-surface-raised: var(--ds-color-neutral-900);
+  --_ds-dark-surface-inverse: var(--ds-color-neutral-900);
+  --_ds-dark-focus-ring: var(--ds-color-brand-300);
+  --_ds-dark-menu-highlight-bg: var(--ds-color-accent-300);
+  --_ds-dark-menu-highlight-fg: var(--ds-color-accent-900);
+  --_ds-dark-accent-border: var(--ds-color-accent-400);
+  --_ds-dark-border-default: var(--ds-color-neutral-800);
+  --_ds-dark-border-strong: var(--ds-color-neutral-600);
+  --_ds-dark-border-control: var(--ds-color-neutral-400);
+  --_ds-dark-input-bg: var(--ds-color-neutral-950);
+  --_ds-dark-input-border: var(--ds-color-neutral-300);
+  --_ds-dark-input-border-hover: var(--ds-color-neutral-50);
+  --_ds-dark-input-placeholder: var(--ds-color-neutral-400);
+  --_ds-dark-feedback-danger-fg: var(--ds-color-red-300);
+  --_ds-dark-feedback-danger-border: var(--ds-color-red-300);
+  --_ds-dark-feedback-danger-bg: var(--ds-color-red-950);
+  --_ds-dark-action-primary-bg: var(--ds-color-brand-300);
+  --_ds-dark-action-primary-bg-hover: var(--ds-color-brand-200);
+  --_ds-dark-action-primary-bg-active: var(--ds-color-brand-100);
+  --_ds-dark-action-primary-fg: var(--ds-color-brand-900);
+  --_ds-dark-action-secondary-bg: var(--ds-color-neutral-900);
+  --_ds-dark-action-secondary-bg-hover: var(--ds-color-neutral-800);
+  --_ds-dark-action-secondary-bg-active: var(--ds-color-neutral-700);
+  --_ds-dark-action-secondary-fg: var(--ds-color-brand-100);
+  --_ds-dark-action-secondary-border: var(--ds-color-brand-400);
+  --_ds-dark-disabled-bg: var(--ds-color-neutral-800);
+  --_ds-dark-disabled-fg: var(--ds-color-neutral-500);
+  --_ds-dark-disabled-border: var(--ds-color-neutral-700);
+  --_ds-dark-on-raised-text-primary: var(--ds-color-neutral-50);
+  --_ds-dark-on-raised-text-muted: var(--ds-color-neutral-300);
+  --_ds-dark-on-raised-link: var(--ds-color-brand-200);
+  --_ds-dark-on-raised-link-hover: var(--ds-color-brand-100);
+  --_ds-dark-on-raised-text-accent: var(--ds-color-accent-300);
+  --_ds-dark-on-raised-accent-border: var(--ds-color-accent-400);
+  --_ds-dark-on-raised-focus-ring: var(--ds-color-brand-300);
+  --_ds-dark-on-raised-border-control: var(--ds-color-neutral-300);
+  --_ds-dark-on-raised-action-primary-bg: var(--ds-color-brand-300);
+  --_ds-dark-on-raised-action-primary-bg-hover: var(--ds-color-brand-200);
+  --_ds-dark-on-raised-action-primary-bg-active: var(--ds-color-brand-100);
+  --_ds-dark-on-raised-action-primary-fg: var(--ds-color-brand-900);
+  --_ds-dark-on-raised-action-secondary-bg: var(--ds-color-neutral-900);
+  --_ds-dark-on-raised-action-secondary-bg-hover: var(--ds-color-neutral-800);
+  --_ds-dark-on-raised-action-secondary-bg-active: var(--ds-color-neutral-700);
+  --_ds-dark-on-raised-action-secondary-fg: var(--ds-color-brand-100);
+  --_ds-dark-on-raised-action-secondary-border: var(--ds-color-brand-400);
+}
+
+:where(:root),
+[data-ds-theme],
+[data-ds-mode] {
+  --ds-text-primary: var(--_ds-is-light, var(--_ds-light-text-primary)) var(--_ds-is-dark, var(--_ds-dark-text-primary));
+  --ds-text-muted: var(--_ds-is-light, var(--_ds-light-text-muted)) var(--_ds-is-dark, var(--_ds-dark-text-muted));
+  --ds-text-link: var(--_ds-is-light, var(--_ds-light-text-link)) var(--_ds-is-dark, var(--_ds-dark-text-link));
+  --ds-text-link-hover: var(--_ds-is-light, var(--_ds-light-text-link-hover)) var(--_ds-is-dark, var(--_ds-dark-text-link-hover));
+  --ds-text-accent: var(--_ds-is-light, var(--_ds-light-text-accent)) var(--_ds-is-dark, var(--_ds-dark-text-accent));
+  --ds-accent-border: var(--_ds-is-light, var(--_ds-light-accent-border)) var(--_ds-is-dark, var(--_ds-dark-accent-border));
+  --ds-surface-canvas: var(--_ds-is-light, var(--_ds-light-surface-canvas)) var(--_ds-is-dark, var(--_ds-dark-surface-canvas));
+  --ds-surface-subtle: var(--_ds-is-light, var(--_ds-light-surface-subtle)) var(--_ds-is-dark, var(--_ds-dark-surface-subtle));
+  --ds-surface-raised: var(--_ds-is-light, var(--_ds-light-surface-raised)) var(--_ds-is-dark, var(--_ds-dark-surface-raised));
+  --ds-surface-inverse: var(--_ds-is-light, var(--_ds-light-surface-inverse)) var(--_ds-is-dark, var(--_ds-dark-surface-inverse));
+  --ds-border-default: var(--_ds-is-light, var(--_ds-light-border-default)) var(--_ds-is-dark, var(--_ds-dark-border-default));
+  --ds-border-strong: var(--_ds-is-light, var(--_ds-light-border-strong)) var(--_ds-is-dark, var(--_ds-dark-border-strong));
+  --ds-border-control: var(--_ds-is-light, var(--_ds-light-border-control)) var(--_ds-is-dark, var(--_ds-dark-border-control));
+  --ds-input-bg: var(--_ds-is-light, var(--_ds-light-input-bg)) var(--_ds-is-dark, var(--_ds-dark-input-bg));
+  --ds-input-border: var(--_ds-is-light, var(--_ds-light-input-border)) var(--_ds-is-dark, var(--_ds-dark-input-border));
+  --ds-input-border-hover: var(--_ds-is-light, var(--_ds-light-input-border-hover)) var(--_ds-is-dark, var(--_ds-dark-input-border-hover));
+  --ds-input-placeholder: var(--_ds-is-light, var(--_ds-light-input-placeholder)) var(--_ds-is-dark, var(--_ds-dark-input-placeholder));
+  --ds-feedback-danger-fg: var(--_ds-is-light, var(--_ds-light-feedback-danger-fg)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-fg));
+  --ds-feedback-danger-border: var(--_ds-is-light, var(--_ds-light-feedback-danger-border)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-border));
+  --ds-feedback-danger-bg: var(--_ds-is-light, var(--_ds-light-feedback-danger-bg)) var(--_ds-is-dark, var(--_ds-dark-feedback-danger-bg));
+  --ds-action-primary-bg: var(--_ds-is-light, var(--_ds-light-action-primary-bg)) var(--_ds-is-dark, var(--_ds-dark-action-primary-bg));
+  --ds-action-primary-bg-hover: var(--_ds-is-light, var(--_ds-light-action-primary-bg-hover)) var(--_ds-is-dark, var(--_ds-dark-action-primary-bg-hover));
+  --ds-action-primary-bg-active: var(--_ds-is-light, var(--_ds-light-action-primary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-action-primary-bg-active));
+  --ds-action-primary-fg: var(--_ds-is-light, var(--_ds-light-action-primary-fg)) var(--_ds-is-dark, var(--_ds-dark-action-primary-fg));
+  --ds-action-secondary-bg: var(--_ds-is-light, var(--_ds-light-action-secondary-bg)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-bg));
+  --ds-action-secondary-bg-hover: var(--_ds-is-light, var(--_ds-light-action-secondary-bg-hover)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-bg-hover));
+  --ds-action-secondary-bg-active: var(--_ds-is-light, var(--_ds-light-action-secondary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-bg-active));
+  --ds-action-secondary-fg: var(--_ds-is-light, var(--_ds-light-action-secondary-fg)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-fg));
+  --ds-action-secondary-border: var(--_ds-is-light, var(--_ds-light-action-secondary-border)) var(--_ds-is-dark, var(--_ds-dark-action-secondary-border));
+  --ds-focus-ring: var(--_ds-is-light, var(--_ds-light-focus-ring)) var(--_ds-is-dark, var(--_ds-dark-focus-ring));
+  --ds-menu-highlight-bg: var(--_ds-is-light, var(--_ds-light-menu-highlight-bg)) var(--_ds-is-dark, var(--_ds-dark-menu-highlight-bg));
+  --ds-menu-highlight-fg: var(--_ds-is-light, var(--_ds-light-menu-highlight-fg)) var(--_ds-is-dark, var(--_ds-dark-menu-highlight-fg));
+  --ds-disabled-bg: var(--_ds-is-light, var(--_ds-light-disabled-bg)) var(--_ds-is-dark, var(--_ds-dark-disabled-bg));
+  --ds-disabled-fg: var(--_ds-is-light, var(--_ds-light-disabled-fg)) var(--_ds-is-dark, var(--_ds-dark-disabled-fg));
+  --ds-disabled-border: var(--_ds-is-light, var(--_ds-light-disabled-border)) var(--_ds-is-dark, var(--_ds-dark-disabled-border));
+  --ds-on-raised-text-primary: var(--_ds-is-light, var(--_ds-light-on-raised-text-primary)) var(--_ds-is-dark, var(--_ds-dark-on-raised-text-primary));
+  --ds-on-raised-text-muted: var(--_ds-is-light, var(--_ds-light-on-raised-text-muted)) var(--_ds-is-dark, var(--_ds-dark-on-raised-text-muted));
+  --ds-on-raised-link: var(--_ds-is-light, var(--_ds-light-on-raised-link)) var(--_ds-is-dark, var(--_ds-dark-on-raised-link));
+  --ds-on-raised-link-hover: var(--_ds-is-light, var(--_ds-light-on-raised-link-hover)) var(--_ds-is-dark, var(--_ds-dark-on-raised-link-hover));
+  --ds-on-raised-text-accent: var(--_ds-is-light, var(--_ds-light-on-raised-text-accent)) var(--_ds-is-dark, var(--_ds-dark-on-raised-text-accent));
+  --ds-on-raised-accent-border: var(--_ds-is-light, var(--_ds-light-on-raised-accent-border)) var(--_ds-is-dark, var(--_ds-dark-on-raised-accent-border));
+  --ds-on-raised-focus-ring: var(--_ds-is-light, var(--_ds-light-on-raised-focus-ring)) var(--_ds-is-dark, var(--_ds-dark-on-raised-focus-ring));
+  --ds-on-raised-border-control: var(--_ds-is-light, var(--_ds-light-on-raised-border-control)) var(--_ds-is-dark, var(--_ds-dark-on-raised-border-control));
+  --ds-on-raised-action-primary-bg: var(--_ds-is-light, var(--_ds-light-on-raised-action-primary-bg)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-primary-bg));
+  --ds-on-raised-action-primary-bg-hover: var(--_ds-is-light, var(--_ds-light-on-raised-action-primary-bg-hover)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-primary-bg-hover));
+  --ds-on-raised-action-primary-bg-active: var(--_ds-is-light, var(--_ds-light-on-raised-action-primary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-primary-bg-active));
+  --ds-on-raised-action-primary-fg: var(--_ds-is-light, var(--_ds-light-on-raised-action-primary-fg)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-primary-fg));
+  --ds-on-raised-action-secondary-bg: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-bg)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-bg));
+  --ds-on-raised-action-secondary-bg-hover: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-bg-hover)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-bg-hover));
+  --ds-on-raised-action-secondary-bg-active: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-bg-active));
+  --ds-on-raised-action-secondary-fg: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-fg)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-fg));
+  --ds-on-raised-action-secondary-border: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-border)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-border));
 }

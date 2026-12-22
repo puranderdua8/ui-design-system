@@ -1,0 +1,14 @@
+/* The plain HTML case: theme files only, no Tailwind and no React. */
+@import "../../src/styles/generated/themes/base.css";
+@import "../../src/styles/generated/themes/corporate.css";
+@import "../../src/styles/generated/themes/nature.css";
+@import "../../src/styles/generated/themes/quirky.css";
+
+.box {
+  background: var(--ds-surface-canvas);
+  color: var(--ds-text-primary);
+  border: 1px solid var(--ds-surface-brand);
+  border-radius: var(--ds-radius-card);
+  font-family: var(--ds-font-family-body);
+  padding: 4px 8px;
+}
