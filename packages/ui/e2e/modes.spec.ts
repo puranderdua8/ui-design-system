@@ -144,7 +144,7 @@ test.describe("an open Select keeps the mode of its scope", () => {
   ] as const)
     test(name, async ({ page }) => {
       await page.goto(`/?case=${name}`);
-      // By keyboard: a click on a Select trigger can hang Playwright's WebKit,
+      // By keyboard: with the Mac's display off, a WebKit mouse click misses,
       // and what is under test is the open list.
       await page.getByRole("combobox").press("Enter");
       const list = page.locator('[data-slot="select-content"]');

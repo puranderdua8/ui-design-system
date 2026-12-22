@@ -1,12 +1,13 @@
 # Handoff
 
-Updated: S69, commit d37f5fc
+Updated: S69b, commit 06c18d5
 
 ## Now
 
-S69 made `data-ds-theme`, `data-ds-mode` (`light`, `dark`, `system`) and `dir` work on any element,
-nested in any order (D-186, `docs/themes.md`). `ThemeScope` takes `mode` and `darkVars`; the boot
-script is in the docs; Storybook has a **Mode** switch. Screenshots: `docs/evidence/release-3-s69-attributes/`.
+S69 (PR 118, merged) made `data-ds-theme`, `data-ds-mode` (`light`, `dark`, `system`) and `dir` work
+on any element, nested in any order (D-186, `docs/themes.md`). S69b fixed the four WebKit `Select`
+tests: with the Mac's display off, headless WebKit puts a mouse click outside the window, so they
+open the list by keyboard.
 
 ## Next
 
@@ -20,7 +21,8 @@ S70: colour roles and state layers. Read the "S70" section of docs/PLAN.md.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
 - `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
 - After a planted fault in `build-tokens.mjs`, run `pnpm tokens:build`: the CSS stays broken.
-- In browser tests, open a `Select` with the keyboard: a click can hang Playwright's WebKit.
+- In browser tests, open a `Select` with the keyboard. Any WebKit mouse click can miss while the
+  display is off (`pmset -g log` shows when).
 
 ## Open
 
@@ -33,6 +35,5 @@ S70: colour roles and state layers. Read the "S70" section of docs/PLAN.md.
 
 ## Proof
 
-- `pnpm check`: exit 1. Four old WebKit `Select` tests time out on a click; they fail the same way on
-  a clean copy of `main` (d37f5fc). Every step before and after `test:layout` passes.
-- `modes.spec.ts`: 21 passed, Chromium, Firefox, WebKit.
+- `pnpm check`: exit 0 after merging `main` (06c18d5) into this branch.
+- With the display off, before the merge: `test:layout` passed; three of the old tests timed out.

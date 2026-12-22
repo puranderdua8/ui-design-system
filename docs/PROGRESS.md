@@ -1212,17 +1212,25 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-186.
 - Next: S70.
 
+### S69b — WebKit Select tests — 2026-12-22
+
+- Branch `s69b-webkit-select-tests` cut from `main` (d37f5fc) at 13:35 IST. Ended 14:25 IST. The Mac slept for much of it.
+- Cause: with the display off, headless WebKit on macOS delivers a mouse click at the wrong place (measured: asked for 640,300, received at -480,1414, outside the 1280×800 window). The failing runs of 2026-12-22 fell in display-off times in `pmset -g log`; the same probe passed once the display was on. Linux CI was not affected.
+- Done: the four tests in `layout.spec.ts` open the `Select` with Enter; R22 also picks its option with End and Enter, after the hit test that was already there.
+- Verified: `test:layout` 273 passed, 3 skipped, three runs in a row; `pnpm check` exit 0. All with the display on. Then with the display off (`pmset displaysleepnow`, 14:27:49 to 14:29:35): `test:layout` 273 passed, and in WebKit three of the old tests from `main` (lines 955, 1085, 1238) timed out; the fourth was not in the control's filter.
+- Decisions: none.
+- Next: S70.
+
 ## Parking lot (out of scope, later)
 
 - S69: a `.ds-tone-*` element with `data-ds-theme` or `data-ds-mode` on it loses the tone's roles; the docs say to use a wrapper.
 - S69: `ScopedPortal` takes the mode from `ThemeScope` only, not from a `data-ds-mode` on a plain element inside the page.
-- S69: the S66 WebKit timeouts are a click on a Radix `Select` trigger: Playwright reports that `<html>` intercepts pointer events and retries. Opening with the keyboard works (`modes.spec.ts`).
-
+- ~~S69: the S66 WebKit timeouts are a click on a Radix `Select` trigger: Playwright reports that `<html>` intercepts pointer events and retries.~~ Cause found and fixed in S69b.
 - S68: the Playground checks and previews light only. An exported theme gets a dark block when built in this repo, and `tokens:check` can reject it in dark although the Playground said it passes.
 - S68: the site's `evaluateContrast` does not know `or` or dark; it needs both when the site takes a package with dark mode (S132 or the pin bump).
 - S68: printing a dark-mode page gives light text on white paper; the print block in `theme.css` only resets tones.
 - S68: shadows (`elevation.*`) are the same in both modes.
-- S66: four WebKit `Select` tests in `packages/ui/e2e/layout.spec.ts` (lines 955, 1085, 1113, 1238) time out on the maintainer's Mac on 2026-12-18 with unchanged sources; they passed earlier that day.
+- ~~S66: four WebKit `Select` tests in `packages/ui/e2e/layout.spec.ts` (lines 955, 1085, 1113, 1238) time out on the maintainer's Mac on 2026-12-18 with unchanged sources; they passed earlier that day.~~ Fixed in S69b.
 - ~~S64: `docs/plans/release-1.md` links to `versioning.md`, which is one folder up (broken since the file was archived).~~ Fixed in S65.
 - H18: `/` ships 195.4 KB gzip against a 174.3 KB blank page built the same way (target was within 10 KB). Investigated: about 11 KB is the `cn()` chunk (`tailwind-merge`, `clsx`, `Slot`; R02), 6.7 KB is app code, the rest Next router and small chunks. The 10 KB target needs R02 (package) first; R01 and R30 stay open until then. The category pages and `/playground` still measure larger than in the review (241.5 and 271.8 KB vs 235.4 and 264.4), cause not found (the review's scripts are not in the repo). Re-measure the Display page once the site installs 0.9.0 (video fix).
 - ~~When the site moves to 0.8.0 (S34), tighten `engine.test.ts` back to a value check.~~ Done in S34.
