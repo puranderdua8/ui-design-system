@@ -147,6 +147,8 @@ test("a ThemeScope keeps the app's :root overrides", async ({ page }) => {
     }`,
   });
   const button = page.getByTestId("scoped");
+  // The resting colour: a pointer over the button shows the theme's hover fill.
+  await page.mouse.move(600, 500);
   await expect(button).toHaveCSS("background-color", "rgb(1, 2, 3)");
   await expect(button).toHaveCSS("border-top-left-radius", "3px");
   await page.getByRole("combobox").press("Enter");
