@@ -9,7 +9,7 @@ type Vars = Record<string, string>;
 const read = (path: string) =>
   readFileSync(new URL(path, import.meta.url), "utf8");
 const themes = Object.fromEntries(
-  ["base", "corporate", "nature", "quirky"].map((name) => [
+  ["base", "corporate", "nature", "quirky", "aurora"].map((name) => [
     name,
     JSON.parse(read(`../src/styles/generated/themes/${name}.json`)) as Theme,
   ]),

@@ -208,6 +208,19 @@ try {
     "an override of another type fails validation",
   );
 
+  // Only a default role may follow a role (D-191).
+  const chained = scratchTokens(tmp, "chained", ({ dir }) => {
+    const file = join(dir, "semantic/color.json");
+    const roles = readJson(file);
+    roles.text.primary.$value = "{on-raised.text-primary}";
+    writeJson(file, roles);
+  });
+  const ch = run("validate-tokens.mjs", chained);
+  expect(
+    !ch.ok && ch.output.includes("aliases semantic token on-raised"),
+    "a role outside the defaults may not alias a role",
+  );
+
   // 7. Dark mode: a pair that fails only in dark is caught, and a mode may only
   // change roles that exist.
   const dim = scratchTokens(tmp, "dim", ({ dir }) => {

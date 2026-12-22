@@ -224,7 +224,7 @@ const flags = (mode, indent = "  ") =>
 
 // The root selectors have no specificity, so that with several themes loaded an
 // attribute on <html> still beats another file's root values.
-const modeRules = ({ theme, roles, values }) => `
+const modeRules = ({ theme, roles, followers, values }) => `
 :where(:root),
 [data-ds-mode="light"] {
 ${flags("light")}
@@ -257,13 +257,31 @@ ${roles
     (role) =>
       `  --ds-${role}: var(--_ds-is-light, var(--_ds-light-${role})) var(--_ds-is-dark, var(--_ds-dark-${role}));`,
   )
+  .concat(followers)
   .join("\n")}
 }
 `;
 
+// Default roles that alias another role instead of a primitive (D-191). They
+// need no value per mode or theme: each element with either attribute declares
+// them again, so they resolve against the role on that element.
+function followerRoles(defaults, semantic) {
+  const roles = new Set(tokenPaths(readTree(semantic)));
+  return new Map(
+    tokenPaths(defaults)
+      .map((path) => {
+        const { $value } = path.split(".").reduce((n, key) => n[key], defaults);
+        return [path, ALIAS.exec($value)?.[1]];
+      })
+      .filter(([, target]) => roles.has(target)),
+  );
+}
+
+const cssName = (path) => `--ds-${path.replaceAll(".", "-")}`;
+
 // Appends the mode switch to a built theme and writes what dark changes into
 // its json. Everything else is inherited from the light values.
-async function writeModes({ name, theme, defaults, only, path }) {
+async function writeModes({ name, theme, defaults, only, followers, path }) {
   const names = new Set(tokenPaths(theme.dark));
   // A role that points at a mode role would keep the value computed on the
   // theme's element, so it has to be listed in the mode as well.
@@ -282,6 +300,12 @@ async function writeModes({ name, theme, defaults, only, path }) {
     // `only`: the default primitives the light block leaves to the modes.
     (t) => names.has(t.path.join(".")) || only.has(t.path.join(".")),
   );
+  // The maps hold resolved values, so a follower of a role dark changes is
+  // listed in the dark map too.
+  const followed = await resolveTokens(
+    [base, prune(theme.light, names), prune(theme.dark, new Set())],
+    (t) => names.has(followers.get(t.path.join("."))),
+  );
   const roles = light.tokens.map((t) => t.name.slice("ds-".length));
   const isRole = new Set(roles);
   const table = (resolved, mode) =>
@@ -296,11 +320,14 @@ async function writeModes({ name, theme, defaults, only, path }) {
       modeRules({
         theme: name,
         roles,
+        followers: [...followers].map(
+          ([role, target]) => `  ${cssName(role)}: var(${cssName(target)});`,
+        ),
         values: `${table(light, "light")}\n${table(dark, "dark")}`,
       }),
   );
   const map = readJson(`${path}.json`);
-  map.dark = themeMap(dark.tokens);
+  map.dark = themeMap([...dark.tokens, ...followed.tokens]);
   writeFileSync(`${path}.json`, toJson(map));
 }
 
@@ -367,6 +394,7 @@ export async function buildTokens(
       },
       defaults,
       only,
+      followers: followerRoles(defaults, semantic),
       path: `${buildPath}themes/${name}`,
     });
   }

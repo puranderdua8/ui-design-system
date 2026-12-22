@@ -64,10 +64,6 @@
     --ds-accent-bg: var(--ds-color-accent-100); /** Soft accent fill: a tinted chip or highlighted block; content on it uses accent.fg. */
     --ds-accent-fg: var(--ds-color-accent-800); /** Text and icons on accent.bg; 4.5:1. */
     --ds-surface-muted: var(--ds-color-neutral-100); /** Muted fill behind grouped or secondary content, one step past surface.subtle. */
-    --ds-input-fg: var(--ds-color-neutral-900); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
-    --ds-input-fg-muted: var(--ds-color-neutral-600); /** Secondary text and icons on the field fill. */
-    --ds-input-accent: var(--ds-color-brand-600); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
-    --ds-input-accent-fg: var(--ds-color-white); /** Icons on input.accent. */
     --ds-feedback-success-fg: var(--ds-color-green-700); /** Success text and icons; 4.5:1 on the canvas, subtle, raised and muted surfaces and on feedback.success.bg. */
     --ds-feedback-success-border: var(--ds-color-green-600); /** Success outline; 3:1 against the same surfaces and feedback.success.bg. */
     --ds-feedback-success-bg: var(--ds-color-green-50); /** Success message background. */
@@ -105,5 +101,9 @@
     --ds-viz-5: var(--ds-color-viz-light-5); /** Chart series 5; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-6: var(--ds-color-viz-light-6); /** Chart series 6; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-hero-max-size: var(--ds-font-size-hero-max); /** Largest size of the hero type role. */
+    --ds-input-fg: var(--ds-on-raised-text-primary); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
+    --ds-input-fg-muted: var(--ds-on-raised-text-muted); /** Secondary text and icons on the field fill. */
+    --ds-input-accent: var(--ds-on-raised-action-primary-bg); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
+    --ds-input-accent-fg: var(--ds-on-raised-action-primary-fg); /** Icons on input.accent. */
   }
 }

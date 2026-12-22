@@ -89,6 +89,26 @@ describe("ThemeScope", () => {
     expect(scope.style.colorScheme).toBe("");
   });
 
+  it("without darkVars, keeps its colour roles for a data-ds-mode inside it", () => {
+    render(
+      <ThemeScope
+        theme="nature"
+        vars={{
+          "--ds-action-primary-bg": "#c80000",
+          "--ds-color-brand-600": "#123456",
+          "--ds-radius-card": "2px",
+        }}
+        data-testid="scope"
+      />,
+    );
+    const { style } = screen.getByTestId("scope");
+    const value = (name: string) => style.getPropertyValue(name);
+    expect(value("--_ds-light-action-primary-bg")).toBe("#c80000");
+    expect(value("--_ds-dark-action-primary-bg")).toBe("#c80000");
+    expect(value("--_ds-light-color-brand-600")).toBe("");
+    expect(value("--_ds-light-radius-card")).toBe("");
+  });
+
   it("warns when a dark mode is asked for without darkVars", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     render(<ThemeScope theme="nature" vars={vars} mode="dark" />);

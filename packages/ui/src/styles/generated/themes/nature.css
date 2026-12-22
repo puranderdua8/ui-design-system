@@ -164,10 +164,6 @@
   --ds-surface-brand: var(--ds-color-brand-600); /** Brand-filled surface; text on it uses text.on-brand. */
   --ds-surface-gradient-start: var(--ds-color-brand-600); /** Start (top left) of the .ds-tone-gradient surface. Roles inside the gradient tone are checked against both stops. */
   --ds-surface-gradient-end: var(--ds-color-brand-800); /** End (bottom right) of the .ds-tone-gradient surface. Keep it at least as dark as gradient-start: the tone reuses the on-brand roles, which are light on dark. */
-  --ds-input-fg: var(--ds-color-neutral-900); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
-  --ds-input-fg-muted: var(--ds-color-neutral-600); /** Secondary text and icons on the field fill. */
-  --ds-input-accent: var(--ds-color-brand-600); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
-  --ds-input-accent-fg: var(--ds-color-white); /** Icons on input.accent. */
   --ds-input-bg: var(--ds-color-white); /** Text input and select fill. */
   --ds-input-border: var(--ds-color-neutral-500); /** Input outline; meets 3:1 against the input fill and the canvas. */
   --ds-input-border-hover: var(--ds-color-neutral-700); /** Input outline on hover. */
@@ -380,6 +376,10 @@
   --ds-on-brand-action-secondary-bg-active: var(--ds-color-brand-800); /** Secondary action fill when pressed inside a .ds-tone-brand scope. */
   --ds-on-brand-action-secondary-fg: var(--ds-color-white); /** Text and icons on the secondary action fill inside a .ds-tone-brand scope. */
   --ds-on-brand-action-secondary-border: var(--ds-color-brand-200); /** Secondary action outline inside a .ds-tone-brand scope; 3:1 against its fills and the surface. */
+  --ds-input-fg: var(--ds-on-raised-text-primary); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
+  --ds-input-fg-muted: var(--ds-on-raised-text-muted); /** Secondary text and icons on the field fill. */
+  --ds-input-accent: var(--ds-on-raised-action-primary-bg); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
+  --ds-input-accent-fg: var(--ds-on-raised-action-primary-fg); /** Icons on input.accent. */
 }
 
 :where(:root),
@@ -419,10 +419,6 @@
   --_ds-light-surface-subtle: var(--ds-color-neutral-50);
   --_ds-light-surface-raised: var(--ds-color-white);
   --_ds-light-surface-inverse: var(--ds-color-neutral-900);
-  --_ds-light-input-fg: var(--ds-color-neutral-900);
-  --_ds-light-input-fg-muted: var(--ds-color-neutral-600);
-  --_ds-light-input-accent: var(--ds-color-brand-600);
-  --_ds-light-input-accent-fg: var(--ds-color-white);
   --_ds-light-input-bg: var(--ds-color-white);
   --_ds-light-input-border: var(--ds-color-neutral-500);
   --_ds-light-input-border-hover: var(--ds-color-neutral-700);
@@ -511,10 +507,6 @@
   --_ds-dark-surface-subtle: var(--ds-color-neutral-900);
   --_ds-dark-surface-raised: var(--ds-color-neutral-900);
   --_ds-dark-surface-inverse: var(--ds-color-neutral-900);
-  --_ds-dark-input-fg: var(--ds-color-neutral-50);
-  --_ds-dark-input-fg-muted: var(--ds-color-neutral-300);
-  --_ds-dark-input-accent: var(--ds-color-brand-300);
-  --_ds-dark-input-accent-fg: var(--ds-color-brand-900);
   --_ds-dark-input-bg: var(--ds-color-neutral-950);
   --_ds-dark-input-border: var(--ds-color-neutral-300);
   --_ds-dark-input-border-hover: var(--ds-color-neutral-50);
@@ -594,10 +586,6 @@
   --ds-surface-subtle: var(--_ds-is-light, var(--_ds-light-surface-subtle)) var(--_ds-is-dark, var(--_ds-dark-surface-subtle));
   --ds-surface-raised: var(--_ds-is-light, var(--_ds-light-surface-raised)) var(--_ds-is-dark, var(--_ds-dark-surface-raised));
   --ds-surface-inverse: var(--_ds-is-light, var(--_ds-light-surface-inverse)) var(--_ds-is-dark, var(--_ds-dark-surface-inverse));
-  --ds-input-fg: var(--_ds-is-light, var(--_ds-light-input-fg)) var(--_ds-is-dark, var(--_ds-dark-input-fg));
-  --ds-input-fg-muted: var(--_ds-is-light, var(--_ds-light-input-fg-muted)) var(--_ds-is-dark, var(--_ds-dark-input-fg-muted));
-  --ds-input-accent: var(--_ds-is-light, var(--_ds-light-input-accent)) var(--_ds-is-dark, var(--_ds-dark-input-accent));
-  --ds-input-accent-fg: var(--_ds-is-light, var(--_ds-light-input-accent-fg)) var(--_ds-is-dark, var(--_ds-dark-input-accent-fg));
   --ds-input-bg: var(--_ds-is-light, var(--_ds-light-input-bg)) var(--_ds-is-dark, var(--_ds-dark-input-bg));
   --ds-input-border: var(--_ds-is-light, var(--_ds-light-input-border)) var(--_ds-is-dark, var(--_ds-dark-input-border));
   --ds-input-border-hover: var(--_ds-is-light, var(--_ds-light-input-border-hover)) var(--_ds-is-dark, var(--_ds-dark-input-border-hover));
@@ -664,4 +652,8 @@
   --ds-on-raised-action-secondary-bg-active: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-bg-active));
   --ds-on-raised-action-secondary-fg: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-fg)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-fg));
   --ds-on-raised-action-secondary-border: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-border)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-border));
+  --ds-input-fg: var(--ds-on-raised-text-primary);
+  --ds-input-fg-muted: var(--ds-on-raised-text-muted);
+  --ds-input-accent: var(--ds-on-raised-action-primary-bg);
+  --ds-input-accent-fg: var(--ds-on-raised-action-primary-fg);
 }

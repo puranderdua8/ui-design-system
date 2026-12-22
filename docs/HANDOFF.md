@@ -1,16 +1,16 @@
 # Handoff
 
-Updated: S73, commit e2a4792
+Updated: S73b, commit 17e6d69
 
 ## Now
 
-S73 added the flagship theme, `aurora`, in light and dark (D-190, `docs/themes.md`). The other four
-themes are unchanged. The site does not offer it: it is pinned to a published `ui` without it.
+S73b fixed the five findings of the M24 review (`docs/audits/2026-12-22-m24-review.md`). The
+`input.*` roles now follow the `on-raised` roles, so 1.0.x role overrides reach fields (D-191).
 
 ## Next
 
 S74: ui 1.1.0 release prep. Read the "S74" section of docs/PLAN.md and the Definition of Done.
-The maintainer approved the built Aurora theme (`docs/evidence/release-3-s73-aurora/`).
+Its notes should say that fields follow `on-raised.*` unless `input.*` is overridden.
 
 ## Do not repeat
 
@@ -24,10 +24,11 @@ The maintainer approved the built Aurora theme (`docs/evidence/release-3-s73-aur
 - WebKit mouse tests fail with the display off: run `caffeinate -d -u -i pnpm check`.
 - Borders transition: emulate reduced motion before comparing colours in a browser test.
 - Firefox applies an emulated `contrast` only after a page load.
+- `playground:check` reads any `"…ds-…"` string literal in a component as a class name.
 
 ## Open
 
-- A role that dark changes is listed in every theme's switch by the build; no other role may alias it.
+- A role that dark changes is listed in every theme's switch; only a default role may alias it.
 - S86 scores the saved runs. One run per prompt, under the conditions in D-181.
 - `evals/baseline-1.0/` is git-ignored: S86 must run where the folder still exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.

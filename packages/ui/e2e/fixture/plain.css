@@ -3,6 +3,7 @@
 @import "../../src/styles/generated/themes/corporate.css";
 @import "../../src/styles/generated/themes/nature.css";
 @import "../../src/styles/generated/themes/quirky.css";
+@import "../../src/styles/generated/themes/aurora.css";
 
 .box {
   background: var(--ds-surface-canvas);

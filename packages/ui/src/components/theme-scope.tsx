@@ -30,8 +30,26 @@ type ScopeValue = {
 // them it writes both values of each role that dark changes under the private
 // names the theme CSS reads, and leaves the role itself to the CSS, so that a
 // `data-ds-mode` on the scope or around it can choose.
+//
+// A light-only scope writes its colour roles under both private names too: a
+// `data-ds-mode` element inside it reads them, and would otherwise take the
+// colours of the theme around the scope.
+const COLOUR = /^(#|rgb)/;
+// A pattern, not a string: the playground check reads string literals in the
+// built files as class names.
+const ROLE = /^--ds-(?!color-)/;
 const scopeStyle = (vars: Vars, darkVars: Vars | undefined): Vars => {
-  if (!darkVars) return { colorScheme: "light", ...vars };
+  if (!darkVars) {
+    const style: Vars = { colorScheme: "light", ...vars };
+    for (const [name, value] of Object.entries(vars)) {
+      if (!ROLE.test(name)) continue;
+      if (typeof value !== "string" || !COLOUR.test(value)) continue;
+      const role = name.slice("--ds-".length);
+      style[`--_ds-light-${role}`] = value;
+      style[`--_ds-dark-${role}`] = value;
+    }
+    return style;
+  }
   const style: Vars = { ...vars };
   for (const [name, value] of Object.entries(darkVars)) {
     const light = vars[name];
