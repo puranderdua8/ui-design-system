@@ -59,6 +59,7 @@ grep -l "ds-focus-ring" .next/static/css/*.css   # Next.js; use your build outpu
 | `corporate` | `@puranderdua/ui/themes/corporate.css` | IBM Plex Sans                    | 0.7.0 |
 | `nature`    | `@puranderdua/ui/themes/nature.css`    | Fraunces (headings), Nunito Sans | 0.7.0 |
 | `quirky`    | `@puranderdua/ui/themes/quirky.css`    | Bricolage Grotesque              | 0.7.0 |
+| `aurora`    | `@puranderdua/ui/themes/aurora.css`    | Sora (headings), Manrope         | 1.1.0 |
 
 Import exactly one theme CSS file; that is all a consumer ships. Themes name their fonts in `--ds-font-family-heading|body` but do not load them: load the fonts in your app (for example with `next/font`; snippets in the repo's `docs/themes.md`).
 

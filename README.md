@@ -1,6 +1,6 @@
 # ui-design-system
 
-A small, token-driven design system: **Text**, **Heading**, **Button**, **Link** and layout components (**Container**, **Grid**, **Stack**, **Cluster**, **Section**, **Split**, **Sidebar**) and form components (**Label**, **Field**, **Fieldset**, **Input**, **Checkbox**, **RadioGroup**, **RadioCard**, **Select**, **Slider**, **ToggleGroup**) and the **AlertDialog** overlay and display components (**Card**, **Tabs**, **Banner**) for React 19 and Tailwind CSS v4, distributed as one npm package, with four themes (**Base**, **Corporate**, **Nature**, **Quirky**). Release 1 is complete (see [Roadmap](#roadmap) and the [v1 release notes](docs/releases/v1.md)).
+A small, token-driven design system: **Text**, **Heading**, **Button**, **Link** and layout components (**Container**, **Grid**, **Stack**, **Cluster**, **Section**, **Split**, **Sidebar**) and form components (**Label**, **Field**, **Fieldset**, **Input**, **Checkbox**, **RadioGroup**, **RadioCard**, **Select**, **Slider**, **ToggleGroup**) and the **AlertDialog** overlay and display components (**Card**, **Tabs**, **Banner**) for React 19 and Tailwind CSS v4, distributed as one npm package, with five themes (**Base**, **Corporate**, **Nature**, **Quirky**, **Aurora**). Release 1 is complete (see [Roadmap](#roadmap) and the [v1 release notes](docs/releases/v1.md)).
 
 - Site: https://ui-design-system-beta.vercel.app/
 - Component showcase: https://ui-design-system-beta.vercel.app/components (Typography, Layout, Forms, Actions, Display; the header switches the theme)
@@ -48,7 +48,7 @@ From 0.2.0, `foundations.css` carries no token values: you also import one theme
 
 ## Themes
 
-Four themes ship, each a CSS file and a JSON map: `themes/base`, `themes/corporate`, `themes/nature`, `themes/quirky`. Import `foundations.css` plus **one** of them. Details, fonts and how to write your own are in [`docs/themes.md`](docs/themes.md).
+Five themes ship, each a CSS file and a JSON map: `themes/base`, `themes/corporate`, `themes/nature`, `themes/quirky`, `themes/aurora`. Import `foundations.css` plus **one** of them. Details, fonts and how to write your own are in [`docs/themes.md`](docs/themes.md).
 
 To make a custom theme, open [Studio](https://ui-design-system-beta.vercel.app/build/studio), start from a theme, adjust it and use **Export**. Put the four JSON files in `tokens/themes/<name>/`, list them under a `<name>` theme in `tokens/resolver.json`, then run `pnpm tokens:build` and `pnpm tokens:check` (completeness and contrast). `apps/site/src/playground/export.test.ts` runs exactly this round trip.
 

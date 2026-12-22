@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** S73. See `docs/HANDOFF.md`.
+- **Next session:** S74. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -130,7 +130,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S70 Colour roles and state layers                                            | M24       | ☑      |
 | S71 Springs, tempo, character                                                | M24       | ☑      |
 | S72 Sizes, corners, density, contrast                                        | M24       | ☑      |
-| S73 Flagship theme                                                           | M24       | ☐      |
+| S73 Flagship theme                                                           | M24       | ☑      |
 | S74 ui 1.1.0 release prep                                                    | M24       | ☐      |
 | S75 Trial and gate G1                                                        | M25       | ☐      |
 | S76 Three packages                                                           | M25       | ☐      |
@@ -1248,8 +1248,18 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Decisions: D-189.
 - Next: S73.
 
+### S73 — Flagship theme (Aurora) — 2026-12-22
+
+- Branch `s73-flagship-theme` cut from `main` (e2a4792) at 18:10 IST. Ended 18:36 IST.
+- Done: the `aurora` theme in light and dark (`tokens/themes/aurora/`), registered in the resolver, Storybook toolbar and specimen, the spring and RSC tarball checks and the docs.
+- Verified: contrast passes for 5 themes × 2 modes; `pnpm check` exit 0 with the display held awake; a hero, form and dense table with the real components at 375 and 1280 px, light and dark, with Sora loaded, no page overflow and no page error. Evidence: `docs/evidence/release-3-s73-aurora/`. The maintainer said yes to a hand-made sample before the build.
+- Not verified: the maintainer has not yet said yes to the built theme; motion by eye on real components; `prefers-contrast`; site e2e.
+- Decisions: D-190.
+- Next: S74.
+
 ## Parking lot (out of scope, later)
 
+- S73: the site cannot offer Aurora until it pins a `ui` that ships it; `themeNames`, fonts and `e2e/themes.spec.ts` in `apps/site` need it then.
 - S72: `Heading` has no `hero` variant; the role is reached through `.ds-type-hero` or `text-ds-hero`.
 - S72: `ScopedPortal` takes the density from `ThemeScope` only, as with the mode (S69).
 - S72: the pinned Builder exports no override for the new radius, control-size and hero primitives, so an exported theme gets the Base values. Handle with the S71 spring item.

@@ -56,6 +56,12 @@
           { "$ref": "themes/quirky/dimension.json" },
           { "$ref": "themes/quirky/effects.json" },
           { "$ref": "themes/quirky/typography.json" }
+        ],
+        "aurora": [
+          { "$ref": "themes/aurora/color.json" },
+          { "$ref": "themes/aurora/dimension.json" },
+          { "$ref": "themes/aurora/effects.json" },
+          { "$ref": "themes/aurora/typography.json" }
         ]
       }
     },

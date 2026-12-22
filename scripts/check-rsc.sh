@@ -59,7 +59,7 @@ node "$REPO_ROOT/scripts/check-client-exports.mjs" "$DIST"
 
 # Every theme ships as CSS and as a resolved JSON map (S32). Nature's primary
 # (brand.600) is a value no other theme has, so it proves the right file is used.
-for theme in base corporate nature quirky; do
+for theme in base corporate nature quirky aurora; do
   [ -s "$DIST/themes/$theme.css" ] || fail "themes/$theme.css missing from the tarball"
   [ -s "$DIST/themes/$theme.json" ] || fail "themes/$theme.json missing from the tarball"
 done

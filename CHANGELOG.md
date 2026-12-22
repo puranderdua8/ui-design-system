@@ -4,6 +4,7 @@
 
 **Added:**
 
+- A fifth theme, **Aurora** (`themes/aurora.css` and `.json`), in light and dark, with its own springs, tempo and corners. Fonts: Sora and Manrope.
 - Dark mode in all four themes: set `data-ds-mode="dark"` on the page or an element. `themes/<name>.json` gains `dark.vars` and `dark.refs`. A light page looks as before.
 - `data-ds-theme` and `data-ds-mode` (`light`, `dark`, `system`) work on any element, without React, nested in any order. `themes/<name>.css` now matches `[data-ds-theme="<name>"]`.
 - `ThemeScope` takes `mode` and `darkVars`, and `ScopedPortal` carries the mode. `ThemeMode` type.

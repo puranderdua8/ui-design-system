@@ -1,0 +1,121 @@
+{
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Raw shadow recipes. Wide, soft and indigo: a shadow by day, a faint halo at night.",
+    "sm": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.2392, 0.2471, 0.7333],
+          "hex": "#3d3fbb",
+          "alpha": 0.14
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 2,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 12,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "lg": {
+      "$value": {
+        "color": {
+          "colorSpace": "srgb",
+          "components": [0.2392, 0.2471, 0.7333],
+          "hex": "#3d3fbb",
+          "alpha": 0.28
+        },
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 16,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 48,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    }
+  },
+  "duration": {
+    "100": {
+      "$value": {
+        "value": 150,
+        "unit": "ms"
+      }
+    },
+    "200": {
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      }
+    },
+    "$type": "duration",
+    "$description": "Raw transition lengths."
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "$description": "Raw timing curves. Flowing, with a small overshoot on the way out.",
+    "in-out": {
+      "$value": [0.45, 0, 0.25, 1]
+    },
+    "out-strong": {
+      "$value": [0.22, 1.2, 0.36, 1]
+    }
+  },
+  "spring": {
+    "$type": "number",
+    "$description": "Flowing character: things that move drift past a little and settle. Effects springs are the defaults.",
+    "spatial": {
+      "fast": {
+        "stiffness": {
+          "$value": 600
+        },
+        "damping": {
+          "$value": 0.75
+        }
+      },
+      "normal": {
+        "stiffness": {
+          "$value": 260
+        },
+        "damping": {
+          "$value": 0.72
+        }
+      },
+      "slow": {
+        "stiffness": {
+          "$value": 150
+        },
+        "damping": {
+          "$value": 0.75
+        }
+      }
+    }
+  },
+  "motion": {
+    "tempo": {
+      "$type": "number",
+      "$value": 1.15,
+      "$description": "A little slower than Base."
+    }
+  }
+}
