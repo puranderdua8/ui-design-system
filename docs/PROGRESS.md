@@ -5,8 +5,8 @@
 ## Current state
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
-- **Current milestone:** **M23 Agent workflow** (S64 to S66).
-- **Next session:** S66. See `docs/HANDOFF.md`.
+- **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
+- **Next session:** S67. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -123,7 +123,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | ---------------------------------------------------------------------------- | --------- | ------ |
 | S64 Switch to Release 3, handoff file                                        | M23       | ☑      |
 | S65 Two maintainer skills                                                    | M23       | ☑      |
-| S66 Eval prompts and baseline                                                | M23       | ☐      |
+| S66 Eval prompts and baseline                                                | M23       | ☑      |
 | S67 Defaults for new tokens                                                  | M24       | ☐      |
 | S68 Dark role map                                                            | M24       | ☐      |
 | S69 Theme, mode and direction as attributes                                  | M24       | ☐      |
@@ -1118,6 +1118,17 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - **Not exercised:** `add-component` was loaded but no step of it ran: no parking-lot item needed a change under `packages/ui`.
 - Next: S66.
 
+### S66 — Eval prompts and baseline — 2026-12-18
+
+- Branch `s66-eval-baseline` cut from `main` (acf00e7) at 18:25 IST. Ended 21:33 IST, of which about two hours were a wait for the account's usage limit.
+- Done: twelve prompts, `evals/run.mjs`, `count.mjs` and `report.mjs`, 12 saved runs, counts in `docs/evidence/release-3-s66-baseline.md`.
+- Result: 12 of 12 build; 259 raw elements (19 replaceable); 0 invented props in the finished code; 7.9M tokens, $5.84.
+- **Not done:** 36 runs (the maintainer chose 12). Pages were not looked at.
+- Checks: lint (0 errors), knip, handoff, compiler, tokens, typecheck, unit tests, build, client exports, story tests and Storybook build pass. **`test:layout` fails:** 4 WebKit `Select` tests time out, twice in a row, with `packages/` identical to `main`; cause not found. `pnpm check` therefore exits 1.
+- 2026-12-22: the saved runs were taken out of the PR at the maintainer's request and are git-ignored. CI on #114 had passed, e2e included.
+- Decisions: D-181.
+- Next: S67.
+
 ## Retro (Release 1)
 
 - **Time per session:** not tracked per session. From merge times: S13–S25 and H1 on 2026-10-19 and 10-20 (thirteen sessions in about two days, the plan's 60-minute slots were not the limit); MH H1–H10 from 10-21 to 11-12 (H3–H7 within about 4 hours on 11-11); S26–S28 on 11-12 and 11-13 (18:10 to 18:42 on 11-12 for S26–S28 prep); S29–S31 on 11-13 (14:35 to 15:44); S32 on 11-14 (11:22 to 11:49), S33 12:52, A1 13:06 to 13:20, S34 14:52, S35 the same day. The maintainer: add real figures.
@@ -1176,6 +1187,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
 ## Parking lot (out of scope, later)
 
+- S66: four WebKit `Select` tests in `packages/ui/e2e/layout.spec.ts` (lines 955, 1085, 1113, 1238) time out on the maintainer's Mac on 2026-12-18 with unchanged sources; they passed earlier that day.
 - ~~S64: `docs/plans/release-1.md` links to `versioning.md`, which is one folder up (broken since the file was archived).~~ Fixed in S65.
 - H18: `/` ships 195.4 KB gzip against a 174.3 KB blank page built the same way (target was within 10 KB). Investigated: about 11 KB is the `cn()` chunk (`tailwind-merge`, `clsx`, `Slot`; R02), 6.7 KB is app code, the rest Next router and small chunks. The 10 KB target needs R02 (package) first; R01 and R30 stay open until then. The category pages and `/playground` still measure larger than in the review (241.5 and 271.8 KB vs 235.4 and 264.4), cause not found (the review's scripts are not in the repo). Re-measure the Display page once the site installs 0.9.0 (video fix).
 - ~~When the site moves to 0.8.0 (S34), tighten `engine.test.ts` back to a value check.~~ Done in S34.
