@@ -10,6 +10,10 @@
         { "$ref": "primitives/layers.json" }
       ]
     },
+    "defaults": {
+      "description": "Read before the theme, which may override any of them and need not define them (D-095). Also written into foundations.css in a low-priority layer.",
+      "sources": [{ "$ref": "defaults/tokens.json" }]
+    },
     "semantic": {
       "description": "Role contract. Aliases only; identical for every theme.",
       "sources": [
@@ -26,7 +30,7 @@
   },
   "modifiers": {
     "theme": {
-      "description": "Themeable primitives. Every theme defines exactly Base's keys (D-048).",
+      "description": "Themeable primitives. Every theme defines Base's keys (D-048); keys in the defaults set are optional (D-095).",
       "default": "base",
       "contexts": {
         "base": [
@@ -66,6 +70,7 @@
   },
   "resolutionOrder": [
     { "$ref": "#/sets/shared" },
+    { "$ref": "#/sets/defaults" },
     { "$ref": "#/modifiers/theme" },
     { "$ref": "#/sets/semantic" },
     { "$ref": "#/modifiers/mode" }

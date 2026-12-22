@@ -4,6 +4,8 @@
 // - primitives hold raw values in the right format for their $type (DTCG 2025.10
 //   objects for dimension, duration, colour and shadow)
 // - every theme defines exactly Base's themeable keys, with the same types (D-048)
+// - a key in tokens/defaults/ is optional in every theme; an override keeps its
+//   type. An alias there is a role and follows the semantic rules (D-095)
 // - aliases resolve to existing tokens of the matching $type, in every theme
 // - semantic tokens alias primitives only (no raw values, no semantic -> semantic)
 // - semantic tokens carry a $description
@@ -174,6 +176,7 @@ try {
 // Every .json under tokens/ (except the manifest) must be reachable from it.
 const listed = new Set([
   ...resolver.shared,
+  ...resolver.defaults,
   ...resolver.semantic,
   ...Object.values(resolver.themes).flat(),
 ]);
@@ -189,6 +192,16 @@ for (const f of listed)
 
 const shared = collect(resolver.shared);
 const semantic = collect(resolver.semantic);
+// Defaults: raw values are primitives, aliases are roles.
+const defaults = new Map();
+for (const [name, token] of collect(resolver.defaults)) {
+  if (shared.has(name))
+    fail(`default ${name} also exists in shared primitives`);
+  if (semantic.has(name)) fail(`default ${name} also exists in semantic`);
+  if (leaves(token).some(({ value }) => ALIAS.test(value)))
+    semantic.set(name, token);
+  else defaults.set(name, token);
+}
 const themed = Object.fromEntries(
   Object.entries(resolver.themes).map(([name, files]) => [
     name,
@@ -201,11 +214,18 @@ for (const [name, prims] of Object.entries(themed))
     if (prims.has(k))
       fail(`theme ${name}: ${k} also exists in shared primitives`);
 
-// Completeness (D-048): same keys and types as Base in every theme.
+// Completeness (D-048): same keys and types as Base in every theme, except
+// that a key with a default is optional (D-095).
 const base = themed[resolver.defaultTheme];
 for (const [name, prims] of Object.entries(themed)) {
+  for (const [k, t] of prims)
+    if (defaults.has(k) && defaults.get(k).type !== t.type)
+      fail(
+        `theme ${name}: ${k} is ${t.type}, its default is ${defaults.get(k).type}`,
+      );
   if (name === resolver.defaultTheme) continue;
-  for (const [k, t] of base)
+  for (const [k, t] of base) {
+    if (defaults.has(k)) continue;
     if (!prims.has(k))
       fail(
         `theme ${name} is missing ${k} (defined in ${resolver.defaultTheme})`,
@@ -214,15 +234,16 @@ for (const [name, prims] of Object.entries(themed)) {
       fail(
         `theme ${name}: ${k} is ${prims.get(k).type}, ${resolver.defaultTheme} has ${t.type}`,
       );
+  }
   for (const k of prims.keys())
-    if (!base.has(k))
+    if (!base.has(k) && !defaults.has(k))
       fail(
-        `theme ${name} defines ${k}, which ${resolver.defaultTheme} does not`,
+        `theme ${name} defines ${k}, which neither ${resolver.defaultTheme} nor the defaults do`,
       );
 }
 
 for (const [themeName, themePrims] of Object.entries(themed)) {
-  const primitives = new Map([...shared, ...themePrims]);
+  const primitives = new Map([...shared, ...defaults, ...themePrims]);
   for (const token of primitives.values()) checkPrimitive(token);
   const where = Object.keys(themed).length > 1 ? ` (theme ${themeName})` : "";
   for (const name of semantic.keys())
@@ -351,5 +372,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `validate-tokens: OK (${Object.keys(themed).length} theme(s), ${themed[resolver.defaultTheme].size} themeable + ${shared.size} shared primitives, ${semantic.size} semantic)`,
+  `validate-tokens: OK (${Object.keys(themed).length} theme(s), ${themed[resolver.defaultTheme].size} themeable + ${shared.size} shared primitives, ${defaults.size} default(s), ${semantic.size} semantic)`,
 );

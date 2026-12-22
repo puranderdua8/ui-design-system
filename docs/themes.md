@@ -1,6 +1,6 @@
 # Themes
 
-Four themes ship with `@puranderdua/ui`: **Base** (the default grey and Inter), **Corporate**, **Nature** and **Quirky** (D-053). A theme is only tokens: `tokens/themes/<name>/{color,dimension,effects,typography}.json`. Components never branch on the theme (D-048). Every theme defines exactly Base's keys; `pnpm tokens:check` fails on a missing key or a failing contrast pair.
+Four themes ship with `@puranderdua/ui`: **Base** (the default grey and Inter), **Corporate**, **Nature** and **Quirky** (D-053). A theme is only tokens: `tokens/themes/<name>/{color,dimension,effects,typography}.json`. Components never branch on the theme (D-048). Every theme defines Base's keys, except those with a [default](#token-defaults), which are optional; `pnpm tokens:check` fails on a missing or unknown key or a failing contrast pair.
 
 > Status: **all four themes are final (S30, S31)** and ship in 0.7.0. The maintainer reviewed Corporate, Nature and Quirky in Storybook on 2026-11-13 with no adjustments; every story passes axe under each theme.
 
@@ -15,6 +15,24 @@ Import `foundations.css` plus **one** theme file, and load the theme's fonts (th
 ```
 
 To switch at run time, apply the resolved var map from `@puranderdua/ui/themes/<name>.json` (`vars`) as inline CSS variables, for example with `ThemeScope`. Storybook does this with the **Theme** toolbar; portals (Select) stay themed because they portal to `body` through `ScopedPortal`, which re-applies the nearest `ThemeScope`'s theme, vars and direction (D-091).
+
+## Token defaults
+
+A token added after 1.0.0 goes in `tokens/defaults/`, so that a theme written before it keeps working (D-095, D-183). The set is empty until the first such token.
+
+| In `tokens/defaults/` | It is               | A theme                                             |
+| --------------------- | ------------------- | --------------------------------------------------- |
+| A raw value           | a default primitive | may define the same key, with the same `$type`      |
+| An alias              | a new role          | does not list it; it follows the theme's primitives |
+
+A theme still fails validation if it lacks a Base key that has no default, or defines a key that neither Base nor the defaults have.
+
+The build puts the defaults in two places:
+
+- Each `themes/<name>.css` and `.json` built from source holds every default, with the theme's own value where it overrides one.
+- `foundations.css` holds them in `@layer theme.ds-defaults`, on `:root`. This covers a theme file generated before the token existed: it has no value for it, so the default applies. Anything outside the layer beats it: a theme file, your own `:root` rule, or a rule in one of your Tailwind layers.
+
+One limit: a role in the layer is resolved on `:root`. An older JSON map applied to a part of the page does not re-resolve it there; a map built with the role in it does.
 
 ## Fonts
 
