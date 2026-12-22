@@ -1,4 +1,4 @@
-import { StrictMode, type ReactNode } from "react";
+import { StrictMode, type CSSProperties, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Banner,
@@ -41,6 +41,9 @@ import {
   type SectionTone,
 } from "../../src";
 import base from "../../src/styles/generated/themes/base.json";
+import corporate from "../../src/styles/generated/themes/corporate.json";
+import nature from "../../src/styles/generated/themes/nature.json";
+import quirky from "../../src/styles/generated/themes/quirky.json";
 import "./fixture.css";
 
 // `?case=<name>&w=<px>` renders one case inside a frame of that width, so the
@@ -160,7 +163,178 @@ const scope = {
   darkVars: base.dark.vars,
 };
 
+// Every size of every sized control, and the other targets, per theme (S72).
+const controlSizes = ["xs", "sm", "md", "lg", "xl"] as const;
+const SizeSet = ({ theme }: { theme: string }) => (
+  <Stack gap="sm" align="start">
+    {controlSizes.map((size) => (
+      <Cluster key={size} gap="sm" align="center">
+        <Button size={size} data-target data-testid={`${theme}-button-${size}`}>
+          Button {size}
+        </Button>
+        <Input
+          size={size}
+          aria-label={`Name ${size}`}
+          placeholder={size}
+          data-target
+          data-testid={`${theme}-input-${size}`}
+        />
+        <Select defaultValue="a">
+          <SelectTrigger
+            size={size}
+            aria-label={`Letter ${size}`}
+            data-target
+            data-testid={`${theme}-select-${size}`}
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="a">A</SelectItem>
+          </SelectContent>
+        </Select>
+      </Cluster>
+    ))}
+    <Tabs defaultValue="one">
+      <TabsList aria-label="Sections">
+        <TabsTrigger value="one" data-target data-testid={`${theme}-tab`}>
+          One
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="one">Panel</TabsContent>
+    </Tabs>
+    <ToggleGroup type="single" aria-label="Toggle">
+      <ToggleGroupItem value="a" data-target data-testid={`${theme}-toggle`}>
+        A
+      </ToggleGroupItem>
+    </ToggleGroup>
+  </Stack>
+);
+
 const cases: Record<string, ReactNode> = {
+  sizes: (
+    <Stack gap="lg">
+      {[
+        ["base", base],
+        ["corporate", corporate],
+        ["nature", nature],
+        ["quirky", quirky],
+      ].map(([theme, json]) => (
+        <ThemeScope
+          key={theme as string}
+          theme={theme as string}
+          vars={(json as typeof base).vars}
+          data-testid={`sizes-${theme as string}`}
+        >
+          <SizeSet theme={theme as string} />
+        </ThemeScope>
+      ))}
+    </Stack>
+  ),
+  // One page of everything S72 added, for screenshots.
+  showcase: (
+    <Stack gap="lg">
+      <h1 className="ds-type-hero">Hero headline</h1>
+      {(["compact", "comfortable", "spacious"] as const).map((density) => (
+        <Stack key={density} gap="sm" data-ds-density={density}>
+          <Text variant="label">{density}</Text>
+          <SizeSet theme={density} />
+        </Stack>
+      ))}
+      <div className="ds-nest ds-border border-ds-border">
+        <div className="ds-nest-inner bg-ds-surface-subtle p-ds-gap-sm">
+          Inner corner follows the outer one
+        </div>
+      </div>
+    </Stack>
+  ),
+  "density-nested": (
+    <Stack gap="sm" align="start" data-ds-density="comfortable">
+      <Button data-testid="outer">Outer</Button>
+      <Stack gap="sm" align="start" data-ds-density="compact">
+        <Button data-testid="compact">Compact</Button>
+        <Button size="xs" data-testid="compact-xs">
+          Compact xs
+        </Button>
+        <Stack gap="sm" align="start" data-ds-density="comfortable">
+          <Button data-testid="back">Comfortable again</Button>
+        </Stack>
+      </Stack>
+      <Stack gap="sm" align="start" data-ds-density="spacious">
+        <Button data-testid="spacious">Spacious</Button>
+      </Stack>
+    </Stack>
+  ),
+  "density-scope": (
+    <Stack gap="sm" align="start">
+      {(["compact", undefined] as const).map((density) => (
+        <ThemeScope
+          key={density ?? "plain"}
+          theme="base"
+          vars={base.vars}
+          density={density}
+        >
+          <Select defaultValue="a">
+            <SelectTrigger
+              aria-label={density ?? "plain"}
+              data-testid={`scope-${density ?? "plain"}`}
+            >
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="a">A</SelectItem>
+            </SelectContent>
+          </Select>
+        </ThemeScope>
+      ))}
+    </Stack>
+  ),
+  corners: (
+    <Stack gap="md">
+      <div className="ds-nest ds-border border-ds-border" data-testid="outer">
+        <div className="ds-nest-inner bg-ds-surface-subtle" data-testid="inner">
+          Inner
+        </div>
+      </div>
+      <div
+        className="ds-nest"
+        style={{ "--ds-nest-padding": "20px" } as CSSProperties}
+      >
+        <div className="ds-nest-inner" data-testid="inner-flat">
+          Flat
+        </div>
+      </div>
+      <div className="rounded-ds-detail" data-testid="detail">
+        detail
+      </div>
+      <div className="rounded-ds-overlay" data-testid="overlay">
+        overlay
+      </div>
+      <div className="rounded-ds-feature" data-testid="feature">
+        feature
+      </div>
+      <h1 className="ds-type-hero" data-testid="hero">
+        Hero
+      </h1>
+    </Stack>
+  ),
+  contrast: (
+    <>
+      {(["canvas", "inverse", "brand"] as const).map((t) => (
+        <Section key={t} tone={t} padding="sm">
+          <Stack gap="sm" align="start">
+            <Text data-testid={`primary-${t}`}>Body</Text>
+            <Text variant="caption" data-testid={`muted-${t}`}>
+              Muted
+            </Text>
+            <Card data-testid={`card-${t}`}>
+              <CardContent>Card</CardContent>
+            </Card>
+          </Stack>
+        </Section>
+      ))}
+      <Input aria-label="Name" defaultValue="Typed" data-testid="cinput" />
+    </>
+  ),
   environments: <Gallery />,
   "mode-dark": (
     <ThemeScope {...scope} mode="dark">

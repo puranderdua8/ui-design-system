@@ -12,6 +12,11 @@
 - `.ds-state-layer`: one hover, focus, press and drag layer for a filled control, from the `state.layer.*` tokens.
 - Springs: `--ds-motion-spring-{spatial,effects}-{fast,normal,slow}` (a `linear()` easing) and `…-duration`, built from `spring.*` stiffness and damping tokens. Corporate, Nature and Quirky have their own.
 - `--ds-motion-tempo`, which multiplies every transition duration (1 by default, so timings are unchanged), and `--ds-motion-travel`, which is 0 under reduced motion.
+- `size` `xs`, `lg` and `xl` on `Button`, `Input` and `SelectTrigger`.
+- A fluid `hero` type role (`.ds-type-hero`).
+- Radius roles `detail`, `overlay` and `feature`, and the `.ds-nest` / `.ds-nest-inner` nested-corner recipe.
+- `data-ds-density` (`compact`, `comfortable`, `spacious`) on any element. `ThemeScope` takes `density`; `ThemeDensity` type.
+- Muted text and borders are raised under `prefers-contrast: more`.
 
 **Changed:**
 

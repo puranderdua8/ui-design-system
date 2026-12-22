@@ -18,7 +18,7 @@ To switch at run time, apply the resolved var map from `@puranderdua/ui/themes/<
 
 ## Attributes
 
-`data-ds-theme`, `data-ds-mode` and `dir` work on any element, in any framework, and nest in any order. No JavaScript is needed. Import the CSS of each theme the page uses.
+`data-ds-theme`, `data-ds-mode`, `data-ds-density` and `dir` work on any element, in any framework, and nest in any order. No JavaScript is needed. Import the CSS of each theme the page uses.
 
 ```html
 <html data-ds-theme="base" data-ds-mode="system">
@@ -30,11 +30,12 @@ To switch at run time, apply the resolved var map from `@puranderdua/ui/themes/<
 </html>
 ```
 
-| Attribute       | Values                                        | Without it              |
-| --------------- | --------------------------------------------- | ----------------------- |
-| `data-ds-theme` | a theme whose CSS is on the page              | the theme around it     |
-| `data-ds-mode`  | `light`, `dark`, `system` (follows the OS)    | the mode around it      |
-| `dir`           | `ltr`, `rtl` (the HTML attribute, no library) | the direction around it |
+| Attribute         | Values                                        | Without it              |
+| ----------------- | --------------------------------------------- | ----------------------- |
+| `data-ds-theme`   | a theme whose CSS is on the page              | the theme around it     |
+| `data-ds-mode`    | `light`, `dark`, `system` (follows the OS)    | the mode around it      |
+| `dir`             | `ltr`, `rtl` (the HTML attribute, no library) | the direction around it |
+| `data-ds-density` | `compact`, `comfortable`, `spacious`          | the density around it   |
 
 With several theme files imported and no `data-ds-theme` on `<html>`, the page takes the last one.
 
@@ -127,6 +128,18 @@ Status, chart and danger colours are for the canvas, subtle, raised and muted su
 The chart colours stay apart for normal vision, protanopia, deuteranopia and tritanopia: `scripts/contrast.mjs` simulates each and needs every pair at least 0.1 apart in OKLab. Do not rely on colour alone all the same: label the series.
 
 **State layer.** `.ds-state-layer` lays the content colour over an element's fill: 8% on hover, 10% on keyboard focus, 10% while pressed, 16% while dragged (`[data-dragged]`), from the `state.layer.*` tokens. A disabled control gets none. Use it on a fill with one colour, in place of hover and pressed colour tokens.
+
+## Sizes, corners, density and contrast
+
+**Control sizes.** `Button`, `Input` and `SelectTrigger` take `size` `xs`, `sm`, `md` (default), `lg` or `xl`, from `control.<size>.*`. No size goes under the 24px target.
+
+**Hero type.** `.ds-type-hero` (or `text-ds-hero`) is the one fluid role: from `font.size.hero-min` to `hero.max-size` with the width of its container, or of the viewport where there is none.
+
+**Corners.** `radius.detail`, `radius.overlay` and `radius.feature` (`rounded-ds-detail` and so on) join `control`, `card` and `pill`. For a box inside a box, put `.ds-nest` on the outer and `.ds-nest-inner` on the inner: the inner radius is the outer radius minus the padding. `--ds-nest-radius` and `--ds-nest-padding` on the outer change both.
+
+**Density.** `data-ds-density` scales control heights, control and menu item padding, gaps, section padding and the gutter: `compact` by `density.compact` (0.875), `spacious` by `density.spacious` (1.125). Text sizes, icons and hit areas do not change. The scale is applied by the Tailwind utilities (`h-ds-control-md`, `gap-ds-gap-md`) and the components. In your own CSS, multiply too: `calc(var(--ds-layout-gap-md) * var(--ds-density-scale, 1))`. `ThemeScope` takes `density`, so that an open `Select` keeps it; a portal cannot see the attribute on a plain element.
+
+**More contrast.** Under `prefers-contrast: more`, muted text takes the text colour of its surface, and borders and field outlines take it too. It works in every theme, mode and tone, with nothing to set.
 
 ## Motion
 

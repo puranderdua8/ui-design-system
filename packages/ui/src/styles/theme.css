@@ -111,7 +111,25 @@
   --text-ds-label--font-weight: var(--ds-type-label-font-weight);
   --text-ds-label--letter-spacing: var(--ds-type-label-letter-spacing);
 
-  /* Control label sizes: text-ds-control-sm / text-ds-control-md */
+  /* The fluid role: from its token size up to hero.max-size, by the width of
+     its container (the viewport where there is none). The rem part of the
+     middle value keeps browser zoom working (WCAG 1.4.4). */
+  --text-ds-hero: clamp(
+    var(--ds-type-hero-font-size),
+    calc(var(--ds-type-hero-font-size) * 0.6 + 5cqi),
+    var(--ds-hero-max-size)
+  );
+  --text-ds-hero--line-height: var(--ds-type-hero-line-height);
+  --text-ds-hero--font-weight: var(--ds-type-hero-font-weight);
+  --text-ds-hero--letter-spacing: var(--ds-type-hero-letter-spacing);
+
+  /* Control label sizes: text-ds-control-xs ... text-ds-control-xl */
+  --text-ds-control-xs: var(--ds-control-xs-font-size);
+  --text-ds-control-xs--line-height: var(--ds-control-xs-line-height);
+  --text-ds-control-lg: var(--ds-control-lg-font-size);
+  --text-ds-control-lg--line-height: var(--ds-control-lg-line-height);
+  --text-ds-control-xl: var(--ds-control-xl-font-size);
+  --text-ds-control-xl--line-height: var(--ds-control-xl-line-height);
   --text-ds-control-sm: var(--ds-control-sm-font-size);
   --text-ds-control-sm--line-height: var(--ds-control-sm-line-height);
   --text-ds-control-md: var(--ds-control-md-font-size);
@@ -124,6 +142,9 @@
   --radius-ds-control: var(--ds-radius-control);
   --radius-ds-card: var(--ds-radius-card);
   --radius-ds-pill: var(--ds-radius-pill);
+  --radius-ds-detail: var(--ds-radius-detail);
+  --radius-ds-overlay: var(--ds-radius-overlay);
+  --radius-ds-feature: var(--ds-radius-feature);
 
   /* Elevation: shadow-ds-raised, shadow-ds-overlay */
   --shadow-ds-raised: var(--ds-elevation-raised);
@@ -140,13 +161,49 @@
   --container-ds-lg: var(--ds-layout-container-lg);
   --container-ds-xl: var(--ds-layout-container-xl);
 
-  /* Spacing namespace, control metrics: h-ds-control-md, px-ds-control-px-md */
-  --spacing-ds-control-sm: var(--ds-control-sm-height);
-  --spacing-ds-control-md: var(--ds-control-md-height);
-  --spacing-ds-control-px-sm: var(--ds-control-sm-padding-x);
-  --spacing-ds-control-px-md: var(--ds-control-md-padding-x);
+  /* Spacing namespace, control metrics: h-ds-control-md, px-ds-control-px-md.
+     Heights, paddings and gaps are multiplied by --ds-density-scale, which
+     data-ds-density sets (unset means 1). A height never goes under the
+     smallest target. */
+  --spacing-ds-control-xs: max(
+    var(--ds-control-target-min),
+    calc(var(--ds-control-xs-height) * var(--ds-density-scale, 1))
+  );
+  --spacing-ds-control-sm: max(
+    var(--ds-control-target-min),
+    calc(var(--ds-control-sm-height) * var(--ds-density-scale, 1))
+  );
+  --spacing-ds-control-md: max(
+    var(--ds-control-target-min),
+    calc(var(--ds-control-md-height) * var(--ds-density-scale, 1))
+  );
+  --spacing-ds-control-lg: max(
+    var(--ds-control-target-min),
+    calc(var(--ds-control-lg-height) * var(--ds-density-scale, 1))
+  );
+  --spacing-ds-control-xl: max(
+    var(--ds-control-target-min),
+    calc(var(--ds-control-xl-height) * var(--ds-density-scale, 1))
+  );
+  --spacing-ds-control-px-xs: calc(
+    var(--ds-control-xs-padding-x) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-control-px-sm: calc(
+    var(--ds-control-sm-padding-x) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-control-px-md: calc(
+    var(--ds-control-md-padding-x) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-control-px-lg: calc(
+    var(--ds-control-lg-padding-x) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-control-px-xl: calc(
+    var(--ds-control-xl-padding-x) * var(--ds-density-scale, 1)
+  );
   --spacing-ds-target-min: var(--ds-control-target-min);
-  --spacing-ds-control-gap: var(--ds-control-gap);
+  --spacing-ds-control-gap: calc(
+    var(--ds-control-gap) * var(--ds-density-scale, 1)
+  );
 
   /* Spacing namespace, parts: size-ds-icon-md, p-ds-menu, px-ds-menu-item-x,
      h-ds-marker */
@@ -155,23 +212,45 @@
   --spacing-ds-icon-dot: var(--ds-icon-size-dot);
   --spacing-ds-menu: var(--ds-menu-padding);
   --spacing-ds-menu-offset: var(--ds-menu-offset);
-  --spacing-ds-menu-item-x: var(--ds-menu-item-padding-x);
-  --spacing-ds-menu-item-y: var(--ds-menu-item-padding-y);
+  --spacing-ds-menu-item-x: calc(
+    var(--ds-menu-item-padding-x) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-menu-item-y: calc(
+    var(--ds-menu-item-padding-y) * var(--ds-density-scale, 1)
+  );
   --spacing-ds-menu-item-end: var(--ds-menu-item-padding-end);
   --spacing-ds-marker: var(--ds-selection-marker-width);
   --container-ds-menu: var(--ds-menu-min-width);
 
   /* Spacing namespace, layout: gap-ds-gap-md, py-ds-section-md, px-ds-gutter,
      w-ds-sidebar */
-  --spacing-ds-gap-xs: var(--ds-layout-gap-xs);
-  --spacing-ds-gap-sm: var(--ds-layout-gap-sm);
-  --spacing-ds-gap-md: var(--ds-layout-gap-md);
-  --spacing-ds-gap-lg: var(--ds-layout-gap-lg);
-  --spacing-ds-gap-xl: var(--ds-layout-gap-xl);
-  --spacing-ds-section-sm: var(--ds-layout-section-padding-sm);
-  --spacing-ds-section-md: var(--ds-layout-section-padding-md);
-  --spacing-ds-section-lg: var(--ds-layout-section-padding-lg);
-  --spacing-ds-gutter: var(--ds-layout-gutter);
+  --spacing-ds-gap-xs: calc(
+    var(--ds-layout-gap-xs) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-gap-sm: calc(
+    var(--ds-layout-gap-sm) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-gap-md: calc(
+    var(--ds-layout-gap-md) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-gap-lg: calc(
+    var(--ds-layout-gap-lg) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-gap-xl: calc(
+    var(--ds-layout-gap-xl) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-section-sm: calc(
+    var(--ds-layout-section-padding-sm) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-section-md: calc(
+    var(--ds-layout-section-padding-md) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-section-lg: calc(
+    var(--ds-layout-section-padding-lg) * var(--ds-density-scale, 1)
+  );
+  --spacing-ds-gutter: calc(
+    var(--ds-layout-gutter) * var(--ds-density-scale, 1)
+  );
   --spacing-ds-sidebar: var(--ds-layout-sidebar-width);
 }
 
@@ -213,6 +292,64 @@
   .ds-type-label {
     font-family: var(--ds-type-label-font-family);
     @apply text-ds-label;
+  }
+  .ds-type-hero {
+    font-family: var(--ds-type-hero-font-family);
+    @apply text-ds-hero;
+  }
+
+  /* Density of any region, nested in any order. Only the scale is set here; the
+     spacing bridge above multiplies by it where a control or a gap is used. */
+  [data-ds-density="compact"] {
+    --ds-density-scale: var(--ds-density-compact);
+  }
+  [data-ds-density="comfortable"] {
+    --ds-density-scale: 1;
+  }
+  [data-ds-density="spacious"] {
+    --ds-density-scale: var(--ds-density-spacious);
+  }
+
+  /* Nested corners: inner radius = outer radius minus the padding between
+     them, so the two curves stay parallel. Set --ds-nest-radius or
+     --ds-nest-padding on the outer element for other sizes. */
+  .ds-nest {
+    --_ds-nest-radius: var(--ds-nest-radius, var(--ds-radius-card));
+    --_ds-nest-padding: var(
+      --ds-nest-padding,
+      calc(var(--ds-layout-gap-xs) * var(--ds-density-scale, 1))
+    );
+    border-radius: var(--_ds-nest-radius);
+    padding: var(--_ds-nest-padding);
+  }
+  .ds-nest-inner {
+    border-radius: max(
+      0px,
+      calc(var(--_ds-nest-radius) - var(--_ds-nest-padding))
+    );
+  }
+
+  /* More contrast, when the reader asks for it: muted text becomes the text
+     colour around it, and borders and field outlines become text-coloured.
+     `!important`, because theme files are unlayered and would win otherwise;
+     each element here resolves the roles of its own theme, mode and tone. */
+  @media (prefers-contrast: more) {
+    :root,
+    [data-ds-theme],
+    [data-ds-mode],
+    [class*="ds-tone-"] {
+      --ds-text-muted: var(--ds-text-primary) !important;
+      --ds-border-default: var(--ds-text-primary) !important;
+      --ds-border-strong: var(--ds-text-primary) !important;
+      --ds-border-control: var(--ds-text-primary) !important;
+    }
+    :root,
+    [data-ds-theme],
+    [data-ds-mode] {
+      --ds-input-fg-muted: var(--ds-input-fg) !important;
+      --ds-input-border: var(--ds-input-fg) !important;
+      --ds-input-border-hover: var(--ds-input-fg) !important;
+    }
   }
 
   /* Border thickness from the border-width.* tokens (Tailwind's border-<n>
