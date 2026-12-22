@@ -26,17 +26,21 @@ export default tseslint.config(
       "**/generated/**",
       ".claude/**",
       "pnpm-lock.yaml",
+      // Saved eval output: kept exactly as the run left it (S66).
+      "evals/baseline-*/**",
     ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["scripts/**/*.mjs", "packages/ui/playground/*.mjs"],
+    files: ["scripts/**/*.mjs", "evals/*.mjs", "packages/ui/playground/*.mjs"],
     languageOptions: {
       globals: {
         console: "readonly",
         process: "readonly",
         fetch: "readonly",
+        setTimeout: "readonly",
+        clearTimeout: "readonly",
       },
     },
   },

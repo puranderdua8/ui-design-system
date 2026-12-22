@@ -319,6 +319,8 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 > S86. Read spec 5.7. Extend `evals/run.mjs`: score old and new outputs with the same checker, with and without the package's agent files, and print one comparison table. Score the saved S66 baseline first. Run the new set three times per prompt.
 
+**Note from S66:** 30 tool calls were denied in the baseline runs (`docs/evidence/release-3-s66-baseline.md`). Before new runs, fix the runner's permissions (try allowing all Bash inside the sandbox, and writes under `/tmp`), check it with one run, then re-run the 1.0 prompts under the same settings as the new ones and compare those.
+
 **You do:** agree the usage for the runs first.
 **Done when:** one command prints the comparison; the table is in `docs/evidence/`.
 
