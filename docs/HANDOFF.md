@@ -10,7 +10,7 @@ themes are unchanged. The site does not offer it: it is pinned to a published `u
 ## Next
 
 S74: ui 1.1.0 release prep. Read the "S74" section of docs/PLAN.md and the Definition of Done.
-First confirm the maintainer approved the Aurora screenshots in `docs/evidence/release-3-s73-aurora/`.
+The maintainer approved the built Aurora theme (`docs/evidence/release-3-s73-aurora/`).
 
 ## Do not repeat
 

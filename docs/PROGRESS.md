@@ -1252,8 +1252,8 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
 - Branch `s73-flagship-theme` cut from `main` (e2a4792) at 18:10 IST. Ended 18:36 IST.
 - Done: the `aurora` theme in light and dark (`tokens/themes/aurora/`), registered in the resolver, Storybook toolbar and specimen, the spring and RSC tarball checks and the docs.
-- Verified: contrast passes for 5 themes × 2 modes; `pnpm check` exit 0 with the display held awake; a hero, form and dense table with the real components at 375 and 1280 px, light and dark, with Sora loaded, no page overflow and no page error. Evidence: `docs/evidence/release-3-s73-aurora/`. The maintainer said yes to a hand-made sample before the build.
-- Not verified: the maintainer has not yet said yes to the built theme; motion by eye on real components; `prefers-contrast`; site e2e.
+- Verified: contrast passes for 5 themes × 2 modes; `pnpm check` exit 0 with the display held awake; a hero, form and dense table with the real components at 375 and 1280 px, light and dark, with Sora loaded, no page overflow and no page error. Evidence: `docs/evidence/release-3-s73-aurora/`. The maintainer said yes to a hand-made sample before the build, and to the built theme from its screenshots after the PR was opened.
+- Not verified: motion by eye on real components; `prefers-contrast`; site e2e.
 - Decisions: D-190.
 - Next: S74.
 
