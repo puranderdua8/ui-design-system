@@ -1228,6 +1228,6 @@ A `canvas` or `subtle` surface nested in an `inverse`, `brand` or `gradient` one
 
 ### D-181
 
-Eval runs (S66, spec 5.7) are compared only under the same conditions: the ones listed in `docs/evidence/release-3-s66-baseline.md` and set in `evals/run.mjs` (model `claude-sonnet-5-5`, effort `medium`, `--safe-mode`, sandboxed Bash, no web). The baseline is one run per prompt, not three (maintainer). The saved app source and counts are committed; the transcripts are not. `evals/baseline-*` is left out of ESLint and Prettier so the output stays as the run left it.
+Eval runs (S66, spec 5.7) are compared only under the same conditions: the ones listed in `docs/evidence/release-3-s66-baseline.md` and set in `evals/run.mjs` (model `claude-sonnet-5-5`, effort `medium`, `--safe-mode`, sandboxed Bash, no web). The baseline is one run per prompt, not three (maintainer). The prompts, the scripts and the counts are committed; the saved runs (`evals/baseline-*`) are git-ignored and stay on the maintainer's machine. They are also left out of ESLint and Prettier so the output stays as the run left it.
 
-**Why:** a change of model or tools moves the score more than a skill would. 36 runs cost three times the usage, and the transcripts are about 5 MB of mostly library files.
+**Why:** a change of model or tools moves the score more than a skill would. 36 runs cost three times the usage. The maintainer does not want generated files in the repository.

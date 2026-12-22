@@ -1,6 +1,6 @@
 # S66: eval baseline for `@puranderdua/ui` 1.0.1 (2026-12-18)
 
-Twelve prompts (`evals/prompts/`), one run each. The maintainer chose 12 runs instead of the 36 in spec 5.7, on Sonnet 5.5. Saved output: `evals/baseline-1.0/<prompt>/run-1/`.
+Twelve prompts (`evals/prompts/`), one run each. The maintainer chose 12 runs instead of the 36 in spec 5.7, on Sonnet 5.5. Saved output: `evals/baseline-1.0/<prompt>/run-1/`, git-ignored, so it exists only on the maintainer's machine (D-181).
 
 ## Conditions
 
@@ -47,4 +47,4 @@ Raw elements by tag: div 46, span 28, path 22, a 15, th 13, li 10, td 10, rect 1
 - One run per prompt: there is no measure of how much a prompt varies between runs.
 - 30 tool calls were denied for lack of approval, among them attempts to take screenshots with the installed Chrome and to write check scripts outside the app. No run could be asked to approve them, so these agents checked their work less than they might in a normal session.
 - Nobody looked at the pages. Quality of the result is not measured here; S86 scores the saved code with the checker.
-- The transcripts (`transcript.jsonl`, about 5 MB) are kept on the maintainer's machine only and ignored by git. The counts that need them are in each `result.json`.
+- The saved runs (source, replies, results, transcripts) are not in the repository. If the folder is lost, S86 has no code to score: a new run costs about the same and will not produce the same code.

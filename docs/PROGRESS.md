@@ -1125,6 +1125,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 - Result: 12 of 12 build; 259 raw elements (19 replaceable); 0 invented props in the finished code; 7.9M tokens, $5.84.
 - **Not done:** 36 runs (the maintainer chose 12). Pages were not looked at.
 - Checks: lint (0 errors), knip, handoff, compiler, tokens, typecheck, unit tests, build, client exports, story tests and Storybook build pass. **`test:layout` fails:** 4 WebKit `Select` tests time out, twice in a row, with `packages/` identical to `main`; cause not found. `pnpm check` therefore exits 1.
+- 2026-12-22: the saved runs were taken out of the PR at the maintainer's request and are git-ignored. CI on #114 had passed, e2e included.
 - Decisions: D-181.
 - Next: S67.
 
