@@ -1,7 +1,7 @@
 {
   "name": "@puranderdua/ui tokens",
   "version": "2025.10",
-  "description": "DTCG Resolver Module (2025.10) manifest. scripts/build-tokens.mjs resolves it: one output per theme, for each built mode. The mode modifier reserves dark; only light is built for now (D-047).",
+  "description": "DTCG Resolver Module (2025.10) manifest. scripts/build-tokens.mjs resolves it: one output per theme, holding the light values and a block per mode that has sources (D-092, D-184).",
   "sets": {
     "shared": {
       "description": "Non-themeable primitives. Breakpoints are validated only; layers are emitted once into foundations.css.",
@@ -60,11 +60,11 @@
       }
     },
     "mode": {
-      "description": "Light only for now; dark is reserved and has no sources yet.",
+      "description": "Light is the themes as written. Dark lists only the roles that change.",
       "default": "light",
       "contexts": {
         "light": [],
-        "dark": []
+        "dark": [{ "$ref": "modes/dark.json" }]
       }
     }
   },

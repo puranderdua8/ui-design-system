@@ -34,6 +34,20 @@ The build puts the defaults in two places:
 
 One limit: a role in the layer is resolved on `:root`. An older JSON map applied to a part of the page does not re-resolve it there; a map built with the role in it does.
 
+## Dark mode
+
+Every theme has a dark mode, built from its own palette. Put `data-ds-mode="dark"` on the page or on any element:
+
+```html
+<html data-ds-mode="dark"></html>
+```
+
+`tokens/modes/dark.json` lists only the roles that change and points them at other steps of the theme (D-184). A role it does not list keeps its light value, so the brand and inverse tones are dark surfaces in both modes. Each `themes/<name>.css` gets a `[data-ds-mode="dark"]` block with `color-scheme: dark`, and each `themes/<name>.json` gets `dark.vars` and `dark.refs`, to be applied over `vars`. The `vars` of the map and the light CSS are what they were before.
+
+A default primitive that only dark mode uses (`color.red.300` and `950`) is written into the dark block, not the light one. A theme may override it like any default.
+
+Not there yet: `ThemeScope` has no `mode` (an inline `vars` map beats the dark block inside it) and there is no `system` mode. Both come in S69.
+
 ## Fonts
 
 All fonts are free Google Fonts. The theme token names the family with a system fallback; the consumer loads the font. Plain `<link>` for all of them (what Storybook does, in `apps/docs/.storybook/preview-head.html`):
@@ -131,7 +145,7 @@ Every theme has a `color.accent` scale (Base steel-blue, hue 250, restrained bes
 
 ## Contrast
 
-`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme: **200 checks per theme (180 before the accent role), all pass for all four**, with no token adjustments needed. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky). Headline ratios (text 4.5:1, UI 3:1):
+`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **228 checks per theme and mode, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky). Headline ratios (text 4.5:1, UI 3:1):
 
 | Pair                                              | Base  | Corporate | Nature | Quirky |
 | ------------------------------------------------- | ----- | --------- | ------ | ------ |

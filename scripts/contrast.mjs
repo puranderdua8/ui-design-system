@@ -1,5 +1,6 @@
 // WCAG AA contrast check on resolved semantic colors (4.5:1 text, 3:1 non-text).
-// Runs once per theme on the resolved var map (`vars` in themes/<name>.json).
+// Runs once per theme and mode on the resolved var maps (`vars`, and `dark.vars`
+// over it, in themes/<name>.json).
 // Usage: node scripts/contrast.mjs [themes/<name>.json ...]
 // Default: every theme in packages/ui/src/styles/generated/themes
 // (run tokens:build first).
@@ -57,7 +58,7 @@ let skipped = 0;
 for (const [name, { surface, surfaceEnd, map }] of Object.entries(
   contexts ?? {},
 ))
-  for (const { fg, bg, min } of roles ?? []) {
+  for (const { fg, bg, or, min } of roles ?? []) {
     if (excluded.has(`${name}|${fg}`) && !bg) {
       skipped++;
       continue;
@@ -70,6 +71,8 @@ for (const [name, { surface, surfaceEnd, map }] of Object.entries(
         varName(bg ? (map[bg] ?? bg) : stop),
         minimum(min, fg),
         i === 0 ? ` in ${name}` : ` in ${name} (end)`,
+        // Checked instead when fg itself is below the minimum.
+        or && varName(map[or] ?? or),
       ]),
     );
   }
@@ -97,12 +100,21 @@ function ratio(a, b) {
 }
 
 let failed = 0;
-for (const path of themePaths) {
-  const theme = basename(path, ".json");
-  const { vars } = JSON.parse(readFileSync(path, "utf8"));
+// Each theme in light and, when its map has one, in dark: the dark map lists
+// only what the mode changes, so it is applied over the light values.
+const runs = themePaths.flatMap((path) => {
+  const name = basename(path, ".json");
+  const { vars, dark } = JSON.parse(readFileSync(path, "utf8"));
+  const light = { theme: `${name} light`, vars };
+  return dark
+    ? [light, { theme: `${name} dark`, vars: { ...vars, ...dark.vars } }]
+    : [light];
+});
+for (const { theme, vars } of runs) {
   let themeFailed = 0;
-  for (const [fg, bg, min, tone] of PAIRS) {
-    const f = vars[`--ds-${fg}`];
+  for (const [first, bg, min, tone, or] of PAIRS) {
+    let fg = first;
+    let f = vars[`--ds-${fg}`];
     const b = vars[`--ds-${bg}`];
     if (!f || !b) {
       console.error(`FAIL [${theme}] ${fg} on ${bg}${tone}: token missing`);
@@ -112,6 +124,9 @@ for (const path of themePaths) {
     let r;
     try {
       r = ratio(f, b);
+      const other = or && vars[`--ds-${or}`];
+      if (r < min && other && ratio(other, b) >= min)
+        [fg, f, r] = [or, other, ratio(other, b)];
     } catch (e) {
       console.error(`FAIL [${theme}] ${fg} on ${bg}${tone}: ${e.message}`);
       themeFailed++;

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Added:**
+
+- Dark mode in all four themes: set `data-ds-mode="dark"` on the page or an element. `themes/<name>.json` gains `dark.vars` and `dark.refs`. Light output is unchanged.
+- `contrast-pairs.json`: a role may name a second colour in `or`; the check passes if either one meets the minimum.
+
 **Fixed:**
 
 - A `canvas` or `subtle` `Section` (or `Banner`) nested inside an `inverse`, `brand` or `gradient` surface kept the outer tone's light text, links, focus ring and actions on its own light fill. It now uses the base roles. Surfaces that are not nested in a dark tone are unchanged.

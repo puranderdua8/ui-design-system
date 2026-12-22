@@ -125,7 +125,7 @@
     "strengths": { "strong": 1, "medium": 0.85 }
   },
 
-  "contextsDescription": "Surface tones (.ds-tone-* in theme.css). Each context has a surface and a map from a base role to the token that replaces it inside that tone. scripts/contrast.mjs expands every context x every role per theme: a role's fg and bg (bg defaults to the tone surface) are looked up in the map first, so a tone checks the roles a component actually sees there. scripts/check-tone-recipes.mjs fails if a recipe in theme.css re-points anything other than this map. Add a role here when a component puts a new colour role on a tone surface; add a context when a new .ds-tone-* recipe appears.",
+  "contextsDescription": "Surface tones (.ds-tone-* in theme.css). Each context has a surface and a map from a base role to the token that replaces it inside that tone. scripts/contrast.mjs expands every context x every role per theme: a role's fg and bg (bg defaults to the tone surface) are looked up in the map first, so a tone checks the roles a component actually sees there. scripts/check-tone-recipes.mjs fails if a recipe in theme.css re-points anything other than this map. A role with `or` passes when fg or that second colour meets the minimum: a field is bounded by its fill or by its outline (WCAG 1.4.11). Add a role here when a component puts a new colour role on a tone surface; add a context when a new .ds-tone-* recipe appears.",
   "contexts": {
     "canvas": { "surface": "surface.canvas", "map": {} },
     "subtle": { "surface": "surface.subtle", "map": {} },
@@ -228,7 +228,7 @@
     { "fg": "accent.border", "min": "ui" },
     { "fg": "focus.ring", "min": "ui" },
     { "fg": "border.control", "min": "ui" },
-    { "fg": "input.bg", "min": "ui" },
+    { "fg": "input.bg", "or": "input.border", "min": "ui" },
     { "fg": "feedback.danger.fg", "min": "text" },
     { "fg": "feedback.danger.border", "min": "ui" },
 

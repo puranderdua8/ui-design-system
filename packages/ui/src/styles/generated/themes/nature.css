@@ -281,3 +281,61 @@
   --ds-type-label-line-height: var(--ds-font-line-height-normal);
   --ds-type-label-letter-spacing: var(--ds-font-letter-spacing-normal);
 }
+
+[data-ds-mode="dark"] {
+  color-scheme: dark;
+  --ds-color-red-300: #ffa69b; /** Light red (OKLCH hue 27) for danger text and outlines on dark surfaces. */
+  --ds-color-red-950: #2f0a08; /** Darkest red (OKLCH hue 27) for danger fills in dark mode. */
+  --ds-text-primary: var(--ds-color-neutral-50);
+  --ds-text-muted: var(--ds-color-neutral-300);
+  --ds-text-link: var(--ds-color-brand-200);
+  --ds-text-link-hover: var(--ds-color-brand-100);
+  --ds-text-accent: var(--ds-color-accent-300);
+  --ds-surface-canvas: var(--ds-color-neutral-950);
+  --ds-surface-subtle: var(--ds-color-neutral-900);
+  --ds-surface-raised: var(--ds-color-neutral-900);
+  --ds-surface-inverse: var(--ds-color-neutral-900);
+  --ds-focus-ring: var(--ds-color-brand-300);
+  --ds-menu-highlight-bg: var(--ds-color-accent-300);
+  --ds-menu-highlight-fg: var(--ds-color-accent-900);
+  --ds-accent-border: var(--ds-color-accent-400);
+  --ds-border-default: var(--ds-color-neutral-800);
+  --ds-border-strong: var(--ds-color-neutral-600);
+  --ds-border-control: var(--ds-color-neutral-400);
+  --ds-input-bg: var(--ds-color-neutral-950);
+  --ds-input-border: var(--ds-color-neutral-300); /** Lighter than border.control: on a coloured band the dark fill does not stand out, so this outline is the field's boundary. */
+  --ds-input-border-hover: var(--ds-color-neutral-50);
+  --ds-input-placeholder: var(--ds-color-neutral-400);
+  --ds-feedback-danger-fg: var(--ds-color-red-300);
+  --ds-feedback-danger-border: var(--ds-color-red-300);
+  --ds-feedback-danger-bg: var(--ds-color-red-950);
+  --ds-action-primary-bg: var(--ds-color-brand-300);
+  --ds-action-primary-bg-hover: var(--ds-color-brand-200);
+  --ds-action-primary-bg-active: var(--ds-color-brand-100);
+  --ds-action-primary-fg: var(--ds-color-brand-900);
+  --ds-action-secondary-bg: var(--ds-color-neutral-900);
+  --ds-action-secondary-bg-hover: var(--ds-color-neutral-800);
+  --ds-action-secondary-bg-active: var(--ds-color-neutral-700);
+  --ds-action-secondary-fg: var(--ds-color-brand-100);
+  --ds-action-secondary-border: var(--ds-color-brand-400);
+  --ds-disabled-bg: var(--ds-color-neutral-800);
+  --ds-disabled-fg: var(--ds-color-neutral-500);
+  --ds-disabled-border: var(--ds-color-neutral-700);
+  --ds-on-raised-text-primary: var(--ds-color-neutral-50);
+  --ds-on-raised-text-muted: var(--ds-color-neutral-300);
+  --ds-on-raised-link: var(--ds-color-brand-200);
+  --ds-on-raised-link-hover: var(--ds-color-brand-100);
+  --ds-on-raised-text-accent: var(--ds-color-accent-300);
+  --ds-on-raised-accent-border: var(--ds-color-accent-400);
+  --ds-on-raised-focus-ring: var(--ds-color-brand-300);
+  --ds-on-raised-border-control: var(--ds-color-neutral-300); /** Also the outline of a toggle or radio card on a coloured band (.ds-field-roles), hence as light as input.border. */
+  --ds-on-raised-action-primary-bg: var(--ds-color-brand-300);
+  --ds-on-raised-action-primary-bg-hover: var(--ds-color-brand-200);
+  --ds-on-raised-action-primary-bg-active: var(--ds-color-brand-100);
+  --ds-on-raised-action-primary-fg: var(--ds-color-brand-900);
+  --ds-on-raised-action-secondary-bg: var(--ds-color-neutral-900);
+  --ds-on-raised-action-secondary-bg-hover: var(--ds-color-neutral-800);
+  --ds-on-raised-action-secondary-bg-active: var(--ds-color-neutral-700);
+  --ds-on-raised-action-secondary-fg: var(--ds-color-brand-100);
+  --ds-on-raised-action-secondary-border: var(--ds-color-brand-400);
+}

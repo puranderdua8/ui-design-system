@@ -172,8 +172,11 @@ describe("round trip through the repo scripts", () => {
       // The script's verdict matches the playground's own contrast report.
       const report = evaluateContrast(resolved.vars, contrastSpec);
       const contrast = run("contrast.mjs", join(out, "themes/custom.json"));
-      expect(contrast.output).toContain("[custom]");
-      expect(contrast.ok).toBe(report.failing === 0);
+      // The playground checks light only; the script also checks dark.
+      expect(contrast.output).toContain("[custom light]");
+      expect(/^FAIL \[custom light\]/m.test(contrast.output)).toBe(
+        report.failing > 0,
+      );
     },
     60_000,
   );
@@ -204,8 +207,10 @@ describe("round trip through the repo scripts", () => {
     const dir = scratch("css", files);
     const out = join(tmp, "css-out");
     await build(dir, out);
+    // The export is light only; the build adds the dark block after it.
     const decls = (css: string) =>
       css
+        .split('[data-ds-mode="dark"]')[0]
         .split("\n")
         .filter((line) => /^\s+--ds-/.test(line))
         // The build appends each semantic token's description as a comment.
