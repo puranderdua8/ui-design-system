@@ -136,6 +136,28 @@ page</body></html>`,
   });
 });
 
+// 1.0.x: no stylesheet matched `data-ds-theme`, so an app's own `:root` rule
+// reached everything inside a ThemeScope and its portals.
+test("a ThemeScope keeps the app's :root overrides", async ({ page }) => {
+  await page.goto("/?case=scope-inherits");
+  await page.addStyleTag({
+    content: `:root {
+      --ds-action-primary-bg: rgb(1, 2, 3);
+      --ds-surface-raised: rgb(4, 5, 6);
+    }`,
+  });
+  const button = page.getByTestId("scoped");
+  // The resting colour: a pointer over the button shows the theme's hover fill.
+  await page.mouse.move(600, 500);
+  await expect(button).toHaveCSS("background-color", "rgb(1, 2, 3)");
+  await expect(button).toHaveCSS("border-top-left-radius", "3px");
+  await page.getByRole("combobox").press("Enter");
+  await expect(page.locator('[data-slot="select-content"]')).toHaveCSS(
+    "background-color",
+    "rgb(4, 5, 6)",
+  );
+});
+
 test.describe("an open Select keeps the mode of its scope", () => {
   for (const [name, mode] of [
     ["mode-dark", "dark"],

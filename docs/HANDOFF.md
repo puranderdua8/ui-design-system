@@ -1,16 +1,17 @@
 # Handoff
 
-Updated: S73b, commit 17e6d69
+Updated: S74, commit 17e6d69
 
 ## Now
 
-S73b fixed the five findings of the M24 review (`docs/audits/2026-12-22-m24-review.md`). The
-`input.*` roles now follow the `on-raised` roles, so 1.0.x role overrides reach fields (D-191).
+`@puranderdua/ui` 1.1.0 is prepared on PR #126 and every Definition of Done check passes (D-191 to D-193).
 
 ## Next
 
-S74: ui 1.1.0 release prep. Read the "S74" section of docs/PLAN.md and the Definition of Done.
-Its notes should say that fields follow `on-raised.*` unless `input.*` is overridden.
+1. The maintainer merges #126, tags `v1.1.0` on the merge commit, pushes it and approves `npm-publish`.
+2. The maintainer runs the site e2e workflow to close M24 (D-182).
+3. A site session pins 1.1.0: update the Builder (44 unit tests, `scopedRoles`/`on`/`or`) and offer Aurora.
+4. Then S75 (trial and gate G1). Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
@@ -18,13 +19,11 @@ Its notes should say that fields follow `on-raised.*` unless `input.*` is overri
 - The D-043 hook rejects `cat`, `sed`, `tail`, `echo >`, `>` redirects and `node -e` with `fs`.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
-- A theme may override a new default; the site's folder-equality test skips those names.
 - `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
 - After a planted fault in `build-tokens.mjs`, run `pnpm tokens:build`: the CSS stays broken.
 - WebKit mouse tests fail with the display off: run `caffeinate -d -u -i pnpm check`.
 - Borders transition: emulate reduced motion before comparing colours in a browser test.
-- Firefox applies an emulated `contrast` only after a page load.
-- `playground:check` reads any `"…ds-…"` string literal in a component as a class name.
+- A theme stylesheet must not apply to a `ThemeScope`: it beats the app's `:root` rules (D-193).
 
 ## Open
 
@@ -36,5 +35,4 @@ Its notes should say that fields follow `on-raised.*` unless `input.*` is overri
 
 ## Proof
 
-- `pnpm check`: exit 0 on the branch, display held awake.
-- Contrast: 357 pairs pass for each of 5 themes × 2 modes.
+- `docs/evidence/release-3-s74-release-prep.md`: check, rsc, clean install, e2e, audit, diff with 1.0.1.

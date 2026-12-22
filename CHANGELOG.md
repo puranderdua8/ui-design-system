@@ -2,12 +2,22 @@
 
 ## Unreleased
 
+## 1.1.0 — 2026-12-22
+
+The foundations release: dark mode, density, more sizes, new colour and motion tokens and a fifth theme. It only adds to the public API; a light page looks as it did in 1.0.1.
+
+**Migration:** nothing is required. A custom theme made for 1.0.x keeps working without edits: every new token has a default, in the built theme files and in `foundations.css`. See [Upgrading a custom theme to 1.1.0](docs/themes.md#upgrading-a-custom-theme-to-110).
+
+**Deprecated:**
+
+- The `.ds-field-roles` and `.ds-field-primary` classes of 1.0.1. The components use the `input.*` roles instead. The classes still work and are removed in 2.0.0.
+
 **Added:**
 
 - A fifth theme, **Aurora** (`themes/aurora.css` and `.json`), in light and dark, with its own springs, tempo and corners. Fonts: Sora and Manrope.
 - Dark mode in all four themes: set `data-ds-mode="dark"` on the page or an element. `themes/<name>.json` gains `dark.vars` and `dark.refs`. A light page looks as before.
 - `data-ds-theme` and `data-ds-mode` (`light`, `dark`, `system`) work on any element, without React, nested in any order. `themes/<name>.css` now matches `[data-ds-theme="<name>"]`.
-- `ThemeScope` takes `mode` and `darkVars`, and `ScopedPortal` carries the mode. `ThemeMode` type.
+- `ThemeScope` takes `mode` and `darkVars`, and `ScopedPortal` carries the mode. `ThemeMode` type. As in 1.0.x, a scope applies only its own `vars`: the theme stylesheets leave it alone, so what the `vars` leave out, your `:root` rules included, is inherited.
 - A script, to copy from `docs/themes.md`, that applies a stored mode before first paint.
 - Colour roles, in light and dark: tonal and danger actions, soft accent, success, warning, information, a muted surface, six chart colours (kept apart for the three common colour-vision deficiencies) and `input.fg`, `input.fg-muted`, `input.accent`, `input.accent-fg`. All have defaults, so an older theme gets them.
 - `.ds-state-layer`: one hover, focus, press and drag layer for a filled control, from the `state.layer.*` tokens.
@@ -21,9 +31,9 @@
 
 **Changed:**
 
-- Fields (`Input`, `Select`, `RadioGroupItem`, `RadioCard`, `ToggleGroup`) take their text and selection colours from the `input.*` roles. Inside a dark surface their outline now follows the tone.
-- The `.ds-field-roles` and `.ds-field-primary` classes of 1.0.1, used inside the components, are gone.
-- `contrast-pairs.json`: a role may list the contexts it is checked in (`on`), and `distinct` names colours that must stay apart.
+- Fields (`Input`, `Select`, `RadioGroupItem`, `RadioCard`, `ToggleGroup`) take their text and selection colours from the `input.*` roles. These follow the `on-raised.*` roles that 1.0.x fields read, so an app that re-colours those keeps its fields unless it sets `--ds-input-*`. An override of an `on-raised` role on an element with neither `data-ds-theme` nor `data-ds-mode` no longer reaches fields there. Inside a dark surface their outline now follows the tone.
+- A plain element with `data-ds-theme` declares that theme again, so a `:root` rule of yours does not reach inside it: write it for `:root, [data-ds-theme]`.
+- `contrast-pairs.json`: roles checked on some tones only are listed in a new `scopedRoles` key, each with its contexts in `on`, and `distinct` names colours that must stay apart. `roles` keeps its 1.0 meaning.
 - Each `themes/<name>.css` is about 0.8 KB larger gzipped (4.9 to 5.7 KB for Base), for the mode switch.
 - In `themes/<name>.css`, `[data-ds-mode="light"]` now sets only the mode. It no longer repeats the whole theme on that element, so it keeps the theme around it. The `:root` values have no specificity, so your own `:root` rule wins even if it comes before the import.
 - `contrast-pairs.json`: a role may name a second colour in `or`; the check passes if either one meets the minimum.

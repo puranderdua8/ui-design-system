@@ -222,6 +222,13 @@ const flags = (mode, indent = "  ") =>
     .map((line) => indent + line)
     .join("\n");
 
+// A `ThemeScope` marks its element with `data-ds-scope` and carries its values
+// inline, so a theme file declares none on it: what its `vars` leave out is
+// inherited, the app's own `:root` rules included (D-193). `:where` keeps the
+// specificity of a plain `[data-ds-theme]`.
+const themeElement = (name) =>
+  `[data-ds-theme="${name}"]:where(:not([data-ds-scope]))`;
+
 // The root selectors have no specificity, so that with several themes loaded an
 // attribute on <html> still beats another file's root values.
 const modeRules = ({ theme, roles, followers, values }) => `
@@ -245,20 +252,25 @@ ${flags("dark", "    ")}
 }
 
 :where(:root),
-[data-ds-theme="${theme}"] {
+${themeElement(theme)} {
 ${values}
 }
 
 :where(:root),
-[data-ds-theme],
+[data-ds-theme]:where(:not([data-ds-scope="light"])),
 [data-ds-mode] {
 ${roles
   .map(
     (role) =>
       `  --ds-${role}: var(--_ds-is-light, var(--_ds-light-${role})) var(--_ds-is-dark, var(--_ds-dark-${role}));`,
   )
-  .concat(followers)
   .join("\n")}
+}
+
+:where(:root),
+[data-ds-theme],
+[data-ds-mode] {
+${followers.join("\n")}
 }
 `;
 
@@ -372,7 +384,7 @@ export async function buildTokens(
               options: {
                 outputReferences: true,
                 // The page, or any element given this theme (D-092).
-                selector: `:where(:root),\n[data-ds-theme="${name}"]`,
+                selector: `:where(:root),\n${themeElement(name)}`,
               },
             },
             {

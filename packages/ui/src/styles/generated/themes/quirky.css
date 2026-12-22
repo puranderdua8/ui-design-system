@@ -3,7 +3,7 @@
  */
 
 :where(:root),
-[data-ds-theme="quirky"] {
+[data-ds-theme="quirky"]:where(:not([data-ds-scope])) {
   --ds-color-green-50: #ecf9ee; /** Success scale (OKLCH hue 150). */
   --ds-color-green-600: #2d8949;
   --ds-color-green-700: #206b38;
@@ -410,7 +410,7 @@
 }
 
 :where(:root),
-[data-ds-theme="quirky"] {
+[data-ds-theme="quirky"]:where(:not([data-ds-scope])) {
   --_ds-light-accent-bg: var(--ds-color-accent-100);
   --_ds-light-accent-fg: var(--ds-color-accent-800);
   --_ds-light-accent-border: var(--ds-color-accent-600);
@@ -576,7 +576,7 @@
 }
 
 :where(:root),
-[data-ds-theme],
+[data-ds-theme]:where(:not([data-ds-scope="light"])),
 [data-ds-mode] {
   --ds-accent-bg: var(--_ds-is-light, var(--_ds-light-accent-bg)) var(--_ds-is-dark, var(--_ds-dark-accent-bg));
   --ds-accent-fg: var(--_ds-is-light, var(--_ds-light-accent-fg)) var(--_ds-is-dark, var(--_ds-dark-accent-fg));
@@ -652,6 +652,11 @@
   --ds-on-raised-action-secondary-bg-active: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-bg-active)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-bg-active));
   --ds-on-raised-action-secondary-fg: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-fg)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-fg));
   --ds-on-raised-action-secondary-border: var(--_ds-is-light, var(--_ds-light-on-raised-action-secondary-border)) var(--_ds-is-dark, var(--_ds-dark-on-raised-action-secondary-border));
+}
+
+:where(:root),
+[data-ds-theme],
+[data-ds-mode] {
   --ds-input-fg: var(--ds-on-raised-text-primary);
   --ds-input-fg-muted: var(--ds-on-raised-text-muted);
   --ds-input-accent: var(--ds-on-raised-action-primary-bg);

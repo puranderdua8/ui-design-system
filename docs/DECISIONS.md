@@ -197,6 +197,8 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-189 Density is one scale applied in the bridge; more contrast uses `!important`
 - D-190 The flagship theme is Aurora, built from tokens alone
 - D-191 A default role may follow an existing role; the `input.*` marks and text do
+- D-192 The 1.0.1 field classes stay, deprecated, until 2.0.0
+- D-193 Theme stylesheets leave a `ThemeScope` alone; partial contrast roles are `scopedRoles`
 
 ### D-001
 
@@ -1301,3 +1303,15 @@ The flagship theme (spec 3.7) is **Aurora**: it must feel like a lit night sky a
 A role in `tokens/defaults/` may alias an existing semantic role, one step. `input.fg`, `input.fg-muted`, `input.accent` and `input.accent-fg` now follow `on-raised.text-primary`, `on-raised.text-muted` and `on-raised.action.primary.bg`/`.fg`; the values are what they were. The build declares such a role again on every element with `data-ds-theme` or `data-ds-mode`, and `dark.json` does not list it. Roles in `semantic/` still alias primitives only. This amends D-187.
 
 **Why:** 1.0.x fields read the `on-raised` roles, so an app that re-coloured them got near-black text on a dark field after upgrading (M24-01). `versioning.md` already allows a default alias to a primitive or a token. The cost: an override of an `on-raised` role on an element with neither attribute no longer reaches fields there.
+
+### D-192
+
+`.ds-field-roles` and `.ds-field-primary` stay in `foundations.css` until 2.0.0, deprecated, although no component uses them after D-187.
+
+**Why:** they shipped in 1.0.1, and every `ds-*` class there is public (`docs/versioning.md`), so removing them in 1.1.0 would break a minor. A CSS class cannot warn at run time; the CHANGELOG names the replacement.
+
+### D-193
+
+Theme stylesheets do not apply to a `ThemeScope` or its portals: they mark themselves with the private `data-ds-scope` (`light`, or `dual` with `darkVars`), and a theme's values are declared for `[data-ds-theme="<name>"]` without that mark. A `dual` scope still takes the mode switch, and every themed element still declares the follower roles of D-191. Roles that `contrast-pairs.json` checks on some contexts only live in `scopedRoles`.
+
+**Why:** 1.0.x had no rule for `data-ds-theme`, so a scope inherited what its `vars` left out. Matching the attribute made the imported theme beat the app's `:root` overrides after an upgrade. A 1.0.x reader of the contrast file ignores `on`, so it checked new roles on tones that never draw them.

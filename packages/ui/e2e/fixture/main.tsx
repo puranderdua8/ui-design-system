@@ -338,6 +338,14 @@ const cases: Record<string, ReactNode> = {
     </>
   ),
   environments: <Gallery />,
+  // A ThemeScope applies its own `vars` and nothing else, so whatever the app
+  // set on `:root` still reaches what the vars leave out.
+  "scope-inherits": (
+    <ThemeScope theme="base" vars={{ "--ds-radius-control": "3px" }}>
+      <Button data-testid="scoped">Scoped</Button>
+      <Picker />
+    </ThemeScope>
+  ),
   "mode-dark": (
     <ThemeScope {...scope} mode="dark">
       <Picker />

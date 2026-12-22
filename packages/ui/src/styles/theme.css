@@ -485,6 +485,21 @@
     min-width: min(100%, calc(var(--ds-layout-item-min-md) * 2));
   }
 
+  /* Deprecated in 1.1.0, to be removed in 2.0.0. The 1.0.1 field fix (B06);
+     components use the input.* roles now (D-187). Kept because every `ds-*`
+     class in this file is public (docs/versioning.md). */
+  .ds-field-roles {
+    --ds-text-primary: var(--ds-on-raised-text-primary);
+    --ds-text-muted: var(--ds-on-raised-text-muted);
+    --ds-border-control: var(--ds-on-raised-border-control);
+  }
+  .ds-field-primary {
+    --ds-action-primary-bg: var(--ds-on-raised-action-primary-bg);
+    --ds-action-primary-bg-hover: var(--ds-on-raised-action-primary-bg-hover);
+    --ds-action-primary-bg-active: var(--ds-on-raised-action-primary-bg-active);
+    --ds-action-primary-fg: var(--ds-on-raised-action-primary-fg);
+  }
+
   /* Surface tones. A tone sets its surface and re-points the role vars that
      components read (text, link, focus ring, actions, control border), so
      everything inside follows the surface (D-074). Only the dark tones

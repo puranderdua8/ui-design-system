@@ -4,6 +4,15 @@ Five themes ship with `@puranderdua/ui`: **Base** (the default grey and Inter), 
 
 > Status: **all five themes are final.** Aurora (S73) ships in 1.1.0. The other four (S30, S31) ship in 0.7.0. The maintainer reviewed Corporate, Nature and Quirky in Storybook on 2026-11-13 with no adjustments; every story passes axe under each theme.
 
+## Upgrading a custom theme to 1.1.0
+
+Nothing is required. A theme made for 1.0.x keeps working, both ways it can exist:
+
+- **A theme folder built from this repo.** It does not list the new keys, and the build takes them from `tokens/defaults/`.
+- **A CSS or JSON file generated before 1.1.0.** It has no value for the new variables, so the defaults in `foundations.css` apply.
+
+It has no dark mode until it is rebuilt with 1.1.0: until then `data-ds-mode="dark"` leaves its colours light. To give it its own look in the new places, override any [default](#token-defaults), for example `spring.*` for motion or `radius.feature` for corners.
+
 ## Using a theme
 
 Import `foundations.css` plus **one** theme file, and load the theme's fonts (the package ships no font files):
@@ -38,6 +47,8 @@ To switch at run time, apply the resolved var map from `@puranderdua/ui/themes/<
 | `data-ds-density` | `compact`, `comfortable`, `spacious`          | the density around it   |
 
 With several theme files imported and no `data-ds-theme` on `<html>`, the page takes the last one.
+
+A plain element with `data-ds-theme` declares the whole theme again, so a rule of yours on `:root` (a brand colour, a `next/font` family) does not reach inside it. Write such a rule for `:root, [data-ds-theme]`, after the theme import. A `ThemeScope` is different: it applies its own `vars` and nothing else, and what they leave out is inherited. So a `ThemeScope` without the full map does not switch theme.
 
 The attributes set variables. Paint the element with them (`background`, `color`, `font-family`), as a `Section` tone or your own CSS does. Do not put them on an element that has a `.ds-tone-*` class: the theme file would replace the roles the tone re-points. Put them on a wrapper.
 
@@ -297,7 +308,7 @@ Every theme has a `color.accent` scale (Base steel-blue, hue 250, restrained bes
 
 ## Contrast
 
-`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **357 pairs per theme and mode, plus the scrim and chart-colour checks, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 (Base / Corporate / Nature / Quirky); Aurora 7.46 and 5.58. Headline ratios (text 4.5:1, UI 3:1):
+`pnpm tokens:check` runs the full matrix (every tone × role, from `tokens/contrast-pairs.json`) for each theme in light and dark: **357 pairs per theme and mode, plus the scrim and chart-colour checks, all pass.** A field on a tone passes by its fill or by its outline (D-185). The ratios below are light mode. Accent: `text.accent` on canvas 8.49 / 8.16 / 8.71 / 9.05 / 7.46 and `accent.border` on canvas 6.00 / 5.75 / 6.19 / 6.47 / 5.58 (Base / Corporate / Nature / Quirky / Aurora). Headline ratios (text 4.5:1, UI 3:1):
 
 | Pair                                              | Base  | Corporate | Nature | Quirky | Aurora |
 | ------------------------------------------------- | ----- | --------- | ------ | ------ | ------ |
@@ -309,4 +320,4 @@ Every theme has a `color.accent` scale (Base steel-blue, hue 250, restrained bes
 | border.control on subtle (3:1)                    | 4.14  | 3.92      | 3.94   | 3.93   | 3.69   |
 | feedback.danger.fg on canvas                      | 7.42  | 8.83      | 8.67   | 8.84   | 7.47   |
 
-Storybook runs axe on the **Theme specimen** story once per theme (`Foundations/Theme specimen`: all five), so the story test run covers them. To run every story under one theme: `VITE_DS_THEME=nature pnpm --filter docs exec vitest run` (unset means Base). S30 ran all 111 story tests under Corporate and Nature, 0 axe violations; S31 does Quirky.
+Storybook runs axe on the **Theme specimen** story once per theme (`Foundations/Theme specimen`: Base, Corporate, Nature, Quirky, Aurora), so the story test run covers all five. To run every story under one theme: `VITE_DS_THEME=nature pnpm --filter docs exec vitest run` (unset means Base). S30 ran all 111 story tests under Corporate and Nature, 0 axe violations; S31 does Quirky.
