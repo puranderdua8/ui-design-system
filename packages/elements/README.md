@@ -4,8 +4,19 @@ Web components (`ds-*`) built with [Lit](https://lit.dev), for plain HTML and an
 
 | Element      | Use it for                                    |
 | ------------ | --------------------------------------------- |
+| `ds-badge`   | A status or category in a word or two         |
 | `ds-button`  | An action: wraps your own `<button>` or `<a>` |
+| `ds-stack`   | A column with an even gap                     |
+| `ds-text`    | A type role, around your own tag              |
 | `ds-tooltip` | A short hint for a control                    |
+
+`ds-badge`, `ds-stack` and `ds-text` need only `styles.css`, not the script. A heading stays yours; `ds-text` wraps it:
+
+```html
+<ds-text variant="h2"><h2>Orders</h2></ds-text>
+```
+
+The attributes of every tag are typed in `@puranderdua/elements/attributes.js` (`DsElementAttributes`, types only).
 
 Load a theme from `@puranderdua/tokens` and `@puranderdua/elements/styles.css`, then the elements:
 

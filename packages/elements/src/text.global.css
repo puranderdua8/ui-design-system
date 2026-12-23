@@ -1,0 +1,87 @@
+/* Values match today's React Text and Heading. A variant only picks its
+   `--_*` values; `--_*` names are private. */
+@layer ds.components {
+  ds-text {
+    --_family: var(--ds-type-body-font-family);
+    --_size: var(--ds-type-body-font-size);
+    --_line: var(--ds-type-body-line-height);
+    --_weight: var(--ds-type-body-font-weight);
+    --_tracking: var(--ds-type-body-letter-spacing);
+    display: block;
+    color: var(--ds-text-primary);
+    font-family: var(--_family);
+    font-size: var(--_size);
+    line-height: var(--_line);
+    font-weight: var(--_weight);
+    letter-spacing: var(--_tracking);
+  }
+
+  ds-text[variant="lead"] {
+    --_family: var(--ds-type-lead-font-family);
+    --_size: var(--ds-type-lead-font-size);
+    --_line: var(--ds-type-lead-line-height);
+    --_weight: var(--ds-type-lead-font-weight);
+    --_tracking: var(--ds-type-lead-letter-spacing);
+  }
+
+  ds-text[variant="caption"] {
+    --_family: var(--ds-type-caption-font-family);
+    --_size: var(--ds-type-caption-font-size);
+    --_line: var(--ds-type-caption-line-height);
+    --_weight: var(--ds-type-caption-font-weight);
+    --_tracking: var(--ds-type-caption-letter-spacing);
+    color: var(--ds-text-muted);
+  }
+
+  ds-text[variant="label"] {
+    --_family: var(--ds-type-label-font-family);
+    --_size: var(--ds-type-label-font-size);
+    --_line: var(--ds-type-label-line-height);
+    --_weight: var(--ds-type-label-font-weight);
+    --_tracking: var(--ds-type-label-letter-spacing);
+  }
+
+  ds-text[variant="display"] {
+    --_family: var(--ds-type-display-font-family);
+    --_size: var(--ds-type-display-font-size);
+    --_line: var(--ds-type-display-line-height);
+    --_weight: var(--ds-type-display-font-weight);
+    --_tracking: var(--ds-type-display-letter-spacing);
+  }
+
+  ds-text[variant="h1"] {
+    --_family: var(--ds-type-h1-font-family);
+    --_size: var(--ds-type-h1-font-size);
+    --_line: var(--ds-type-h1-line-height);
+    --_weight: var(--ds-type-h1-font-weight);
+    --_tracking: var(--ds-type-h1-letter-spacing);
+  }
+
+  ds-text[variant="h2"] {
+    --_family: var(--ds-type-h2-font-family);
+    --_size: var(--ds-type-h2-font-size);
+    --_line: var(--ds-type-h2-line-height);
+    --_weight: var(--ds-type-h2-font-weight);
+    --_tracking: var(--ds-type-h2-letter-spacing);
+  }
+
+  ds-text[variant="h3"] {
+    --_family: var(--ds-type-h3-font-family);
+    --_size: var(--ds-type-h3-font-size);
+    --_line: var(--ds-type-h3-line-height);
+    --_weight: var(--ds-type-h3-font-weight);
+    --_tracking: var(--ds-type-h3-letter-spacing);
+  }
+
+  /* The real element inside keeps its meaning and takes the look. */
+  ds-text > :where(h1, h2, h3, h4, h5, h6, p, label) {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+  }
+
+  ds-text[hidden] {
+    display: none;
+  }
+}

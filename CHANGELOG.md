@@ -6,6 +6,7 @@ Three packages (D-170), none published yet.
 
 - New `@puranderdua/tokens` 0.1.0: the theme CSS and JSON files, `layers.css`, `defaults.css` and `contrast-pairs.json`.
 - New `@puranderdua/elements` 0.1.0: `ds-button` and a first `ds-tooltip`, `styles.css` and `custom-elements.json`.
+- `elements` also has `ds-stack`, `ds-text` and `ds-badge`, styled by `styles.css` alone, and the attribute types of every tag in `@puranderdua/elements/attributes.js`.
 - `@puranderdua/ui` now depends on `@puranderdua/tokens` and copies its files. Its `exports` paths and published files are unchanged.
 
 ## 1.1.0 — 2026-12-22
