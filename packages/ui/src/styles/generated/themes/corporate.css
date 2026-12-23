@@ -151,8 +151,6 @@
   --ds-font-line-height-relaxed: 1.6; /** Unitless; lead text. */
   --ds-font-letter-spacing-tight: -0.01em;
   --ds-font-letter-spacing-normal: 0em;
-  --ds-elevation-raised: 0px 1px 2px 0px #070b1126; /** Shadow of raised surfaces such as cards. */
-  --ds-elevation-overlay: 0px 4px 10px -1px #070b1133; /** Shadow of floating layers: menus, popovers, dialogs. */
   --ds-accent-bg: var(--ds-color-accent-100); /** Soft accent fill: a tinted chip or highlighted block; content on it uses accent.fg. */
   --ds-accent-fg: var(--ds-color-accent-800); /** Text and icons on accent.bg; 4.5:1. */
   --ds-accent-border: var(--ds-color-accent-600); /** Accent marker: selected-tab bar, highlight edge, accent underline. Meets 3:1 against the canvas and subtle and raised surfaces. */
@@ -226,51 +224,6 @@
   --ds-control-md-height: var(--ds-size-control-md); /** Medium control height. */
   --ds-control-md-padding-x: var(--ds-space-4); /** Medium control horizontal padding. */
   --ds-control-md-font-size: var(--ds-font-size-base); /** Medium control label size. */
-  --ds-type-hero-font-family: var(--ds-font-family-heading);
-  --ds-type-hero-font-size: var(--ds-font-size-hero-min);
-  --ds-type-hero-font-weight: var(--ds-font-weight-bold);
-  --ds-type-hero-line-height: var(--ds-font-line-height-tight);
-  --ds-type-hero-letter-spacing: var(--ds-font-letter-spacing-tight);
-  --ds-type-display-font-family: var(--ds-font-family-heading);
-  --ds-type-display-font-size: var(--ds-font-size-3xl);
-  --ds-type-display-font-weight: var(--ds-font-weight-bold);
-  --ds-type-display-line-height: var(--ds-font-line-height-tight);
-  --ds-type-display-letter-spacing: var(--ds-font-letter-spacing-tight);
-  --ds-type-h1-font-family: var(--ds-font-family-heading);
-  --ds-type-h1-font-size: var(--ds-font-size-2xl);
-  --ds-type-h1-font-weight: var(--ds-font-weight-bold);
-  --ds-type-h1-line-height: var(--ds-font-line-height-tight);
-  --ds-type-h1-letter-spacing: var(--ds-font-letter-spacing-tight);
-  --ds-type-h2-font-family: var(--ds-font-family-heading);
-  --ds-type-h2-font-size: var(--ds-font-size-xl);
-  --ds-type-h2-font-weight: var(--ds-font-weight-semibold);
-  --ds-type-h2-line-height: var(--ds-font-line-height-tight);
-  --ds-type-h2-letter-spacing: var(--ds-font-letter-spacing-tight);
-  --ds-type-h3-font-family: var(--ds-font-family-heading);
-  --ds-type-h3-font-size: var(--ds-font-size-lg);
-  --ds-type-h3-font-weight: var(--ds-font-weight-semibold);
-  --ds-type-h3-line-height: var(--ds-font-line-height-tight);
-  --ds-type-h3-letter-spacing: var(--ds-font-letter-spacing-normal);
-  --ds-type-body-font-family: var(--ds-font-family-body);
-  --ds-type-body-font-size: var(--ds-font-size-base);
-  --ds-type-body-font-weight: var(--ds-font-weight-regular);
-  --ds-type-body-line-height: var(--ds-font-line-height-normal);
-  --ds-type-body-letter-spacing: var(--ds-font-letter-spacing-normal);
-  --ds-type-lead-font-family: var(--ds-font-family-body);
-  --ds-type-lead-font-size: var(--ds-font-size-lg);
-  --ds-type-lead-font-weight: var(--ds-font-weight-regular);
-  --ds-type-lead-line-height: var(--ds-font-line-height-relaxed);
-  --ds-type-lead-letter-spacing: var(--ds-font-letter-spacing-normal);
-  --ds-type-caption-font-family: var(--ds-font-family-body);
-  --ds-type-caption-font-size: var(--ds-font-size-xs);
-  --ds-type-caption-font-weight: var(--ds-font-weight-regular);
-  --ds-type-caption-line-height: var(--ds-font-line-height-normal);
-  --ds-type-caption-letter-spacing: var(--ds-font-letter-spacing-normal);
-  --ds-type-label-font-family: var(--ds-font-family-body);
-  --ds-type-label-font-size: var(--ds-font-size-sm);
-  --ds-type-label-font-weight: var(--ds-font-weight-medium);
-  --ds-type-label-line-height: var(--ds-font-line-height-normal);
-  --ds-type-label-letter-spacing: var(--ds-font-letter-spacing-normal);
   --ds-hero-max-size: var(--ds-font-size-hero-max); /** Largest size of the hero type role. */
   --ds-radius-detail: var(--ds-radius-xs); /** Corners of small details inside a control: tags, swatches, keys. */
   --ds-radius-overlay: var(--ds-radius-xl); /** Corners of large floating surfaces: dialogs, sheets. */
@@ -305,6 +258,8 @@
   --ds-disabled-bg: var(--ds-color-neutral-100); /** Disabled control fill. */
   --ds-disabled-fg: var(--ds-color-neutral-500); /** Disabled control text (exempt from contrast requirements). */
   --ds-disabled-border: var(--ds-color-neutral-200); /** Disabled control outline. */
+  --ds-elevation-raised: 0px 1px 2px 0px #070b1126; /** Shadow of raised surfaces such as cards. */
+  --ds-elevation-overlay: 0px 4px 10px -1px #070b1133; /** Shadow of floating layers: menus, popovers, dialogs. */
   --ds-layout-gap-xs: var(--ds-space-2); /** Tightest gap between related items. */
   --ds-layout-gap-sm: var(--ds-space-3); /** Small gap. */
   --ds-layout-gap-md: var(--ds-space-4); /** Default gap. */
@@ -376,6 +331,51 @@
   --ds-on-brand-action-secondary-bg-active: var(--ds-color-brand-800); /** Secondary action fill when pressed inside a .ds-tone-brand scope. */
   --ds-on-brand-action-secondary-fg: var(--ds-color-white); /** Text and icons on the secondary action fill inside a .ds-tone-brand scope. */
   --ds-on-brand-action-secondary-border: var(--ds-color-brand-200); /** Secondary action outline inside a .ds-tone-brand scope; 3:1 against its fills and the surface. */
+  --ds-type-hero-font-family: var(--ds-font-family-heading);
+  --ds-type-hero-font-size: var(--ds-font-size-hero-min);
+  --ds-type-hero-font-weight: var(--ds-font-weight-bold);
+  --ds-type-hero-line-height: var(--ds-font-line-height-tight);
+  --ds-type-hero-letter-spacing: var(--ds-font-letter-spacing-tight);
+  --ds-type-display-font-family: var(--ds-font-family-heading);
+  --ds-type-display-font-size: var(--ds-font-size-3xl);
+  --ds-type-display-font-weight: var(--ds-font-weight-bold);
+  --ds-type-display-line-height: var(--ds-font-line-height-tight);
+  --ds-type-display-letter-spacing: var(--ds-font-letter-spacing-tight);
+  --ds-type-h1-font-family: var(--ds-font-family-heading);
+  --ds-type-h1-font-size: var(--ds-font-size-2xl);
+  --ds-type-h1-font-weight: var(--ds-font-weight-bold);
+  --ds-type-h1-line-height: var(--ds-font-line-height-tight);
+  --ds-type-h1-letter-spacing: var(--ds-font-letter-spacing-tight);
+  --ds-type-h2-font-family: var(--ds-font-family-heading);
+  --ds-type-h2-font-size: var(--ds-font-size-xl);
+  --ds-type-h2-font-weight: var(--ds-font-weight-semibold);
+  --ds-type-h2-line-height: var(--ds-font-line-height-tight);
+  --ds-type-h2-letter-spacing: var(--ds-font-letter-spacing-tight);
+  --ds-type-h3-font-family: var(--ds-font-family-heading);
+  --ds-type-h3-font-size: var(--ds-font-size-lg);
+  --ds-type-h3-font-weight: var(--ds-font-weight-semibold);
+  --ds-type-h3-line-height: var(--ds-font-line-height-tight);
+  --ds-type-h3-letter-spacing: var(--ds-font-letter-spacing-normal);
+  --ds-type-body-font-family: var(--ds-font-family-body);
+  --ds-type-body-font-size: var(--ds-font-size-base);
+  --ds-type-body-font-weight: var(--ds-font-weight-regular);
+  --ds-type-body-line-height: var(--ds-font-line-height-normal);
+  --ds-type-body-letter-spacing: var(--ds-font-letter-spacing-normal);
+  --ds-type-lead-font-family: var(--ds-font-family-body);
+  --ds-type-lead-font-size: var(--ds-font-size-lg);
+  --ds-type-lead-font-weight: var(--ds-font-weight-regular);
+  --ds-type-lead-line-height: var(--ds-font-line-height-relaxed);
+  --ds-type-lead-letter-spacing: var(--ds-font-letter-spacing-normal);
+  --ds-type-caption-font-family: var(--ds-font-family-body);
+  --ds-type-caption-font-size: var(--ds-font-size-xs);
+  --ds-type-caption-font-weight: var(--ds-font-weight-regular);
+  --ds-type-caption-line-height: var(--ds-font-line-height-normal);
+  --ds-type-caption-letter-spacing: var(--ds-font-letter-spacing-normal);
+  --ds-type-label-font-family: var(--ds-font-family-body);
+  --ds-type-label-font-size: var(--ds-font-size-sm);
+  --ds-type-label-font-weight: var(--ds-font-weight-medium);
+  --ds-type-label-line-height: var(--ds-font-line-height-normal);
+  --ds-type-label-letter-spacing: var(--ds-font-letter-spacing-normal);
   --ds-input-fg: var(--ds-on-raised-text-primary); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
   --ds-input-fg-muted: var(--ds-on-raised-text-muted); /** Secondary text and icons on the field fill. */
   --ds-input-accent: var(--ds-on-raised-action-primary-bg); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
