@@ -1,6 +1,32 @@
 # @puranderdua/elements
 
-Web components (`ds-*`) built with [Lit](https://lit.dev), for plain HTML and any framework. **No elements yet:** they arrive in the next releases.
+Web components (`ds-*`) built with [Lit](https://lit.dev), for plain HTML and any framework.
+
+| Element      | Use it for                                    |
+| ------------ | --------------------------------------------- |
+| `ds-button`  | An action: wraps your own `<button>` or `<a>` |
+| `ds-tooltip` | A short hint for a control                    |
+
+Load a theme from `@puranderdua/tokens` and `@puranderdua/elements/styles.css`, then the elements:
+
+```js
+import "@puranderdua/tokens/themes/base.css";
+import "@puranderdua/elements/styles.css";
+import "@puranderdua/elements";
+```
+
+```html
+<ds-button variant="secondary"
+  ><button type="button">Archive</button></ds-button
+>
+
+<ds-tooltip>
+  <ds-button><button type="button">Archive</button></ds-button>
+  <span slot="content">Hidden from lists, not deleted</span>
+</ds-tooltip>
+```
+
+`custom-elements.json` lists every attribute, property, event, slot and part.
 
 The package ships each element twice:
 

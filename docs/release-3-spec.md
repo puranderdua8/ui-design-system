@@ -51,15 +51,34 @@ How to choose:
 
 Enhancers extend a small base class of our own, not `LitElement`: Lit's server renderer writes a light-DOM Lit element into a shadow root by mistake (trial, 2026-12-16), and a light-DOM Lit element has no slots.
 
-### 2.3 Conventions (starting point; S77 records the final set)
+### 2.3 Conventions (settled in S77, D-197)
 
-- **Tags** `ds-<name>`. The prefix is a build option; `ds-` is the default.
+**Names and values**
+
+- **Tags** `ds-<name>`. The prefix is fixed; a build option is deferred.
 - **Attributes** are lowercase with a static list of values. `variant`, `size`, `tone` and `orientation` mean the same thing on every element. Booleans are present or absent.
+- **Properties.** Every attribute has a property of the same name that reads the default when the attribute is absent, and setting it sets the attribute. A property set before the element is defined is kept.
 - **Objects and arrays** are properties only, never attributes.
-- **Events** are `ds-<verb>`, bubble, are composed, and carry `detail`. A native event (`click`, `input`, `change`) is never renamed or re-dispatched.
-- **Customising** is by attributes, `--ds-*` variables and `::part()`. Class names are private.
-- **Registration.** `@puranderdua/elements/<name>.js` defines one element; the package entry defines them all. Each checks `customElements.get()` first. A second version on one page logs one clear warning and leaves the first in place.
-- **Not yet defined:** `styles.css` gives every shadow element a `:not(:defined)` rule that reserves its space.
+- **Events** are `ds-<verb>`, bubble, are composed, and carry `detail`. They report what the user did, not what the app set. A native event (`click`, `input`, `change`) is never renamed or re-dispatched.
+- **Customising** is by attributes, `--ds-*` variables and `::part()`. Class names and `--_*` variables are private.
+
+**Files** (in `packages/elements/src`)
+
+| File                | Holds                                                                |
+| ------------------- | -------------------------------------------------------------------- |
+| `<name>.ts`         | The class `Ds<Name>`, its JSDoc, `define()` and the tag's type       |
+| `<name>.css`        | A shadow element's own styles, imported by the class                 |
+| `<name>.global.css` | Page styles in `@layer ds.components`, joined into `styles.css`      |
+| `internal/`         | The bases `DsEnhancer` and `DsShadow`, `define()`, `emit()`; private |
+
+**Behaviour**
+
+- **Enhancers** extend `DsEnhancer`: they apply attributes in `sync()` and never add or remove a node.
+- **Text that names or describes a control in the page** is written in the page (a slot), so ARIA ids can reach it. An element adds a missing id; an id the author wrote is used.
+- **Registration.** `@puranderdua/elements/<name>.js` defines one element; the package entry defines them all. A tag already taken is left alone, and the page gets one warning.
+- **Servers.** Every module imports in Node without a DOM library.
+- **Not yet defined:** `styles.css` gives every shadow element a `:not(:defined)` rule that keeps the layout as it will be.
+- **Manifest.** `dist/custom-elements.json`. From JSDoc: `@tagname`, `@attr`, `@slot`, `@csspart`, `@fires`, and `@dsKind`, `@dsWhen`, `@dsNotWhen`, `@dsPairsWith`, which appear under `ds`.
 
 ### 2.4 CSS
 
@@ -144,7 +163,7 @@ Read at version 1.2.7 (MIT). We learn from the patterns and write new code; if a
 | Default strings, warnings, the rules for controlled values    | Refs, slots and children in the framework's own form |
 | Types, described in the manifest                              | Server rendering and hydration for that framework    |
 
-**The test:** if a bug could appear in React and not in plain HTML, the fix goes in the wrapper. Any other fix goes in the core. A wrapper has no styles, no state of its own and no accessibility code.
+**The test:** if a bug could appear in React and not in plain HTML, the fix goes in the wrapper. Any other fix goes in the core. A wrapper has no styles, no state of its own and no accessibility code, with one exception (D-197): for server HTML, it may render the ids and ARIA attributes the element would set, and a test compares the two.
 
 Two checks keep the line: `check-core` fails when a core package imports or depends on a framework, and the plain HTML consumer app has no React installed.
 

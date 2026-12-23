@@ -1,0 +1,137 @@
+/* ds-button styles the real button in the page, so it looks finished before the
+   script runs. Values match today's React Button. `--_*` names are private. */
+@layer ds.components {
+  ds-button {
+    --_height: var(--ds-control-md-height);
+    --_padding: var(--ds-control-md-padding-x);
+    --_font-size: var(--ds-control-md-font-size);
+    --_line-height: var(--ds-control-md-line-height);
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  ds-button[size="xs"] {
+    --_height: var(--ds-control-xs-height);
+    --_padding: var(--ds-control-xs-padding-x);
+    --_font-size: var(--ds-control-xs-font-size);
+    --_line-height: var(--ds-control-xs-line-height);
+  }
+
+  ds-button[size="sm"] {
+    --_height: var(--ds-control-sm-height);
+    --_padding: var(--ds-control-sm-padding-x);
+    --_font-size: var(--ds-control-sm-font-size);
+    --_line-height: var(--ds-control-sm-line-height);
+  }
+
+  ds-button[size="lg"] {
+    --_height: var(--ds-control-lg-height);
+    --_padding: var(--ds-control-lg-padding-x);
+    --_font-size: var(--ds-control-lg-font-size);
+    --_line-height: var(--ds-control-lg-line-height);
+  }
+
+  ds-button[size="xl"] {
+    --_height: var(--ds-control-xl-height);
+    --_padding: var(--ds-control-xl-padding-x);
+    --_font-size: var(--ds-control-xl-font-size);
+    --_line-height: var(--ds-control-xl-line-height);
+  }
+
+  ds-button > :is(button, a) {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--ds-control-gap) * var(--ds-density-scale, 1));
+    margin: 0;
+    block-size: max(
+      var(--ds-control-target-min),
+      calc(var(--_height) * var(--ds-density-scale, 1))
+    );
+    padding-block: 0;
+    padding-inline: calc(var(--_padding) * var(--ds-density-scale, 1));
+    border: var(--ds-border-width-default) solid transparent;
+    border-radius: var(--ds-radius-control);
+    background-color: var(--ds-action-primary-bg);
+    color: var(--ds-action-primary-fg);
+    font-family: var(--ds-font-family-body);
+    font-size: var(--_font-size);
+    line-height: var(--_line-height);
+    font-weight: var(--ds-control-font-weight);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: color, background-color, border-color;
+    transition-duration: calc(
+      var(--ds-motion-duration-normal) * var(--ds-motion-tempo, 1)
+    );
+    transition-timing-function: var(--ds-motion-easing-standard);
+  }
+
+  ds-button > :is(button, a):hover {
+    background-color: var(--ds-action-primary-bg-hover);
+  }
+
+  ds-button > :is(button, a):active {
+    background-color: var(--ds-action-primary-bg-active);
+  }
+
+  ds-button[variant="secondary"] > :is(button, a) {
+    border-color: var(--ds-action-secondary-border);
+    background-color: var(--ds-action-secondary-bg);
+    color: var(--ds-action-secondary-fg);
+  }
+
+  ds-button[variant="secondary"] > :is(button, a):hover {
+    background-color: var(--ds-action-secondary-bg-hover);
+  }
+
+  ds-button[variant="secondary"] > :is(button, a):active {
+    background-color: var(--ds-action-secondary-bg-active);
+  }
+
+  ds-button > :is(button, a):focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+
+  ds-button > button:disabled {
+    border-color: var(--ds-disabled-border);
+    background-color: var(--ds-disabled-bg);
+    color: var(--ds-disabled-fg);
+    pointer-events: none;
+  }
+
+  ds-button[loading] > :is(button, a) {
+    cursor: progress;
+  }
+
+  ds-button[loading] > :is(button, a)::after {
+    content: "";
+    box-sizing: border-box;
+    inline-size: 1em;
+    block-size: 1em;
+    border: var(--ds-border-width-strong) solid currentColor;
+    border-block-start-color: transparent;
+    border-radius: var(--ds-radius-pill);
+    animation: ds-spin calc(var(--ds-motion-duration-normal) * 4) linear
+      infinite;
+  }
+
+  @keyframes ds-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ds-button > :is(button, a) {
+      transition-duration: 0s;
+    }
+    ds-button[loading] > :is(button, a)::after {
+      animation: none;
+    }
+  }
+}

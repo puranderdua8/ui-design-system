@@ -202,6 +202,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-194 A Builder export holds a default only when the theme changes it
 - D-195 Gate G1 is go: the elements are web components
 - D-196 Token output is built in `packages/tokens`; `ui` and `elements` depend on it at runtime
+- D-197 Element conventions: kinds, files, events, tooltip text in the page, fixed `ds-` prefix
 
 ### D-001
 
@@ -1336,3 +1337,15 @@ Gate G1 (S75) is go, decided by the maintainer on 2026-12-23: Release 3 continue
 The token sources stay in `tokens/`; their generated output moved to `packages/tokens/src/generated/`. `ui` copies the built files into its own `dist`, and lists `@puranderdua/tokens` in `dependencies`, as `elements` does, so from ui 1.2.0 `tokens` is published first (`docs/releasing.md`). Each release tag publishes one package: `v*`, `tokens-v*`, `elements-v*`. `clean-install.sh` now packs the checkout by default, and installs from npm only when `VERSION` is set.
 
 **Why:** spec 2.1 has `ui` depending on `elements` and `elements` on `tokens`, and one owner for the generated files keeps the two packages from drifting.
+
+### D-197
+
+The element conventions are spec 2.3 as rewritten in S77, proven on `ds-button` (enhancer) and `ds-tooltip` (shadow); their kinds match spec 4.1. Choices that change the earlier design:
+
+- **A tooltip's text is in the page** (`<span slot="content">`), not an attribute rendered in the shadow root. The element sets the control's `aria-describedby` and the text's `id` and `role` when the author did not.
+- **The `ds-` prefix is fixed.** The build option in spec 2.3 and 2.8 is deferred: it also means rewriting CSS selectors.
+- **A wrapper may render the ids and ARIA the element would set** (spec 2.9), and a test compares the two.
+- **Events report only what the user did.**
+- **The tooltip is placed once by script on open.** CSS anchor positioning, a touch trigger and following a scroll are left to S92.
+
+**Why:** `aria-describedby` cannot point from the page into a shadow root; server HTML without the wiring gives a React hydration warning and, without JavaScript, no description (trial, rule B); and an event for an app's own change makes controlled wrappers loop.

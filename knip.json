@@ -6,8 +6,12 @@
       "project": ["scripts/**/*.mjs", "evals/*.mjs", ".claude/hooks/*.mjs"]
     },
     "packages/elements": {
-      "entry": ["src/index.ts", "test/sample/*.ts"],
-      "project": ["src/**/*.ts", "test/**/*.{ts,mjs}", "*.ts"],
+      "entry": [
+        "src/index.ts",
+        "test/*.test.mjs",
+        "custom-elements-manifest.config.mjs"
+      ],
+      "project": ["src/**/*.ts", "test/**/*.{ts,mjs}", "*.{ts,mjs}"],
       "ignoreDependencies": ["@puranderdua/tokens", "es-module-shims"]
     },
     "packages/ui": {

@@ -28,21 +28,26 @@
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
     },
+    "./internal/*": null,
+    "./styles.css": "./dist/styles.css",
+    "./custom-elements.json": "./dist/custom-elements.json",
     "./package.json": "./package.json"
   },
+  "customElements": "dist/custom-elements.json",
   "files": [
     "dist"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "node ../../scripts/build-elements.mjs",
-    "test:browsers": "playwright test"
+    "build": "node ../../scripts/build-elements.mjs && cem analyze --config custom-elements-manifest.config.mjs",
+    "test:browsers": "node --test test/manifest.test.mjs && playwright test"
   },
   "dependencies": {
     "@puranderdua/tokens": "workspace:^",
     "lit": "3.3.3"
   },
   "devDependencies": {
+    "@custom-elements-manifest/analyzer": "0.11.0",
     "@playwright/test": "1.65.0",
     "es-module-shims": "2.8.4"
   }

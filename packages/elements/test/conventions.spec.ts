@@ -1,0 +1,168 @@
+// The conventions of spec 2.3, on ds-button and ds-tooltip.
+import { expect, test, type Page } from "@playwright/test";
+
+// The page's form navigates when it submits.
+const submits = (page: Page) =>
+  page.evaluate(() => {
+    const seen = { count: 0 };
+    Object.assign(window, { seen });
+    document.querySelector("form")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      seen.count++;
+    });
+  });
+const count = (page: Page) =>
+  page.evaluate(
+    () => (window as unknown as { seen: { count: number } }).seen.count,
+  );
+
+test("button: the real button submits, and a loading one does not", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  await submits(page);
+  await page.getByRole("button", { name: "Save", exact: true }).press("Enter");
+  expect(await count(page)).toBe(1);
+
+  const busy = page.locator("#busy button");
+  await expect(busy).toHaveAttribute("aria-busy", "true");
+  await busy.click();
+  await busy.press("Enter");
+  expect(await count(page)).toBe(1);
+
+  // Properties mirror attributes.
+  await page.locator("#busy").evaluate((el: HTMLElement) => {
+    (el as HTMLElement & { loading: boolean }).loading = false;
+  });
+  await expect(busy).not.toHaveAttribute("aria-busy");
+  await busy.click();
+  expect(await count(page)).toBe(2);
+});
+
+test("button: a property set before the element is defined is kept", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const attribute = await page.evaluate(async () => {
+    const el = document.createElement("x-late") as HTMLElement & {
+      variant?: string;
+    };
+    el.variant = "secondary";
+    document.body.append(el);
+    const { DsButton } = await import("/one/button.js" as string);
+    customElements.define("x-late", class extends DsButton {});
+    return el.getAttribute("variant");
+  });
+  expect(attribute).toBe("secondary");
+});
+
+test("tooltip: opens on focus, closes on Escape, and says so", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  await page.evaluate(() => {
+    const events: string[] = [];
+    Object.assign(window, { events });
+    for (const type of ["ds-open", "ds-close"])
+      document.addEventListener(type, () => events.push(type));
+  });
+  const events = () =>
+    page.evaluate(
+      () => (window as unknown as { events: string[] }).events as string[],
+    );
+  const tooltip = page.locator("#plain");
+  const panel = tooltip.locator(".panel");
+
+  await page.locator("#busy button").focus();
+  // WebKit on macOS moves between buttons with Alt+Tab.
+  const tab = test.info().project.name === "webkit" ? "Alt+Tab" : "Tab";
+  await page.keyboard.press(tab);
+  await expect(tooltip.locator("button")).toBeFocused();
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(tooltip).not.toHaveAttribute("open");
+  expect(await events()).toEqual(["ds-open", "ds-close"]);
+
+  // What the app sets is not reported back to it.
+  await tooltip.evaluate((el: HTMLElement) => el.setAttribute("open", ""));
+  await expect(panel).toBeVisible();
+  await tooltip.evaluate((el: HTMLElement) => el.removeAttribute("open"));
+  await expect(panel).toBeHidden();
+  expect(await events()).toEqual(["ds-open", "ds-close"]);
+});
+
+test("tooltip: the pointer can move onto it, and it sits by its control", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const trigger = page.locator("#plain button");
+  const panel = page.locator("#plain .panel");
+  await trigger.hover();
+  await expect(panel).toBeVisible();
+  const [a, b] = [(await trigger.boundingBox())!, (await panel.boundingBox())!];
+  expect(b.y + b.height).toBeLessThanOrEqual(a.y);
+  expect(a.y - (b.y + b.height)).toBeLessThan(8);
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 8 });
+  await page.waitForTimeout(250);
+  await expect(panel).toBeVisible();
+  await page.mouse.move(0, 0);
+  await expect(panel).toBeHidden();
+});
+
+test("tooltip: the control is described; an authored id is kept", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  await expect(
+    page.getByRole("button", { name: "Archive" }),
+  ).toHaveAccessibleDescription("Hidden from lists, not deleted");
+  const link = page.getByRole("link", { name: "Help" });
+  await expect(link).toHaveAttribute("aria-describedby", "help own");
+  await expect(link).toHaveAccessibleDescription(
+    "Opens in this tab. Read the guide",
+  );
+});
+
+test("before the script: controls work and hints take no space", async ({
+  browser,
+}) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto("/default.html");
+  const save = page.getByRole("button", { name: "Save", exact: true });
+  await expect(save).toHaveCSS("display", "flex");
+  await expect(save).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(page.locator('#plain [slot="content"]')).toBeHidden();
+  const [host, control] = [
+    (await page.locator("#plain").boundingBox())!,
+    (await page.locator("#plain button").boundingBox())!,
+  ];
+  expect(host.height).toBeCloseTo(control.height, 0);
+  await context.close();
+});
+
+test("two versions on one page: one warning, no error, the first stays", async ({
+  page,
+}) => {
+  const warnings: string[] = [];
+  const errors: string[] = [];
+  page.on("console", (m) => {
+    if (m.text().includes("@puranderdua/elements")) warnings.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/twice.html");
+  await page.waitForLoadState("load");
+  expect(errors).toEqual([]);
+  expect(warnings).toHaveLength(1);
+  expect(warnings[0]).toContain("version 9.9.9 is ignored");
+  expect(
+    await page.evaluate(() =>
+      ["ds-button", "ds-tooltip"].map(
+        (tag) =>
+          (customElements.get(tag) as unknown as { dsVersion: string })
+            .dsVersion,
+      ),
+    ),
+  ).toEqual(["0.1.0", "0.1.0"]);
+});

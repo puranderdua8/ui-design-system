@@ -7,6 +7,7 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
   style-dictionary: false
+  rs-module-lexer: false
 # Security fixes that the parents' ranges do not reach yet (development tools only).
 overrides:
   "minimatch@>=7.0.0 <11.0.8": "^11.0.8"

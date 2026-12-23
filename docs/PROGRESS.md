@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S77. See `docs/HANDOFF.md`.
+- **Next session:** S78. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -134,7 +134,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S74 ui 1.1.0 release prep                                                    | M24       | ☑      |
 | S75 Trial and gate G1                                                        | M25       | ☑      |
 | S76 Three packages                                                           | M25       | ☑      |
-| S77 Conventions and manifest                                                 | M25       | ☐      |
+| S77 Conventions and manifest                                                 | M25       | ☑      |
 | S78 Test rig                                                                 | M25       | ☐      |
 | S79 Style-only kind                                                          | M25       | ☐      |
 | S80 Enhancer kind                                                            | M25       | ☐      |
@@ -1301,7 +1301,18 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: `release.yml` and `clean-install.yml` on GitHub; Safari itself.
 - Next: S77.
 
+### S77: conventions and manifest — 2026-12-23, 18:22 to 18:31 IST
+
+- Done: `DsEnhancer`, `DsShadow`, `define()`; `ds-button` and a minimal `ds-tooltip`; `styles.css`; `custom-elements.json` (analyzer 0.11.0); spec 2.3 and 2.9; D-197; `add-component` covers elements. The S76 sample element is gone.
+- Verified: `pnpm check` (one lint warning in `split.tsx`, not from this session); 27 element tests in Chromium, Firefox and WebKit; the duplicate-version test failed with the guard removed; screenshots in `docs/evidence/release-3-s77-elements/`.
+- Not verified: Safari itself, a screen reader, the spec 4.4 lines listed in the parking lot.
+- Next: S78.
+
 ## Parking lot (out of scope, later)
+
+- S77: `ds-button` and `ds-tooltip` have no axe, right-to-left, forced-colours, print or per-theme and tone tests (spec 4.4). Add with the S78 rig.
+- S77: the tooltip does not open on touch, does not follow a scroll and does not use anchor positioning (S92, D-197).
+- S77: the configurable tag prefix (spec 2.8) is not built (D-197).
 
 - S75: what S76 to S90 should take from the trial is listed in its report ("What the later sessions should take from this").
 
