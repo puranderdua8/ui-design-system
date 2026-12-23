@@ -1,6 +1,6 @@
 # Contributing to `@puranderdua/ui`
 
-This repository builds one npm package, [`@puranderdua/ui`](packages/ui): React components, a Tailwind v4 bridge and five themes, all generated from design tokens. Read this page before opening a pull request. (`CLAUDE.md`, and the one in each of `packages/ui`, `tokens` and `apps/site`, hold the same rules in a form written for AI sessions.)
+This repository builds three npm packages: [`@puranderdua/ui`](packages/ui) (React components, a Tailwind v4 bridge and five themes, all generated from design tokens), [`@puranderdua/tokens`](packages/tokens) (the theme files alone) and [`@puranderdua/elements`](packages/elements) (web components, none yet). Read this page before opening a pull request. (`CLAUDE.md`, and the one in each of `packages/ui`, `tokens` and `apps/site`, hold the same rules in a form written for AI sessions.)
 
 ## Set up
 
@@ -11,22 +11,24 @@ pnpm install
 pnpm check          # lint, knip, tokens, typecheck, tests, build, Storybook (what CI runs)
 ```
 
-| Command                                       | What it does                                                          |
-| --------------------------------------------- | --------------------------------------------------------------------- |
-| `pnpm tokens:build`                           | Token sources (DTCG JSON) → generated CSS and JSON per theme          |
-| `pnpm tokens:check`                           | Aliases, completeness per theme, deterministic output, WCAG contrast  |
-| `pnpm --filter @puranderdua/ui test`          | Unit and accessibility tests (jsdom)                                  |
-| `pnpm --filter @puranderdua/ui test:layout`   | Rendered layout and environment tests (Chromium, Firefox, WebKit)     |
-| `pnpm --filter docs storybook`                | Storybook on :6006 (props tables and usage notes on each Docs page)   |
-| `pnpm --filter docs test:stories`             | Every story as a browser test; axe violations fail                    |
-| `pnpm --filter site test:e2e`                 | Playwright and axe against the site (`SITE_URL=<url>` tests a deploy) |
-| `pnpm check:rsc`                              | Packs the tarball into a fresh Next app to check the RSC boundary     |
-| `pnpm --filter @puranderdua/ui build`         | tsup → `dist`, plus foundations and theme files                       |
-| `pnpm --filter @puranderdua/ui test:coverage` | Unit tests with a coverage report (reported on CI, not enforced)      |
-| `pnpm knip`                                   | Unused files, exports and dependencies (part of `pnpm check`)         |
-| `pnpm upstream:diff`                          | Adopted shadcn files against upstream (network; before releases)      |
-| `pnpm check:handoff`                          | `docs/HANDOFF.md` is short, complete and names a real commit          |
-| `pnpm test:scripts`                           | Unit tests of the build scripts (spring curves)                       |
+| Command                                             | What it does                                                          |
+| --------------------------------------------------- | --------------------------------------------------------------------- |
+| `pnpm tokens:build`                                 | Token sources (DTCG JSON) → generated CSS and JSON per theme          |
+| `pnpm tokens:check`                                 | Aliases, completeness per theme, deterministic output, WCAG contrast  |
+| `pnpm --filter @puranderdua/ui test`                | Unit and accessibility tests (jsdom)                                  |
+| `pnpm --filter @puranderdua/ui test:layout`         | Rendered layout and environment tests (Chromium, Firefox, WebKit)     |
+| `pnpm --filter docs storybook`                      | Storybook on :6006 (props tables and usage notes on each Docs page)   |
+| `pnpm --filter docs test:stories`                   | Every story as a browser test; axe violations fail                    |
+| `pnpm --filter site test:e2e`                       | Playwright and axe against the site (`SITE_URL=<url>` tests a deploy) |
+| `pnpm check:rsc`                                    | Packs the tarballs into a fresh Next app to check the RSC boundary    |
+| `pnpm check:core`                                   | `tokens` and `elements` hold no framework code (part of `pnpm check`) |
+| `pnpm --filter @puranderdua/elements test:browsers` | Both builds of an element in Chromium, Firefox, WebKit                |
+| `pnpm --filter @puranderdua/ui build`               | tsup → `dist`, plus foundations and theme files                       |
+| `pnpm --filter @puranderdua/ui test:coverage`       | Unit tests with a coverage report (reported on CI, not enforced)      |
+| `pnpm knip`                                         | Unused files, exports and dependencies (part of `pnpm check`)         |
+| `pnpm upstream:diff`                                | Adopted shadcn files against upstream (network; before releases)      |
+| `pnpm check:handoff`                                | `docs/HANDOFF.md` is short, complete and names a real commit          |
+| `pnpm test:scripts`                                 | Unit tests of the build scripts (spring curves)                       |
 
 Playwright needs its browsers once: `pnpm exec playwright install chromium firefox webkit`.
 
@@ -47,7 +49,9 @@ packages/ui/
   src/components/        all components
   src/lib/utils.ts       cn()
   src/styles/theme.css   Tailwind bridge and recipes (hand-written)
-  src/styles/generated/  generated, never edited by hand
+packages/tokens/
+  src/generated/         theme files built from tokens/, never edited by hand
+packages/elements/       web components; CSS as native imports, built inlined and untouched
 apps/site/               Next.js site
 apps/docs/               Storybook
 docs/                    PLAN, HANDOFF, specs, PROGRESS, DECISIONS, provenance/, plans/ (archive),

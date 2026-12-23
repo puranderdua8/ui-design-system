@@ -103,8 +103,8 @@ jobs:
       - name: Shell scripts pass shellcheck
         run: shellcheck scripts/*.sh
 
-  # Packs the tarball into a fresh Next app (needs network), so it only runs when the package
-  # or the script changes. Always runs on pushes to main.
+  # Packs the three tarballs into a fresh Next app (needs network), so it only runs when a
+  # package, the token sources or the script change. Always runs on pushes to main.
   check-rsc:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -121,11 +121,11 @@ jobs:
         run: |
           if [ "$EVENT" != "pull_request" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-          elif git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -qE '^(packages/ui/|scripts/check-rsc\.sh$)'; then
+          elif git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -qE '^(packages/|tokens/|scripts/(check-rsc\.sh|build-[a-z-]+\.mjs)$)'; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
             echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "No change under packages/ui/** or scripts/check-rsc.sh; skipping."
+            echo "No change to the packages, the tokens or the check; skipping."
           fi
       - if: steps.changes.outputs.run == 'true'
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1

@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S76. See `docs/HANDOFF.md`.
+- **Next session:** S77. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -133,7 +133,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S73 Flagship theme                                                           | M24       | ☑      |
 | S74 ui 1.1.0 release prep                                                    | M24       | ☑      |
 | S75 Trial and gate G1                                                        | M25       | ☑      |
-| S76 Three packages                                                           | M25       | ☐      |
+| S76 Three packages                                                           | M25       | ☑      |
 | S77 Conventions and manifest                                                 | M25       | ☐      |
 | S78 Test rig                                                                 | M25       | ☐      |
 | S79 Style-only kind                                                          | M25       | ☐      |
@@ -1293,6 +1293,13 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - G1: **go**, by the maintainer (D-195).
 - Not verified: NVDA, a phone, Angular server rendering.
 - Next: S76, after the maintainer's npm setup.
+
+### S76: three packages — 2026-12-23, 17:56 to 18:10 IST
+
+- Done: `packages/tokens` and `packages/elements` (both 0.1.0, unpublished); `ui` copies the theme files from tokens; `check-core`; release tags for three packages; scripts, CI and `docs/releasing.md` (D-196). `es-module-shims` 2.8.4 is a test dependency of `elements`.
+- Verified: `pnpm check`; `check:rsc` and `clean-install.sh` with the three tarballs; `clean-install.sh` with published ui 1.1.0, whose built app CSS has the same declarations as the new tarball's, in another order; a planted React import in each core package failed `check-core`; a sample element in both builds in Chromium, Firefox and WebKit (polyfilled in WebKit); wrong tags rejected for all three packages; shellcheck.
+- Not verified: `release.yml` and `clean-install.yml` on GitHub; Safari itself.
+- Next: S77.
 
 ## Parking lot (out of scope, later)
 

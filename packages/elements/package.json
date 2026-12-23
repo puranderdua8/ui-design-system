@@ -1,0 +1,49 @@
+{
+  "name": "@puranderdua/elements",
+  "version": "0.1.0",
+  "description": "Web components (ds-*) for plain HTML and any framework.",
+  "license": "MIT",
+  "keywords": [
+    "design-system",
+    "web-components",
+    "custom-elements",
+    "lit"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/puranderdua8/ui-design-system.git",
+    "directory": "packages/elements"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./native/*": "./dist/native/*",
+    "./*.js": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node ../../scripts/build-elements.mjs",
+    "test:browsers": "playwright test"
+  },
+  "dependencies": {
+    "@puranderdua/tokens": "workspace:^",
+    "lit": "3.3.3"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.0",
+    "es-module-shims": "2.8.4"
+  }
+}

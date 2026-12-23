@@ -2,7 +2,7 @@
 // Runs once per theme and mode on the resolved var maps (`vars`, and `dark.vars`
 // over it, in themes/<name>.json).
 // Usage: node scripts/contrast.mjs [themes/<name>.json ...]
-// Default: every theme in packages/ui/src/styles/generated/themes
+// Default: every theme in packages/tokens/src/generated/themes
 // (run tokens:build first).
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { closestPairs } from "./lib/cvd.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const themesDir = join(root, "packages/ui/src/styles/generated/themes");
+const themesDir = join(root, "packages/tokens/src/generated/themes");
 const themePaths =
   process.argv.length > 2
     ? process.argv.slice(2)

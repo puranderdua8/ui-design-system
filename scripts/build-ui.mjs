@@ -8,6 +8,8 @@ import { fileURLToPath } from "node:url";
 
 const scripts = dirname(fileURLToPath(import.meta.url));
 const steps = [
+  // foundations.css and the theme files are copied from the tokens package.
+  ["node", [resolve(scripts, "build-tokens-package.mjs")]],
   ["node", [resolve(scripts, "build-classes.mjs")]],
   ["pnpm", ["exec", "tsup"]],
   ["node", [resolve(scripts, "build-foundations.mjs")]],

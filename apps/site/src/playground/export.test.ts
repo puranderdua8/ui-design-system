@@ -41,7 +41,7 @@ const state = (
 // build gives them to any theme, so the pinned export cannot list them.
 const defaultNames = new Set(
   readFileSync(
-    join(root, "packages/ui/src/styles/generated/defaults.css"),
+    join(root, "packages/tokens/src/generated/defaults.css"),
     "utf8",
   ).match(/--ds-[\w-]+(?=:)/g),
 );

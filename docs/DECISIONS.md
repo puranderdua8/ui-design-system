@@ -201,6 +201,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-193 Theme stylesheets leave a `ThemeScope` alone; partial contrast roles are `scopedRoles`
 - D-194 A Builder export holds a default only when the theme changes it
 - D-195 Gate G1 is go: the elements are web components
+- D-196 Token output is built in `packages/tokens`; `ui` and `elements` depend on it at runtime
 
 ### D-001
 
@@ -1329,3 +1330,9 @@ The Builder's theme-folder export writes a primitive that `tokens/defaults/` als
 Gate G1 (S75) is go, decided by the maintainer on 2026-12-23: Release 3 continues with web components as planned, from S76. The evidence is [`evidence/2026-12-23-elements-trial.md`](evidence/2026-12-23-elements-trial.md). NVDA was not run, so the screen-reader answer rests on VoiceOver with Safari.
 
 **Why:** all six trial questions were yes. The trial's finding that an enhancer wrapper has to render ids and ARIA, against spec 2.9, is not settled by this decision.
+
+### D-196
+
+The token sources stay in `tokens/`; their generated output moved to `packages/tokens/src/generated/`. `ui` copies the built files into its own `dist`, and lists `@puranderdua/tokens` in `dependencies`, as `elements` does, so from ui 1.2.0 `tokens` is published first (`docs/releasing.md`). Each release tag publishes one package: `v*`, `tokens-v*`, `elements-v*`. `clean-install.sh` now packs the checkout by default, and installs from npm only when `VERSION` is set.
+
+**Why:** spec 2.1 has `ui` depending on `elements` and `elements` on `tokens`, and one owner for the generated files keeps the two packages from drifting.

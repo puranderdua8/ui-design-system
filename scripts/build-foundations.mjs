@@ -1,7 +1,8 @@
 // Writes packages/ui/dist/foundations.css (hand-written theme.css: Tailwind
-// bridge + recipes, no token values, D-056) and copies the generated theme
-// files to dist/themes/ and contrast-pairs.json to dist/. No `@import "tailwindcss"` inside: consumers import
-// Tailwind themselves (D-005). Runs after tsup, which cleans dist.
+// bridge + recipes, no token values, D-056) and copies the theme files and
+// contrast-pairs.json from the built @puranderdua/tokens (D-170). No
+// `@import "tailwindcss"` inside: consumers import Tailwind themselves (D-005).
+// Runs after tsup, which cleans dist.
 // (The `cn()` class lists come from scripts/build-classes.mjs, before tsup.)
 import {
   cpSync,
@@ -15,15 +16,22 @@ import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const styles = resolve(root, "packages/ui/src/styles");
+// Resolved through ui's own node_modules: it is a dependency of ui.
+const tokens = resolve(
+  root,
+  "packages/ui/node_modules/@puranderdua/tokens/dist",
+);
 const out = resolve(root, "packages/ui/dist/foundations.css");
 
 const theme = readFileSync(resolve(styles, "theme.css"), "utf8");
 
 // The shared stacking scale (--ds-layer-*) is not themeable, so it ships here
 // and not in themes/<name>.css (D-075).
-const layersFile = resolve(styles, "generated/layers.css");
+const layersFile = resolve(tokens, "layers.css");
 if (!existsSync(layersFile)) {
-  console.error("No generated layers.css; run pnpm tokens:build first.");
+  console.error(
+    "No layers.css in @puranderdua/tokens; build that package first.",
+  );
   process.exit(1);
 }
 const stripHeader = (text) => text.replace(/^\/\*[\s\S]*?\*\/\s*/, "");
@@ -31,7 +39,7 @@ const layers = stripHeader(readFileSync(layersFile, "utf8"));
 // Fallbacks for tokens an older theme file does not define (D-095). Empty
 // while tokens/defaults/ holds none.
 const defaults = stripHeader(
-  readFileSync(resolve(styles, "generated/defaults.css"), "utf8"),
+  readFileSync(resolve(tokens, "defaults.css"), "utf8"),
 );
 
 const parts = [layers, defaults, theme].map((p) => p.trim()).filter(Boolean);
@@ -42,9 +50,9 @@ if (/@import\s+["']tailwindcss/.test(css)) {
   process.exit(1);
 }
 
-const themesSrc = resolve(styles, "generated/themes");
+const themesSrc = resolve(tokens, "themes");
 if (!existsSync(themesSrc)) {
-  console.error("No generated themes; run pnpm tokens:build first.");
+  console.error("No themes in @puranderdua/tokens; build that package first.");
   process.exit(1);
 }
 mkdirSync(dirname(out), { recursive: true });
@@ -52,7 +60,7 @@ writeFileSync(out, css);
 cpSync(themesSrc, resolve(dirname(out), "themes"), { recursive: true });
 // Ships the WCAG pairs the playground checks live (D-052, D-060).
 cpSync(
-  resolve(root, "tokens/contrast-pairs.json"),
+  resolve(tokens, "contrast-pairs.json"),
   resolve(dirname(out), "contrast-pairs.json"),
 );
 console.log(`foundations.css written (${css.length} bytes)`);

@@ -79,13 +79,13 @@ pnpm check                          # lint, tokens, types, tests, builds, Storyb
 pnpm --filter docs storybook        # Storybook on :6006
 ```
 
-| Path           | What                                       |
-| -------------- | ------------------------------------------ |
-| `tokens/`      | DTCG source                                |
-| `packages/ui/` | the npm package                            |
-| `apps/site`    | product site, Builder and showcase         |
-| `apps/docs`    | Storybook                                  |
-| `docs/`        | plan, progress, decisions, evidence, notes |
+| Path        | What                                         |
+| ----------- | -------------------------------------------- |
+| `tokens/`   | DTCG source                                  |
+| `packages/` | the npm packages: `tokens`, `elements`, `ui` |
+| `apps/site` | product site, Builder and showcase           |
+| `apps/docs` | Storybook                                    |
+| `docs/`     | plan, progress, decisions, evidence, notes   |
 
 ## Links
 

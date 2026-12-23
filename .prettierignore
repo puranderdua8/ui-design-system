@@ -4,6 +4,7 @@ dist
 **/generated/**
 pnpm-lock.yaml
 storybook-static
+packages/elements/test/.out
 .claude
 # Saved eval output: kept exactly as the run left it (S66).
 evals/baseline-*

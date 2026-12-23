@@ -5,6 +5,11 @@
       "entry": ["scripts/*.mjs", "evals/*.mjs", ".claude/hooks/*.mjs"],
       "project": ["scripts/**/*.mjs", "evals/*.mjs", ".claude/hooks/*.mjs"]
     },
+    "packages/elements": {
+      "entry": ["src/index.ts", "test/sample/*.ts"],
+      "project": ["src/**/*.ts", "test/**/*.{ts,mjs}", "*.ts"],
+      "ignoreDependencies": ["@puranderdua/tokens", "es-module-shims"]
+    },
     "packages/ui": {
       "entry": [
         "src/components/*.tsx",
@@ -18,7 +23,7 @@
         "e2e/**/*.ts",
         "*.ts"
       ],
-      "ignoreDependencies": ["tailwindcss"]
+      "ignoreDependencies": ["tailwindcss", "@puranderdua/tokens"]
     }
   }
 }
