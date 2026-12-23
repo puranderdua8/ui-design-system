@@ -65,6 +65,10 @@ StyleDictionary.registerFormat({
   },
 });
 
+// An alias to a shadow is written as the shadow itself (D-059), in the CSS and
+// in the map: overriding `shadow.sm` does not move `elevation.raised`.
+const references = (token) => token.$type !== "shadow";
+
 // Fully resolved var map (live switching applies it as inline CSS vars), plus
 // the alias graph for tooling: semantic var -> the primitive var it points to.
 function themeMap(tokens) {
@@ -74,7 +78,8 @@ function themeMap(tokens) {
     vars[`--${t.name}`] = t.$value;
     const m =
       typeof t.original.$value === "string" && ALIAS.exec(t.original.$value);
-    if (m) refs[`--${t.name}`] = `--ds-${m[1].replaceAll(".", "-")}`;
+    if (m && references(t))
+      refs[`--${t.name}`] = `--ds-${m[1].replaceAll(".", "-")}`;
   }
   return { vars, refs };
 }
@@ -123,6 +128,16 @@ function convert(node, path, inheritedType) {
 StyleDictionary.registerPreprocessor({
   name: PREPROCESSOR,
   preprocessor: (dictionary) => convert(dictionary, [], undefined),
+});
+
+// The `css` group of Style Dictionary 5 also rewrites durations in seconds. The
+// published theme files hold them as written (`100ms`), so that one is left out.
+const TRANSFORMS = "css-ds";
+StyleDictionary.registerTransformGroup({
+  name: TRANSFORMS,
+  transforms: StyleDictionary.hooks.transformGroups.css.filter(
+    (name) => name !== "time/seconds",
+  ),
 });
 
 const readJson = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -193,7 +208,7 @@ async function resolveTokens(trees, keep) {
     // Silences the note that a reference's target is not written: it is in
     // the light block of the theme file.
     log: { verbosity: "silent", warnings: "disabled" },
-    platforms: { css: { prefix: "ds", transformGroup: "css" } },
+    platforms: { css: { prefix: "ds", transformGroup: TRANSFORMS } },
   });
   const dictionary = await sd.getPlatformTokens("css");
   return { dictionary, tokens: dictionary.allTokens.filter(keep) };
@@ -203,7 +218,7 @@ const declarations = ({ dictionary, tokens }) =>
   formattedVariables({
     format: "css",
     dictionary: { ...dictionary, allTokens: tokens },
-    outputReferences: true,
+    outputReferences: references,
     usesDtcg: true,
   });
 
@@ -374,7 +389,7 @@ export async function buildTokens(
       platforms: {
         css: {
           prefix: "ds",
-          transformGroup: "css",
+          transformGroup: TRANSFORMS,
           buildPath: buildPath + "themes/",
           files: [
             {
@@ -382,7 +397,7 @@ export async function buildTokens(
               format: FORMAT,
               filter: inLight,
               options: {
-                outputReferences: true,
+                outputReferences: references,
                 // The page, or any element given this theme (D-092).
                 selector: `:where(:root),\n${themeElement(name)}`,
               },

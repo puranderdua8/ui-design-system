@@ -89,11 +89,6 @@
     --ds-control-xl-padding-x: var(--ds-space-8); /** Extra large control horizontal padding. */
     --ds-control-xl-font-size: var(--ds-font-size-xl); /** Extra large control label size. */
     --ds-control-xl-line-height: var(--ds-font-line-height-normal); /** Extra large control label line height (unitless). */
-    --ds-type-hero-font-family: var(--ds-font-family-heading); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
-    --ds-type-hero-font-size: var(--ds-font-size-hero-min); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
-    --ds-type-hero-font-weight: var(--ds-font-weight-bold); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
-    --ds-type-hero-line-height: var(--ds-font-line-height-tight); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
-    --ds-type-hero-letter-spacing: var(--ds-font-letter-spacing-tight); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
     --ds-viz-1: var(--ds-color-viz-light-1); /** Chart series 1; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-2: var(--ds-color-viz-light-2); /** Chart series 2; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-3: var(--ds-color-viz-light-3); /** Chart series 3; 3:1 against the canvas, subtle and raised surfaces. */
@@ -101,6 +96,11 @@
     --ds-viz-5: var(--ds-color-viz-light-5); /** Chart series 5; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-viz-6: var(--ds-color-viz-light-6); /** Chart series 6; 3:1 against the canvas, subtle and raised surfaces. */
     --ds-hero-max-size: var(--ds-font-size-hero-max); /** Largest size of the hero type role. */
+    --ds-type-hero-font-family: var(--ds-font-family-heading); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-font-size: var(--ds-font-size-hero-min); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-font-weight: var(--ds-font-weight-bold); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-line-height: var(--ds-font-line-height-tight); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
+    --ds-type-hero-letter-spacing: var(--ds-font-letter-spacing-tight); /** Landing-page headline. Its size is fluid: this is the smallest (.ds-type-hero). */
     --ds-input-fg: var(--ds-on-raised-text-primary); /** Typed text and labels on the field fill (input.bg). Surface tones do not change it. */
     --ds-input-fg-muted: var(--ds-on-raised-text-muted); /** Secondary text and icons on the field fill. */
     --ds-input-accent: var(--ds-on-raised-action-primary-bg); /** A selection mark drawn on the field fill (radio dot, selected card); 3:1 against input.bg. */
