@@ -6,8 +6,8 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S76, after gate G1. See `docs/HANDOFF.md`.
-- **Blockers:** G1 (end of S75): the decision is the maintainer's. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
+- **Next session:** S76. See `docs/HANDOFF.md`.
+- **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
 ## Brand (filled in S1)
@@ -132,7 +132,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S72 Sizes, corners, density, contrast                                        | M24       | ☑      |
 | S73 Flagship theme                                                           | M24       | ☑      |
 | S74 ui 1.1.0 release prep                                                    | M24       | ☑      |
-| S75 Trial and gate G1                                                        | M25       | ☐      |
+| S75 Trial and gate G1                                                        | M25       | ☑      |
 | S76 Three packages                                                           | M25       | ☐      |
 | S77 Conventions and manifest                                                 | M25       | ☐      |
 | S78 Test rig                                                                 | M25       | ☐      |
@@ -1290,8 +1290,9 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Done: throwaway Button and Field enhancers and a Dialog shadow element, used from plain HTML, Next.js 16.4.5, Vue and Angular; report in `docs/evidence/2026-12-23-elements-trial.md`. Recommendation: go, once the screen reader has run.
 - Verified: trial tests in three browsers (questions 1 and 3 to 6 yes); `pnpm check`.
 - Later the same day: the maintainer ran VoiceOver with Safari, which passed (`docs/evidence/2026-12-23-screen-reader.md`).
-- Not verified: NVDA, a phone, Angular server rendering. **G1 is not decided,** so the session is not ticked.
-- Next: the maintainer's G1 decision.
+- G1: **go**, by the maintainer (D-195).
+- Not verified: NVDA, a phone, Angular server rendering.
+- Next: S76, after the maintainer's npm setup.
 
 ## Parking lot (out of scope, later)
 

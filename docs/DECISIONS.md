@@ -200,6 +200,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-192 The 1.0.1 field classes stay, deprecated, until 2.0.0
 - D-193 Theme stylesheets leave a `ThemeScope` alone; partial contrast roles are `scopedRoles`
 - D-194 A Builder export holds a default only when the theme changes it
+- D-195 Gate G1 is go: the elements are web components
 
 ### D-001
 
@@ -1322,3 +1323,9 @@ Theme stylesheets do not apply to a `ThemeScope` or its portals: they mark thems
 The Builder's theme-folder export writes a primitive that `tokens/defaults/` also defines only when its value differs from Base, and never writes the `--ds-motion-spring-*` curves, which the build derives from the springs. The one-file DTCG export, read without the repo, holds every default, and aliases a role that follows another role to the primitive at the end.
 
 **Why:** a theme folder "may override and need not define" a default (D-095), so writing all of them would pin today's values in every exported theme. DTCG cannot hold `linear()`, and the validator lets only default roles follow a role (D-191).
+
+### D-195
+
+Gate G1 (S75) is go, decided by the maintainer on 2026-12-23: Release 3 continues with web components as planned, from S76. The evidence is [`evidence/2026-12-23-elements-trial.md`](evidence/2026-12-23-elements-trial.md). NVDA was not run, so the screen-reader answer rests on VoiceOver with Safari.
+
+**Why:** all six trial questions were yes. The trial's finding that an enhancer wrapper has to render ids and ARIA, against spec 2.9, is not settled by this decision.

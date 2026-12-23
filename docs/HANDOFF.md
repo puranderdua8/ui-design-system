@@ -4,12 +4,13 @@ Updated: S75, commit 4e83570
 
 ## Now
 
-The S75 trial is written up in `docs/evidence/2026-12-23-elements-trial.md`, in an open PR. VoiceOver passed; NVDA was not run. Recommendation: go. **S75 is not done:** G1 is not decided.
+S75 is done and G1 is **go** (D-195), in an open PR. The trial is in `docs/evidence/2026-12-23-elements-trial.md`; NVDA was not run.
 
 ## Next
 
-1. Maintainer: decide G1 and record it as a D-entry; tick S75 in `PROGRESS.md`.
-2. Then, if go: S76. Its first step is the maintainer's npm setup.
+1. Maintainer: merge the S75 PR.
+2. Maintainer: the one-time npm setup for the two new packages, step 1 only (runbook, "New npm packages").
+3. S76. Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
