@@ -33,7 +33,7 @@ const state = (
 const resolved = (...args: Parameters<typeof state>): ResolvedTheme =>
   resolveState(state(...args), themeMaps);
 
-const themes: ThemeName[] = ["base", "corporate", "nature", "quirky"];
+const themes: ThemeName[] = ["base", "corporate", "nature", "quirky", "aurora"];
 
 type Json = { [key: string]: Json | string | number | object };
 type Leaf = { path: string; type?: string; value: unknown };
@@ -94,11 +94,12 @@ describe("toDtcgFile", () => {
     const aliases = all.filter(
       (l) => typeof l.value === "string" && /^\{.+\}$/.test(l.value),
     );
-    // One token per var, primitives and roles together.
-    expect(all).toHaveLength(Object.keys(theme.vars).length);
-    expect(all.length - aliases.length).toBe(
-      Object.keys(theme.primitives).length,
-    );
+    // One token per var, primitives and roles together. The spring curves are
+    // `linear()`, which DTCG cannot hold; their stiffness and damping are there.
+    const held = (map: object) =>
+      Object.keys(map).filter((k) => !k.startsWith("--ds-motion-spring-"));
+    expect(all).toHaveLength(held(theme.vars).length);
+    expect(all.length - aliases.length).toBe(held(theme.primitives).length);
     // Every alias points at a token that exists, of the same type.
     const byPath = new Map(all.map((l) => [l.path, l]));
     for (const a of aliases) {

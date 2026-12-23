@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { converter, parse } from "culori";
 import { describe, expect, it } from "vitest";
+import aurora from "@puranderdua/ui/themes/aurora.json";
 import base from "@puranderdua/ui/themes/base.json";
 import corporate from "@puranderdua/ui/themes/corporate.json";
 import nature from "@puranderdua/ui/themes/nature.json";
@@ -10,7 +11,7 @@ import quirky from "@puranderdua/ui/themes/quirky.json";
 import pairs from "@puranderdua/ui/contrast-pairs.json";
 import { evaluateContrast } from "./contrast";
 import { parseShadow, resolveState, resolveTheme } from "./engine";
-import { toCss, toDtcg } from "./output";
+import { inThemeFolder, toCss, toDtcg } from "./output";
 import { brandRamp, brandSteps, neutralRamp, neutralSteps } from "./ramps";
 import type {
   ContrastPairsSpec,
@@ -25,6 +26,7 @@ const themes: Record<ThemeName, ThemeJson> = {
   corporate,
   nature,
   quirky,
+  aurora,
 };
 const names = Object.keys(themes) as ThemeName[];
 const spec = pairs as ContrastPairsSpec;
@@ -410,16 +412,21 @@ describe("contrast", () => {
       {
         encoding: "utf8",
         // The engine reads the pairs of the pinned package; give the script the same
-        // copy, so this test holds while the repo is ahead of the pin (1.0.1).
+        // copy, so this test holds while the repo is ahead of the pin.
         env: {
           ...process.env,
           CONTRAST_PAIRS_FILE: join(packageDist, "contrast-pairs.json"),
         },
       },
     );
+    // The playground checks light only, and has no knob for the chart colours.
     const expected = script
       .split("\n")
-      .filter((line) => /^(ok  |FAIL) /.test(line));
+      .filter(
+        (line) =>
+          /^(ok  |FAIL) \[base light\] /.test(line) &&
+          !line.includes("closest chart colours"),
+      );
 
     const report = evaluateContrast(base.vars, spec);
     const actual = report.results.map((r) => {
@@ -508,8 +515,9 @@ const normalise = (vars: VarMap): VarMap =>
       .sort(([a], [b]) => a.localeCompare(b)),
   );
 
-// A theme folder may override a default that is newer than the pinned package
-// (the springs of S71); the engine knows no variable for it yet.
+// A theme folder may override a default that is newer than the pinned package;
+// the engine knows no variable for it yet. It may also restate a default with the
+// value it already has, which the engine does not write.
 const defaultNames = new Set(
   readFileSync(
     join(repo, "packages/ui/src/styles/generated/defaults.css"),
@@ -526,7 +534,12 @@ const readDtcg = (name: ThemeName): VarMap => {
     flatten(json, [], out);
   }
   for (const key of Object.keys(out))
-    if (defaultNames.has(key) && !(key in themes[name].vars)) delete out[key];
+    if (
+      defaultNames.has(key) &&
+      (!(key in themes[name].vars) ||
+        !inThemeFolder(key, themes[name].vars[key]!))
+    )
+      delete out[key];
   return out;
 };
 
@@ -551,10 +564,14 @@ describe("DTCG output", () => {
     "an unchanged %s state round-trips every primitive of the pinned package theme",
     (name) => {
       const { vars, refs } = themes[name];
-      // Primitives are the vars that are not semantic aliases or elevation literals.
+      // Primitives are the vars that are not semantic aliases or elevation literals,
+      // less what a theme folder does not hold (derived curves, unchanged defaults).
       const primitives = Object.fromEntries(
         Object.entries(vars).filter(
-          ([key]) => !(key in refs) && !key.startsWith("--ds-elevation-"),
+          ([key, value]) =>
+            !(key in refs) &&
+            !key.startsWith("--ds-elevation-") &&
+            inThemeFolder(key, value),
         ),
       );
       // The scrim is `rgba()` in the JSON map and 8-digit hex in DTCG.
@@ -680,12 +697,14 @@ describe("CSS output", () => {
       "utf8",
     );
     const css = toCss(resolveState(state(name), themes));
+    // The export is light only: compare it with the first block of the shipped file.
+    const light = shipped.slice(0, shipped.indexOf("\n}\n"));
     // Same declarations and values. The order differs in one place only (the shipped
     // file lists space-1-5 after space-1, the var map after space-24).
     expect(Object.fromEntries(declarations(css))).toEqual(
-      Object.fromEntries(declarations(shipped)),
+      Object.fromEntries(declarations(light)),
     );
-    expect(declarations(css).size).toBe(declarations(shipped).size);
+    expect(declarations(css).size).toBe(declarations(light).size);
     expect(css).toMatch(/^\/\*\*\n \* Do not edit directly/);
     expect(css).toMatch(
       /\n:root,\n\[data-ds-mode="light"\] \{\n  color-scheme: light;\n/,

@@ -1,4 +1,4 @@
-// The curated heading and body fonts: the five fonts the site already loads with
+// The curated heading and body fonts: the fonts the site already loads with
 // next/font (layout.tsx). `stack` is exactly what the theme JSON files hold, so
 // choosing a theme's own font changes nothing; `cssVar` is the next/font variable the
 // UI swaps in for the leading family (see `withFonts` in lib/theme.ts).
@@ -41,6 +41,18 @@ export const fontChoices: readonly FontChoice[] = [
     label: "Bricolage Grotesque",
     stack: "'Bricolage Grotesque', system-ui, sans-serif",
     cssVar: "--font-bricolage",
+  },
+  {
+    id: "sora",
+    label: "Sora",
+    stack: "Sora, system-ui, sans-serif",
+    cssVar: "--font-sora",
+  },
+  {
+    id: "manrope",
+    label: "Manrope",
+    stack: "Manrope, system-ui, sans-serif",
+    cssVar: "--font-manrope",
   },
 ];
 

@@ -131,7 +131,7 @@ const applyKnobs = (primitives: VarMap, knobs: Knobs): VarMap => {
 
   if (knobs.radiusScale !== undefined && knobs.radiusScale !== 1) {
     const factor = positive("radiusScale", knobs.radiusScale);
-    for (const size of ["sm", "md", "lg"])
+    for (const size of ["xs", "sm", "md", "lg", "xl", "2xl"])
       out[`--ds-radius-${size}`] = scaleRem(out[`--ds-radius-${size}`], factor);
   }
 
@@ -164,7 +164,7 @@ const applyKnobs = (primitives: VarMap, knobs: Knobs): VarMap => {
       if (key.startsWith("--ds-space-")) out[key] = scaleRem(out[key], factor);
     }
     // A denser theme may not shrink a control below the 24px target (WCAG 2.5.8).
-    for (const size of ["sm", "md"])
+    for (const size of ["xs", "sm", "md", "lg", "xl"])
       out[`--ds-size-control-${size}`] = scaleRem(
         out[`--ds-size-control-${size}`],
         factor,

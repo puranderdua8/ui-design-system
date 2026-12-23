@@ -64,9 +64,18 @@ const easingKeywords = new Set([
   "ease-in-out",
 ]);
 
-/** `cubic-bezier(x1, y1, x2, y2)` with x in 0..1, or a CSS easing keyword. */
+// A spring curve as the build writes it: points with an optional position.
+const linearPoint = String.raw`${num}(?: ${unsigned}%)?`;
+const linearEasing = new RegExp(
+  `^linear\\(${linearPoint}(?:, ${linearPoint})+\\)$`,
+);
+const maxLinearLength = 2000;
+
+/** `cubic-bezier(x1, y1, x2, y2)` with x in 0..1, a spring's `linear()`, or a CSS easing keyword. */
 const parseEasing = (input: string): string | null => {
   if (easingKeywords.has(input)) return input;
+  if (input.startsWith("linear("))
+    return linearEasing.test(input) ? input : null;
   const match = new RegExp(
     `^cubic-bezier\\(\\s*(${num})\\s*,\\s*(${num})\\s*,\\s*(${num})\\s*,\\s*(${num})\\s*\\)$`,
   ).exec(input);
@@ -149,7 +158,13 @@ const parsers: Record<ValueType, (input: string) => string | null> = {
 export const parseValue = (type: ValueType, input: unknown): string | null => {
   const text =
     typeof input === "number" && Number.isFinite(input) ? String(input) : input;
-  if (typeof text !== "string" || text.length > maxValueLength) return null;
+  if (typeof text !== "string") return null;
+  // Only a spring curve is longer than the rest.
+  const limit =
+    type === "easing" && text.startsWith("linear(")
+      ? maxLinearLength
+      : maxValueLength;
+  if (text.length > limit) return null;
   return parsers[type](text.trim());
 };
 

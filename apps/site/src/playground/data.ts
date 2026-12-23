@@ -1,5 +1,6 @@
-// The four shipped theme maps and the contrast spec, imported statically so the
+// The shipped theme maps and the contrast spec, imported statically so the
 // playground has them all at once (it switches the starting theme without a request).
+import aurora from "@puranderdua/ui/themes/aurora.json";
 import base from "@puranderdua/ui/themes/base.json";
 import corporate from "@puranderdua/ui/themes/corporate.json";
 import nature from "@puranderdua/ui/themes/nature.json";
@@ -12,6 +13,7 @@ export const themeMaps: Record<ThemeName, ThemeJson> = {
   corporate,
   nature,
   quirky,
+  aurora,
 };
 
 export const contrastSpec = pairs as ContrastPairsSpec;

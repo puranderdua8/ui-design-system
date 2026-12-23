@@ -130,7 +130,8 @@ describe("Builder steps (spec 4.4)", () => {
   it("has the choices the spec lists", () => {
     const names = (id: string, group: number) =>
       steps.find((s) => s.id === id)!.groups[group]!.choices.map((c) => c.name);
-    expect(names("start", 0)).toHaveLength(4);
+    // One per shipped look (Aurora is the fifth, added with ui 1.1.0).
+    expect(names("start", 0)).toHaveLength(5);
     expect(names("shape", 0)).toEqual([
       "Sharp",
       "Soft",

@@ -84,7 +84,7 @@ const prefixes: Record<DimensionId, readonly string[]> = {
   shape: ["--ds-radius-"],
   spacing: ["--ds-space-", "--ds-size-control-", "--ds-size-icon-"],
   depth: ["--ds-shadow-"],
-  motion: ["--ds-duration-", "--ds-easing-"],
+  motion: ["--ds-duration-", "--ds-easing-", "--ds-spring-", "--ds-motion-"],
 };
 
 const owns = (dim: DimensionId, key: string): boolean =>
@@ -256,9 +256,9 @@ export const shuffle = (
 
   let start = state.start;
   if (options.colours) {
-    const others = (["base", "corporate", "nature", "quirky"] as const).filter(
-      (name) => name !== state.start,
-    );
+    const others = (
+      ["base", "corporate", "nature", "quirky", "aurora"] as const
+    ).filter((name) => name !== state.start);
     start = others[pick(others.length)]!;
     delete dims.colour;
     delete knobs.brand;

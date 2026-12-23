@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** the site pin of 1.1.0, then S75. See `docs/HANDOFF.md`.
+- **Next session:** S75. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -1278,15 +1278,25 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: site e2e against a deployment; a screen reader.
 - Next: the maintainer merges, tags and publishes; then the site pin.
 
+### S74b: the site pins ui 1.1.0 — 2026-12-23, 12:39 to about 13:00 IST
+
+- Done: `apps/site` on `@puranderdua/ui` 1.1.0; the Builder reads `scopedRoles`, `on` and `or`, types spring curves, and exports the new primitives (D-194); Aurora is offered everywhere the other looks are, with Sora and Manrope.
+- Verified: `pnpm check`; site e2e (641 passed, 7 skipped, three browsers); screenshots at 375 and 1280 px.
+- Not verified: the deployed site; a screen reader; dark mode (the site and the Builder are light only).
+- Next: the maintainer merges and deploys; then S75.
+
 ## Parking lot (out of scope, later)
 
-- S74: the site pin of 1.1.0 needs Builder work: 44 unit tests fail against it, and `evaluateContrast` needs `scopedRoles`.
-- S73: the site cannot offer Aurora until it pins a `ui` that ships it; `themeNames`, fonts and `e2e/themes.spec.ts` in `apps/site` need it then.
+- S74b: the Builder does not check that the chart colours stay apart (`distinct`); only a hand-set chart colour in Studio can break it, and `tokens:check` then rejects the export.
+- S74b: the one-file DTCG export aliases `input.*` roles to primitives, so they no longer follow the `on-raised.*` roles.
+
+- ~~S74: the site pin of 1.1.0 needs Builder work: 44 unit tests fail against it, and `evaluateContrast` needs `scopedRoles`.~~ Fixed in S74b.
+- ~~S73: the site cannot offer Aurora until it pins a `ui` that ships it; `themeNames`, fonts and `e2e/themes.spec.ts` in `apps/site` need it then.~~ Fixed in S74b.
 - S72: `Heading` has no `hero` variant; the role is reached through `.ds-type-hero` or `text-ds-hero`.
 - S72: `ScopedPortal` takes the density from `ThemeScope` only, as with the mode (S69).
-- S72: the pinned Builder exports no override for the new radius, control-size and hero primitives, so an exported theme gets the Base values. Handle with the S71 spring item.
+- ~~S72: the pinned Builder exports no override for the new radius, control-size and hero primitives, so an exported theme gets the Base values. Handle with the S71 spring item.~~ Fixed in S74b.
 - S72: the WebKit state-layer test in `layout.spec.ts` uses the mouse, so it fails with the display off (S69b fixed the `Select` tests only).
-- S71: the pinned Builder exports no `spring.*` override, so an exported Corporate, Nature or Quirky gets the default springs. Handle when the site pins a release with springs.
+- ~~S71: the pinned Builder exports no `spring.*` override, so an exported Corporate, Nature or Quirky gets the default springs. Handle when the site pins a release with springs.~~ Fixed in S74b.
 - S71: springs have no Tailwind bridge and no recipe; add with the first component that moves.
 - S70: status, chart and danger colours are checked on canvas, subtle and raised only; add the other tones when a component draws them there.
 - S70: only the `input.*` roles of the new roles have a Tailwind bridge; bridge the others with the first component that uses them.
@@ -1295,7 +1305,7 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - S69: `ScopedPortal` takes the mode from `ThemeScope` only, not from a `data-ds-mode` on a plain element inside the page.
 - ~~S69: the S66 WebKit timeouts are a click on a Radix `Select` trigger: Playwright reports that `<html>` intercepts pointer events and retries.~~ Cause found and fixed in S69b.
 - S68: the Playground checks and previews light only. An exported theme gets a dark block when built in this repo, and `tokens:check` can reject it in dark although the Playground said it passes.
-- S68: the site's `evaluateContrast` does not know `or` or dark; it needs both when the site takes a package with dark mode (S132 or the pin bump).
+- S68: the site's `evaluateContrast` does not know `or` or dark; it needs both when the site takes a package with dark mode (S132 or the pin bump). `or` added in S74b; dark is left.
 - S68: printing a dark-mode page gives light text on white paper; the print block in `theme.css` only resets tones.
 - S68: shadows (`elevation.*`) are the same in both modes.
 - ~~S66: four WebKit `Select` tests in `packages/ui/e2e/layout.spec.ts` (lines 955, 1085, 1113, 1238) time out on the maintainer's Mac on 2026-12-18 with unchanged sources; they passed earlier that day.~~ Fixed in S69b.

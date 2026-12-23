@@ -12,7 +12,8 @@ export type ThemeJson = {
   refs: Record<string, string>;
 };
 
-export type FontId = "inter" | "plex" | "fraunces" | "nunito" | "bricolage";
+export type FontId =
+  "inter" | "plex" | "fraunces" | "nunito" | "bricolage" | "sora" | "manrope";
 
 /**
  * High-level controls. Every knob is optional: an unset knob (or one at its neutral
@@ -101,7 +102,10 @@ export type ContrastPairsSpec = {
     string,
     { surface: string; surfaceEnd?: string; map: Record<string, string> }
   >;
-  roles?: { fg: string; bg?: string; min: string }[];
+  /** `or` is a second colour: the check passes when either one meets `min`. */
+  roles?: { fg: string; bg?: string; or?: string; min: string }[];
+  /** Like `roles`, checked only in the contexts named in `on`. */
+  scopedRoles?: { fg: string; bg?: string; min: string; on: string[] }[];
   exclusions?: { context: string; fg: string }[];
   scrim?: { fg: string; min: string; strengths: Record<string, number> };
 };

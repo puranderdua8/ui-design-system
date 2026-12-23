@@ -6,6 +6,7 @@
 // - `toCss` has the shape of `themes/<name>.css`: primitives as literals, then the
 //   semantic vars as `var()` references.
 import { shadowAliases, parseShadow } from "./engine";
+import { themeMaps } from "./data";
 import { UnsafeValueError, parseAlias, safeValue, tokenType } from "./grammar";
 import type { ResolvedTheme } from "./types";
 
@@ -130,7 +131,51 @@ const bezier = (raw: string | number): number[] => {
 const family = (raw: string | number): string =>
   String(raw).replace(/'([^']+)'/g, "$1");
 
+/** A number group whose path is the whole var name, split on every "-". */
+const numberRule = (
+  prefix: string,
+  path: string[],
+  file: keyof DtcgFiles = "effects.json",
+): Rule => ({
+  prefix,
+  file,
+  path,
+  type: "number",
+  split: false,
+  value: Number,
+});
+
+// Primitives that `tokens/defaults/` also defines: a theme folder holds one only when it
+// changes it, so it is written only when it differs from Base (which changes none).
+const optional =
+  /^--ds-(?:color-(?:amber|blue|green|viz)-|density-|font-size-hero-|motion-tempo$|radius-(?:xs|xl|2xl)$|size-control-(?:xs|lg|xl)$|spring-|state-layer-)/;
+
+// The build derives these from the springs, so a theme folder never holds them (D-188).
+const derived = /^--ds-motion-spring-/;
+
+/** Whether a theme folder holds this primitive for a theme with this value. */
+export const inThemeFolder = (key: string, value: string | number): boolean =>
+  !derived.test(key) &&
+  !(optional.test(key) && value === themeMaps.base.vars[key]);
+
 const RULES: Rule[] = [
+  {
+    prefix: "--ds-color-viz-light-",
+    file: "color.json",
+    path: ["color", "viz", "light"],
+    type: "color",
+    split: false,
+    value: colour,
+  },
+  numberRule("--ds-density-", ["density"], "dimension.json"),
+  numberRule("--ds-state-layer-", ["state", "layer"]),
+  numberRule("--ds-motion-", ["motion"]),
+  numberRule("--ds-spring-spatial-fast-", ["spring", "spatial", "fast"]),
+  numberRule("--ds-spring-spatial-normal-", ["spring", "spatial", "normal"]),
+  numberRule("--ds-spring-spatial-slow-", ["spring", "spatial", "slow"]),
+  numberRule("--ds-spring-effects-fast-", ["spring", "effects", "fast"]),
+  numberRule("--ds-spring-effects-normal-", ["spring", "effects", "normal"]),
+  numberRule("--ds-spring-effects-slow-", ["spring", "effects", "slow"]),
   {
     prefix: "--ds-color-",
     file: "color.json",
@@ -309,8 +354,14 @@ export const literalSlot = (
   }
 };
 
-/** The themeable primitives as the four DTCG files of a theme folder. */
-export const toDtcg = (theme: ResolvedTheme): DtcgOutput => {
+/**
+ * The themeable primitives as the four DTCG files of a theme folder. `standalone` also
+ * writes the unchanged defaults, for a file that is read without the repo.
+ */
+export const toDtcg = (
+  theme: ResolvedTheme,
+  { standalone = false } = {},
+): DtcgOutput => {
   const files: DtcgFiles = {
     "color.json": {},
     "dimension.json": {},
@@ -319,6 +370,8 @@ export const toDtcg = (theme: ResolvedTheme): DtcgOutput => {
   };
   for (const [key, unchecked] of Object.entries(theme.primitives)) {
     const raw = safeValue(key, unchecked);
+    if (standalone ? derived.test(key) : !inThemeFolder(key, unchecked))
+      continue;
     const rule = RULES.find((candidate) => key.startsWith(candidate.prefix));
     if (!rule) throw new Error(`no DTCG rule for ${key}`);
     let group = files[rule.file];

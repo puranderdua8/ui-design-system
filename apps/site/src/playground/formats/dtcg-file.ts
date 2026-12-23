@@ -43,8 +43,9 @@ const roleSlot = (name: string): string[] => {
 
 export const toDtcgFile = (theme: ResolvedTheme, name = "custom"): DtcgFile => {
   const root: Node = { $description: credit };
-  // The primitives come from the same conversion as the theme-folder export.
-  const { files } = toDtcg(theme);
+  // The primitives come from the same conversion as the theme-folder export. This
+  // file stands alone, so it also holds the defaults a theme folder leaves out.
+  const { files } = toDtcg(theme, { standalone: true });
   for (const file of Object.values(files))
     for (const [group, node] of Object.entries(file)) root[group] = node;
 
@@ -53,8 +54,16 @@ export const toDtcgFile = (theme: ResolvedTheme, name = "custom"): DtcgFile => {
     if (key in theme.primitives) continue;
     const target = theme.refs[key] ?? shadowAliases[key];
     if (target !== undefined) {
-      const slot = primitiveSlot(target);
-      if (slot === null || !(target in theme.primitives))
+      // A role may follow another role (`input.fg`). The file's role names do not
+      // say where the other one is, so it aliases the primitive at the end.
+      let end = target;
+      const seen = new Set([key]);
+      while (!(end in theme.primitives) && !seen.has(end)) {
+        seen.add(end);
+        end = theme.refs[end] ?? shadowAliases[end] ?? end;
+      }
+      const slot = primitiveSlot(end);
+      if (slot === null || !(end in theme.primitives))
         throw new UnsafeValueError(key, target);
       place(
         root,

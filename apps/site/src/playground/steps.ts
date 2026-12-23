@@ -32,6 +32,7 @@ const lookOrder: readonly ThemeName[] = [
   "corporate",
   "nature",
   "quirky",
+  "aurora",
 ];
 
 /** The name of the picture choice a dimension currently has, from the content file. */
