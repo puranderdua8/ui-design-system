@@ -46,7 +46,7 @@ Choose the kind before writing code. **Nothing that matters on first paint may d
 How to choose:
 
 1. No behaviour at all → style only.
-2. It is, or contains, a form control, a button, a link, a table or a heading → enhancer. A native form does not treat a button inside a shadow root as its submit button, and an `aria-labelledby`, `aria-describedby` or `for` id cannot cross a shadow boundary (it fails silently).
+2. It is, or contains, a form control, a button, a link or a table → enhancer. (A heading wrapped only for its look is style only: `<ds-text variant="h2"><h2>`, D-199.) A native form does not treat a button inside a shadow root as its submit button, and an `aria-labelledby`, `aria-describedby` or `for` id cannot cross a shadow boundary (it fails silently).
 3. It floats above the page or needs markup the author should never see → shadow.
 
 Enhancers extend a small base class of our own, not `LitElement`: Lit's server renderer writes a light-DOM Lit element into a shadow root by mistake (trial, 2026-12-16), and a light-DOM Lit element has no slots.

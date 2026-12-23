@@ -204,6 +204,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-196 Token output is built in `packages/tokens`; `ui` and `elements` depend on it at runtime
 - D-197 Element conventions: kinds, files, events, tooltip text in the page, fixed `ds-` prefix
 - D-198 Test rig: consumer apps outside the workspace, one Storybook, the Next app holds a stand-in wrapper
+- D-199 Style-only elements: a heading is wrapped, never replaced; badge variants; generated attribute types
 
 ### D-001
 
@@ -1356,3 +1357,9 @@ The element conventions are spec 2.3 as rewritten in S77, proven on `ds-button` 
 The test rig (S78). (1) `consumers/` is outside the pnpm workspace and installs packed tarballs with npm. A folder with a `consumer.json` and a `package.json` is an app under test. (2) `pnpm check:consumers` is not part of `pnpm check`, because it needs the network; CI runs it in its own job when `tokens`, `elements`, `ui` or the rig change. (3) The server-rendering suite also runs against `next dev`, the only place React reports attribute mismatches. (4) One Storybook: the React one also holds the element stories, so `@storybook/web-components-vite` is not added. (5) `ui` has no element wrappers until S81, so the Next app holds its own Tooltip wrapper and a test-only element with an array property. (6) The Lit server packages of spec 2.6 are installed in `consumers/next` only, at the trial's versions.
 
 **Why:** an app that resolves the workspace would not catch a broken tarball; a second Storybook is a second build and theme setup for plain tags that React 19 already renders; and the three faults of spec 2.6 cannot be planted without a wrapper.
+
+### D-199
+
+The style-only kind (S79). (1) A heading keeps its real tag and `ds-text` wraps it: `<ds-text variant="h2"><h2>…</h2></ds-text>`. `variant` is the look, the tag is the meaning; without `variant` the look is body. This narrows rule 2 of spec 2.2. (2) `ds-badge` variants are `neutral` (outline only, the surface's text colour), `accent`, `success`, `warning`, `info`, `danger`, from existing roles. (3) A style-only element still has a small registered class, so it has properties like the others; its look needs no script. (4) `scripts/build-element-types.mjs` writes `attributes.d.ts` from the manifest, with no framework in it. (5) `ds-stack` lays out its direct children; it has no list form yet.
+
+**Why:** an element that renders the heading would need a level attribute and script, and would hide the outline from the author; a wrapped real tag is complete in the page's HTML.

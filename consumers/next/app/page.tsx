@@ -19,6 +19,19 @@ const Page = () => (
         </Stack>
       </form>
       <Hinted />
+      <ds-stack gap="sm">
+        <ds-text variant="h2">
+          <h2>Orders</h2>
+        </ds-text>
+        <ds-text>
+          <p>The latest order of each customer.</p>
+        </ds-text>
+        <ds-text variant="caption">Updated daily</ds-text>
+        <div>
+          <ds-badge>Draft</ds-badge> <ds-badge variant="success">Paid</ds-badge>{" "}
+          <ds-badge variant="danger">Failed</ds-badge>
+        </div>
+      </ds-stack>
       <Link href="/probe">Probe</Link>
     </Stack>
   </main>

@@ -1,24 +1,19 @@
-// JSX types for the elements' tags, until the package ships them (S81).
+// JSX types for the elements' tags, until ui ships wrappers (S81). The
+// attributes come from the elements' manifest.
 import type { Attributes, HTMLAttributes, Ref } from "react";
-import type {
-  DsButtonSize,
-  DsButtonVariant,
-  DsTooltipPlacement,
-} from "@puranderdua/elements";
+import type { DsElementAttributes } from "@puranderdua/elements/attributes.js";
 
-type Tag<T> = Attributes &
-  HTMLAttributes<HTMLElement> & { ref?: Ref<HTMLElement> } & T;
+type Tags = {
+  [Tag in keyof DsElementAttributes]: Attributes &
+    HTMLAttributes<HTMLElement> & {
+      ref?: Ref<HTMLElement>;
+    } & DsElementAttributes[Tag];
+};
 
 declare module "react" {
   // React declares its JSX types in a namespace.
   namespace JSX {
-    interface IntrinsicElements {
-      "ds-button": Tag<{
-        variant?: DsButtonVariant;
-        size?: DsButtonSize;
-        loading?: "";
-      }>;
-      "ds-tooltip": Tag<{ placement?: DsTooltipPlacement }>;
-    }
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+    interface IntrinsicElements extends Tags {}
   }
 }

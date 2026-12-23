@@ -91,7 +91,30 @@ ${modules.map((m) => `<script type="module" src="${m}"></script>`).join("\n")}
 <body>${body}</body>
 </html>`;
 
+const sample = `<ds-stack id="stack" gap="lg">
+  <ds-text variant="h2" id="title"><h2>Orders</h2></ds-text>
+  <ds-text id="body"><p>Body text</p></ds-text>
+  <ds-text variant="caption" id="caption">Caption</ds-text>
+  <ds-text hidden>Not shown</ds-text>
+  <div>
+    <ds-badge id="neutral">Draft</ds-badge>
+    <ds-badge variant="accent">New</ds-badge>
+    <ds-badge variant="success" id="success">Paid</ds-badge>
+    <ds-badge variant="warning">Due</ds-badge>
+    <ds-badge variant="info">Sent</ds-badge>
+    <ds-badge variant="danger">Failed</ds-badge>
+  </div>
+</ds-stack>`;
+
+// The style-only elements, on a page with no script at all.
+const style = `${page([]).split("<body>")[0]}<body><main style="padding:1rem">
+${sample}
+<div id="dark" data-ds-mode="dark" style="background:var(--ds-surface-canvas);padding:1rem">${sample.replaceAll(/ id="\w+"/g, "")}</div>
+<div id="compact" data-ds-density="compact"><ds-stack><span>a</span><span>b</span></ds-stack></div>
+</main></body></html>`;
+
 const pages = {
+  "/style.html": style,
   "/default.html": page(["/one/index.js"]),
   "/native.html": page(["/one/native/index.js"], polyfill),
   "/twice.html": page(["/one/index.js", "/two/index.js"]),

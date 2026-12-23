@@ -18,7 +18,13 @@ const properties = (element) =>
   names(element.members.filter((m) => m.kind === "field" && !m.static));
 
 test("every element has its kind and three lines of guidance", () => {
-  assert.deepEqual(Object.keys(elements).sort(), ["ds-button", "ds-tooltip"]);
+  assert.deepEqual(Object.keys(elements).sort(), [
+    "ds-badge",
+    "ds-button",
+    "ds-stack",
+    "ds-text",
+    "ds-tooltip",
+  ]);
   for (const [tag, { ds }] of Object.entries(elements)) {
     assert.match(ds.kind, /^(style|enhancer|shadow)$/, tag);
     for (const key of ["when", "notWhen", "pairsWith"])
@@ -42,6 +48,33 @@ test("ds-tooltip lists attributes, properties, events, slots and parts", () => {
   assert.deepEqual(names(tooltip.events).sort(), ["ds-close", "ds-open"]);
   assert.deepEqual(names(tooltip.slots), ["", "content"]);
   assert.deepEqual(names(tooltip.cssParts), ["tooltip"]);
+});
+
+test("the style-only elements list their attributes", () => {
+  for (const [tag, expected] of [
+    ["ds-badge", ["variant"]],
+    ["ds-stack", ["gap", "align"]],
+    ["ds-text", ["variant"]],
+  ]) {
+    assert.equal(elements[tag].ds.kind, "style", tag);
+    assert.deepEqual(names(elements[tag].attributes), expected, tag);
+    assert.deepEqual(
+      properties(elements[tag]).sort(),
+      [...expected].sort(),
+      tag,
+    );
+  }
+});
+
+test("the attribute types come from the manifest", () => {
+  const types = readFileSync(
+    new URL("../dist/attributes.d.ts", import.meta.url),
+    "utf8",
+  );
+  for (const tag of Object.keys(elements))
+    assert.ok(types.includes(`"${tag}": {`), tag);
+  assert.match(types, /"gap"\?: "xs"\|"sm"\|"md"\|"lg"\|"xl";/);
+  assert.match(types, /"loading"\?: "";/);
 });
 
 test("paths point at published files, and the version matches", async () => {

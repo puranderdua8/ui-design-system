@@ -1,16 +1,16 @@
 # Handoff
 
-Updated: S78, commit 98828ff
+Updated: S79, commit 624960f
 
 ## Now
 
-S78 is done, in an open PR: `consumers/` (plain HTML and Next.js on the packed tarballs), `pnpm check:consumers` with the server-rendering suite, element stories in Storybook, a CI job (D-198). Nothing is published.
+S79 is done, in an open PR: `ds-stack`, `ds-text` and `ds-badge`, style only (D-199), with attribute types from the manifest and a React parity page in `consumers/next`. Nothing is published.
 
 ## Next
 
-1. Maintainer: merge the S78 PR.
+1. Maintainer: merge the S79 PR.
 2. Maintainer, before S81: add tag rules `tokens-v*` and `elements-v*` to the `npm-publish` environment (`docs/releasing.md`).
-3. S79. Read its section of `docs/PLAN.md`.
+3. S80. Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
@@ -29,7 +29,7 @@ S78 is done, in an open PR: `consumers/` (plain HTML and Next.js on the packed t
 
 ## Open
 
-- A role that dark changes is listed in every theme's switch; only a default role may alias it.
+- `next-dev-firefox` "/ hydrates" timed out waiting for the page in some full `check:consumers` runs; 30 repeats alone passed. CI fails on flaky tests.
 - Theme files on `main` hold the same content as ui 1.1.0 in another order (since S74c).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.
@@ -37,4 +37,4 @@ S78 is done, in an open PR: `consumers/` (plain HTML and Next.js on the packed t
 
 ## Proof
 
-- `pnpm check` and `pnpm check:consumers`, 2026-12-23 (site e2e, `check:rsc`, `clean-install.sh` not run).
+- `pnpm check` 2026-12-23: passed. `pnpm check:consumers`: 57 of 57, with the timeout above in other runs (site e2e, `check:rsc`, `clean-install.sh` not run).
