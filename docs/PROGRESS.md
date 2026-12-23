@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S78. See `docs/HANDOFF.md`.
+- **Next session:** S79. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -135,7 +135,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S75 Trial and gate G1                                                        | M25       | ☑      |
 | S76 Three packages                                                           | M25       | ☑      |
 | S77 Conventions and manifest                                                 | M25       | ☑      |
-| S78 Test rig                                                                 | M25       | ☐      |
+| S78 Test rig                                                                 | M25       | ☑      |
 | S79 Style-only kind                                                          | M25       | ☐      |
 | S80 Enhancer kind                                                            | M25       | ☐      |
 | S81 React wrappers, first elements release                                   | M25       | ☐      |
@@ -1308,9 +1308,16 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: Safari itself, a screen reader, the spec 4.4 lines listed in the parking lot.
 - Next: S78.
 
+### S78: test rig — 2026-12-23, 20:13 to 20:27 IST
+
+- Done: `consumers/` (plain HTML and Next.js on the packed tarballs), `pnpm check:consumers`, the server-rendering suite, element stories in the existing Storybook, a `consumers` CI job (D-198).
+- Verified: `pnpm check`; 48 rig tests in three browsers (49 s locally); the three planted faults each failed the suite; a third app needed only a folder and its URL. Evidence: `docs/evidence/release-3-s78-rig/`.
+- Not verified: Safari itself, a screen reader.
+- Next: S79.
+
 ## Parking lot (out of scope, later)
 
-- S77: `ds-button` and `ds-tooltip` have no axe, right-to-left, forced-colours, print or per-theme and tone tests (spec 4.4). Add with the S78 rig.
+- S77: `ds-button` and `ds-tooltip` have no right-to-left, forced-colours, print or per-theme and tone tests (spec 4.4). S78 added axe (stories and consumer apps).
 - S77: the tooltip does not open on touch, does not follow a scroll and does not use anchor positioning (S92, D-197).
 - S77: the configurable tag prefix (spec 2.8) is not built (D-197).
 

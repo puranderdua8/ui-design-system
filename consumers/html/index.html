@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consumer app</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="stylesheet"
+      href="/node_modules/@puranderdua/tokens/dist/layers.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/node_modules/@puranderdua/tokens/dist/themes/base.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/node_modules/@puranderdua/elements/dist/styles.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: var(--ds-surface-canvas);
+        color: var(--ds-text-primary);
+        font-family: var(--ds-font-family-body);
+      }
+      main,
+      form {
+        display: grid;
+        gap: 1rem;
+        justify-items: start;
+      }
+      main {
+        padding: 4rem 1rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "@puranderdua/elements": "/node_modules/@puranderdua/elements/dist/index.js",
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/lit-element.js": "/node_modules/lit-element/lit-element.js",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module">
+      import "@puranderdua/elements";
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Consumer app</h1>
+      <form>
+        <label for="name">Name</label>
+        <input id="name" name="name" />
+        <ds-button><button type="submit">Save</button></ds-button>
+        <ds-button variant="secondary">
+          <button type="reset">Reset</button>
+        </ds-button>
+      </form>
+      <ds-tooltip>
+        <ds-button variant="secondary">
+          <button type="button">Archive</button>
+        </ds-button>
+        <span slot="content">Hidden from lists, not deleted</span>
+      </ds-tooltip>
+    </main>
+  </body>
+</html>

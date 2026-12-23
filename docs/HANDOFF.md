@@ -1,16 +1,16 @@
 # Handoff
 
-Updated: S77, commit 580d7f5
+Updated: S78, commit 98828ff
 
 ## Now
 
-S77 is done, in an open PR: `ds-button`, a minimal `ds-tooltip`, the element conventions (spec 2.3, D-197) and `custom-elements.json`. Nothing is published.
+S78 is done, in an open PR: `consumers/` (plain HTML and Next.js on the packed tarballs), `pnpm check:consumers` with the server-rendering suite, element stories in Storybook, a CI job (D-198). Nothing is published.
 
 ## Next
 
-1. Maintainer: merge the S77 PR.
+1. Maintainer: merge the S78 PR.
 2. Maintainer, before S81: add tag rules `tokens-v*` and `elements-v*` to the `npm-publish` environment (`docs/releasing.md`).
-3. S78. Read its section of `docs/PLAN.md`.
+3. S79. Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
@@ -37,4 +37,4 @@ S77 is done, in an open PR: `ds-button`, a minimal `ds-tooltip`, the element con
 
 ## Proof
 
-- `pnpm check`, 2026-12-23 (site e2e, `check:rsc` and `clean-install.sh` not run).
+- `pnpm check` and `pnpm check:consumers`, 2026-12-23 (site e2e, `check:rsc`, `clean-install.sh` not run).

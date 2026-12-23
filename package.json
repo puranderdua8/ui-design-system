@@ -14,6 +14,7 @@
     "tokens:build": "node scripts/build-tokens.mjs",
     "tokens:check": "node scripts/check-tokens.mjs",
     "check:rsc": "scripts/check-rsc.sh",
+    "check:consumers": "node scripts/check-consumers.mjs",
     "smoke:prod": "SITE_URL=${SITE_URL:-https://ui-design-system-beta.vercel.app} pnpm --filter site exec playwright test e2e/smoke.spec.ts e2e/showcase.spec.ts e2e/production.spec.ts",
     "knip": "knip",
     "upstream:diff": "node scripts/upstream-diff.mjs",
