@@ -1,0 +1,45 @@
+// Writes dist/custom-elements.json (spec 5.1). Our own facts sit under `ds` on
+// each element: its kind and three lines of guidance, from JSDoc tags.
+const TAGS = {
+  dsKind: "kind",
+  dsWhen: "when",
+  dsNotWhen: "notWhen",
+  dsPairsWith: "pairsWith",
+};
+
+const dsFields = {
+  name: "ds-fields",
+  analyzePhase({ ts, node, moduleDoc }) {
+    if (!ts.isClassDeclaration(node)) return;
+    const found = {};
+    for (const tag of ts.getJSDocTags(node)) {
+      const key = TAGS[tag.tagName.text];
+      if (key) found[key] = ts.getTextOfJSDocComment(tag.comment)?.trim();
+    }
+    if (!Object.keys(found).length) return;
+    moduleDoc.declarations.find((d) => d.name === node.name.text).ds = found;
+  },
+  // Point at the published files, not at the sources.
+  packageLinkPhase({ customElementsManifest }) {
+    const published = (path) =>
+      path?.replace(/^\/?src\//, "").replace(/\.ts$/, ".js");
+    const walk = (value) => {
+      if (!value || typeof value !== "object") return;
+      // Private fields are not part of the element.
+      if (Array.isArray(value.members))
+        value.members = value.members.filter((m) => !m.name.startsWith("#"));
+      for (const key of ["path", "module"])
+        if (typeof value[key] === "string") value[key] = published(value[key]);
+      Object.values(value).forEach(walk);
+    };
+    walk(customElementsManifest);
+  },
+};
+
+export default {
+  globs: ["src/**/*.ts"],
+  exclude: ["src/**/*.d.ts"],
+  outdir: "dist",
+  litelement: true,
+  plugins: [dsFields],
+};

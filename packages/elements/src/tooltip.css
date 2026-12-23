@@ -1,0 +1,24 @@
+:host {
+  display: inline-block;
+}
+
+/* An overlay takes the raised roles wherever it sits (spec 4.2). */
+.panel {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  max-inline-size: calc(var(--ds-space-24) * 3);
+  margin: var(--ds-menu-offset) 0;
+  padding: var(--ds-space-1-5) var(--ds-space-2);
+  overflow: visible;
+  border: var(--ds-border-width-default) solid var(--ds-border-default);
+  border-radius: var(--ds-radius-control);
+  background-color: var(--ds-surface-raised);
+  color: var(--ds-on-raised-text-primary);
+  box-shadow: var(--ds-elevation-overlay);
+  font-family: var(--ds-type-label-font-family);
+  font-size: var(--ds-type-label-font-size);
+  font-weight: var(--ds-type-label-font-weight);
+  line-height: var(--ds-type-label-line-height);
+  text-align: start;
+}

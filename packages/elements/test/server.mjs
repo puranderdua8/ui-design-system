@@ -1,22 +1,32 @@
-// Builds the sample element and serves both outputs as plain files: no bundler,
-// which would transform the CSS import this test is about.
+// Builds the elements and serves both outputs as plain files: no bundler, which
+// would transform the CSS import these tests are about.
 // Usage: node test/server.mjs <port>
-import { readFile, realpath } from "node:fs/promises";
+import { cp, readFile, realpath, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildElements } from "../../../scripts/build-elements.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const out = join(here, ".out");
-buildElements(join(here, "sample"), out);
+const out = join(here, ".out/one");
+const two = join(here, ".out/two");
+buildElements(join(here, "../src"), out);
+// A second copy of the package at another version, for the duplicate test.
+await cp(out, two, { recursive: true, force: true });
+await writeFile(
+  join(two, "internal/version.js"),
+  'export const version = "9.9.9";\n',
+);
 
 // lit's own dependencies sit beside it in pnpm's store.
 const modules = join(here, "../node_modules");
 const store = dirname(await realpath(join(modules, "lit")));
 const shims = await realpath(join(modules, "es-module-shims"));
+const tokens = join(here, "../../tokens/src/generated");
 const roots = {
-  "/out/": out,
+  "/one/": out,
+  "/two/": two,
+  "/tokens/": tokens,
   "/npm/es-module-shims/": shims,
   "/npm/": store,
 };
@@ -41,21 +51,50 @@ const polyfill = `<script type="module">
   });
 </script>`;
 
-const page = (module, extra = "") => `<!doctype html>
+const body = `<main style="display:grid;gap:1.5rem;justify-items:start;padding:4rem 1rem">
+  <form id="form" action="/default.html">
+    <ds-button><button type="submit">Save</button></ds-button>
+    <ds-button variant="secondary" size="sm"><button type="button">Cancel</button></ds-button>
+    <ds-button id="busy" loading><button type="submit">Saving</button></ds-button>
+    <ds-button><button type="button" disabled>Disabled</button></ds-button>
+  </form>
+  <ds-tooltip id="plain">
+    <ds-button><button type="button">Archive</button></ds-button>
+    <span slot="content">Hidden from lists, not deleted</span>
+  </ds-tooltip>
+  <p id="help">Opens in this tab.</p>
+  <ds-tooltip id="authored" placement="bottom">
+    <a href="#help" aria-describedby="help own">Help</a>
+    <span slot="content" id="own">Read the guide</span>
+  </ds-tooltip>
+  <div data-ds-mode="dark" style="background:var(--ds-surface-canvas);color:var(--ds-text-primary);padding:3rem 1rem;justify-self:stretch">
+    <ds-button><button type="button">Dark</button></ds-button>
+    <ds-button variant="secondary"><button type="button">Dark secondary</button></ds-button>
+    <ds-tooltip id="dark"><ds-button><button type="button">Dark hint</button></ds-button><span slot="content">On a dark surface</span></ds-tooltip>
+  </div>
+</main>`;
+
+const page = (modules, extra = "") => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>ds-sample</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ds elements</title>
+<link rel="stylesheet" href="/tokens/layers.css">
+<link rel="stylesheet" href="/tokens/themes/base.css">
+<link rel="stylesheet" href="/one/styles.css">
+<style>body{margin:0;background:var(--ds-surface-canvas);color:var(--ds-text-primary);font-family:var(--ds-font-family-body)}</style>
 <script type="importmap">${JSON.stringify({ imports })}</script>
 ${extra}
-<script type="module" src="${module}"></script>
+${modules.map((m) => `<script type="module" src="${m}"></script>`).join("\n")}
 </head>
-<body><ds-sample>Sample</ds-sample></body>
+<body>${body}</body>
 </html>`;
 
 const pages = {
-  "/default.html": page("/out/ds-sample.js"),
-  "/native.html": page("/out/native/ds-sample.js", polyfill),
+  "/default.html": page(["/one/index.js"]),
+  "/native.html": page(["/one/native/index.js"], polyfill),
+  "/twice.html": page(["/one/index.js", "/two/index.js"]),
 };
 const types = { ".js": "text/javascript", ".css": "text/css" };
 

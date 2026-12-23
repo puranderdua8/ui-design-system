@@ -103,6 +103,16 @@ export function buildElements(
         : code,
     );
   }
+  // `<name>.global.css` styles the page, not a shadow root: enhancers and the
+  // `:not(:defined)` rules. One file for an app to load.
+  writeFileSync(
+    join(outDir, "styles.css"),
+    list(srcDir)
+      .filter((f) => f.endsWith(".global.css"))
+      .sort()
+      .map((f) => readFileSync(f, "utf8"))
+      .join("\n"),
+  );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

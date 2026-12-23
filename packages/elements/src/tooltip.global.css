@@ -1,0 +1,11 @@
+/* Before the script runs the hint is hidden and takes no space; the control
+   takes its own. */
+@layer ds.components {
+  ds-tooltip:not(:defined) {
+    display: inline-block;
+  }
+
+  ds-tooltip:not(:defined) > [slot="content"] {
+    display: none;
+  }
+}
