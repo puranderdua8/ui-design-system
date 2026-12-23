@@ -520,7 +520,7 @@ const normalise = (vars: VarMap): VarMap =>
 // value it already has, which the engine does not write.
 const defaultNames = new Set(
   readFileSync(
-    join(repo, "packages/ui/src/styles/generated/defaults.css"),
+    join(repo, "packages/tokens/src/generated/defaults.css"),
     "utf8",
   ).match(/--ds-[\w-]+(?=:)/g),
 );

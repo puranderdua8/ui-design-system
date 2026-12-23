@@ -11,7 +11,7 @@ const read = (path: string) =>
 const themes = Object.fromEntries(
   ["base", "corporate", "nature", "quirky", "aurora"].map((name) => [
     name,
-    JSON.parse(read(`../src/styles/generated/themes/${name}.json`)) as Theme,
+    JSON.parse(read(`../../tokens/src/generated/themes/${name}.json`)) as Theme,
   ]),
 );
 

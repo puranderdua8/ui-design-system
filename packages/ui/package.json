@@ -75,6 +75,7 @@
     "vitest-axe": "^0.1.0"
   },
   "dependencies": {
+    "@puranderdua/tokens": "workspace:^",
     "@radix-ui/react-alert-dialog": "^1.2.1",
     "@radix-ui/react-checkbox": "^1.4.1",
     "@radix-ui/react-direction": "^1.2.0",

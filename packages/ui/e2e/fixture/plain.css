@@ -1,9 +1,9 @@
 /* The plain HTML case: theme files only, no Tailwind and no React. */
-@import "../../src/styles/generated/themes/base.css";
-@import "../../src/styles/generated/themes/corporate.css";
-@import "../../src/styles/generated/themes/nature.css";
-@import "../../src/styles/generated/themes/quirky.css";
-@import "../../src/styles/generated/themes/aurora.css";
+@import "../../../tokens/src/generated/themes/base.css";
+@import "../../../tokens/src/generated/themes/corporate.css";
+@import "../../../tokens/src/generated/themes/nature.css";
+@import "../../../tokens/src/generated/themes/quirky.css";
+@import "../../../tokens/src/generated/themes/aurora.css";
 
 .box {
   background: var(--ds-surface-canvas);

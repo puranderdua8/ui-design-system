@@ -1,6 +1,6 @@
 # packages/ui — component rules
 
-`@puranderdua/ui` ships every component plus `foundations.css` (Tailwind bridge and recipes) and one CSS and one JSON file per theme (D-055). Components are in `src/components/`, `cn()` in `src/lib/utils.ts`, the hand-written bridge and recipes in `src/styles/theme.css`. `src/styles/generated/` is generated. These rules hold for the React components until they are ported (D-166); Release 3 working rules are in `docs/PLAN.md`.
+`@puranderdua/ui` ships every component plus `foundations.css` (Tailwind bridge and recipes) and one CSS and one JSON file per theme (D-055). Components are in `src/components/`, `cn()` in `src/lib/utils.ts`, the hand-written bridge and recipes in `src/styles/theme.css`. The theme files come from `@puranderdua/tokens` (`packages/tokens/src/generated/`, never edited by hand) and the build copies them. These rules hold for the React components until they are ported (D-166); Release 3 working rules are in `docs/PLAN.md`.
 
 - **Themes live only in tokens (D-048).** Components never branch on the theme.
 - **React 19 only.** `ref` is a plain prop; no `forwardRef`. Peer dep is `^19`.

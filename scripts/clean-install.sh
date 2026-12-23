@@ -1,19 +1,23 @@
 #!/usr/bin/env bash
 # Clean-install check (S9; package only since S13, D-055).
 #
-# A fresh Next.js app installs @puranderdua/ui from npm and imports its
-# foundations.css. It is built, served with `next start`, fetched over HTTP and
-# checked for the expected markup, CSS and basic accessibility (axe, structural rules).
+# A fresh Next.js app installs the packages and imports ui's foundations.css. It
+# is built, served with `next start`, fetched over HTTP and checked for the
+# expected markup, CSS and basic accessibility (axe, structural rules).
+#
+# By default the three packages are packed from this checkout (needs `pnpm
+# install`). VERSION=<x.y.z> installs that published @puranderdua/ui from npm
+# instead, with whatever it depends on.
 #
 # Usage: scripts/clean-install.sh
-# Env:   VERSION, CNA_VERSION (pinned defaults),
-#        TARBALL=<abs path to a packed .tgz> installs that instead of the npm release
-#        (pre-release check: pnpm --filter @puranderdua/ui pack),
-#        KEEP=1 keeps the temp dir, EVIDENCE=<file.md> writes the sanitized log.
+# Env:   VERSION, CNA_VERSION (pinned default), KEEP=1 keeps the temp dir,
+#        EVIDENCE=<file.md> writes the sanitized log.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-VERSION="${VERSION:-$(node -p "require('$REPO_ROOT/packages/ui/package.json').version")}"
+VERSION="${VERSION:-}"
+SOURCE="${VERSION:+the published @puranderdua/ui@$VERSION}"
+SOURCE="${SOURCE:-tarballs packed from the checkout}"
 CNA_VERSION="${CNA_VERSION:-16.4.6}"
 AXE_VERSION="4.14.0"
 JSDOM_VERSION="27.0.0"
@@ -48,7 +52,7 @@ write_evidence() {
   {
     echo "# Clean-install evidence — $(date +%F)"
     echo
-    echo "Produced by \`scripts/clean-install.sh\` against the published npm package. Result: **$result**."
+    echo "Produced by \`scripts/clean-install.sh\` against $SOURCE. Result: **$result**."
     echo
     echo '```text'
     # Strip colour codes, carriage returns, trailing spaces and the temp path.
@@ -67,8 +71,18 @@ fail() { echo "FAIL: $*"; exit 1; }
 has() { grep -qF -- "$2" "$1"; }
 expect() { has "$1" "$2" || fail "$1 does not contain: $2"; echo "ok: $(basename "$1") contains: $2"; }
 
-echo "version=$VERSION create-next-app=$CNA_VERSION"
+echo "source=$SOURCE create-next-app=$CNA_VERSION"
 echo "node=$(node -v) npm=$(npm -v)"
+
+PACKAGES=("@puranderdua/ui@$VERSION")
+if [ -z "$VERSION" ]; then
+  step "Build and pack the three packages"
+  # In dependency order: ui copies its theme files from tokens.
+  for name in tokens elements ui; do
+    (cd "$REPO_ROOT/packages/$name" && pnpm build >/dev/null && pnpm pack --pack-destination "$WORK" >/dev/null)
+  done
+  PACKAGES=("$WORK"/puranderdua-{tokens,elements,ui}-*.tgz)
+fi
 
 step "Checker tools (axe-core, jsdom) outside the app"
 mkdir -p "$WORK/tools"
@@ -159,7 +173,8 @@ step "create-next-app $CNA_VERSION (TypeScript, Tailwind, App Router, src dir, n
 new_app app-package
 APP_B="$WORK/app-package"
 cd "$APP_B"
-npm i "${TARBALL:-@puranderdua/ui@$VERSION}"
+npm i "${PACKAGES[@]}"
+npm ls @puranderdua/ui @puranderdua/tokens
 # Two documented setups at once (R20): no `@source` line, because foundations.css
 # scans its own folder, and a palette reset placed before the package imports
 # (after them it would delete every ds-* colour utility). The class checks in

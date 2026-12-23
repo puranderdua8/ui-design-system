@@ -23,7 +23,7 @@ import { loadResolver } from "./lib/resolver.mjs";
 import { springTokens } from "./lib/spring.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_OUT = join(root, "packages/ui/src/styles/generated");
+const DEFAULT_OUT = join(root, "packages/tokens/src/generated");
 
 const FORMAT = "css/variables-ds";
 const MAP_FORMAT = "json/theme-map";

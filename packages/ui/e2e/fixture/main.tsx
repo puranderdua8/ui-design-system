@@ -40,11 +40,11 @@ import {
   ToggleGroupItem,
   type SectionTone,
 } from "../../src";
-import aurora from "../../src/styles/generated/themes/aurora.json";
-import base from "../../src/styles/generated/themes/base.json";
-import corporate from "../../src/styles/generated/themes/corporate.json";
-import nature from "../../src/styles/generated/themes/nature.json";
-import quirky from "../../src/styles/generated/themes/quirky.json";
+import aurora from "../../../tokens/src/generated/themes/aurora.json";
+import base from "../../../tokens/src/generated/themes/base.json";
+import corporate from "../../../tokens/src/generated/themes/corporate.json";
+import nature from "../../../tokens/src/generated/themes/nature.json";
+import quirky from "../../../tokens/src/generated/themes/quirky.json";
 import "./fixture.css";
 
 // `?case=<name>&w=<px>` renders one case inside a frame of that width, so the

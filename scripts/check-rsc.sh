@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # React Server Components check (S22, D-065).
 #
-# Packs the local package, installs the tarball into a fresh Next.js app and
+# Packs the three local packages, installs the tarballs into a fresh Next.js app and
 # renders a Server Component page that imports Text, Heading (server components)
 # and Field, Input (client components). It checks that the built files keep
 # "use client" exactly where it belongs, that `next build` accepts the page, and
@@ -34,10 +34,15 @@ has() { grep -qF -- "$2" "$1"; }
 expect() { has "$1" "$2" || fail "$(basename "$1") does not contain: $2"; echo "ok: $(basename "$1") contains: $2"; }
 reject() { if has "$1" "$2"; then fail "$(basename "$1") must not contain: $2"; fi; echo "ok: $(basename "$1") does not contain: $2"; }
 
-step "Build and pack the package"
-(cd "$REPO_ROOT/packages/ui" && pnpm build >/dev/null && pnpm pack --pack-destination "$WORK" >/dev/null)
+step "Build and pack the three packages"
+# In dependency order: ui copies its theme files from tokens.
+for name in tokens elements ui; do
+  (cd "$REPO_ROOT/packages/$name" && pnpm build >/dev/null && pnpm pack --pack-destination "$WORK" >/dev/null)
+done
 TARBALL="$(ls "$WORK"/puranderdua-ui-*.tgz)"
-echo "tarball: $(basename "$TARBALL")"
+TOKENS="$(ls "$WORK"/puranderdua-tokens-*.tgz)"
+ELEMENTS="$(ls "$WORK"/puranderdua-elements-*.tgz)"
+echo "tarballs: $(basename "$TARBALL") $(basename "$TOKENS") $(basename "$ELEMENTS")"
 
 step "Directives in the packed files"
 mkdir "$WORK/unpacked"
@@ -71,7 +76,14 @@ step "create-next-app $CNA_VERSION and install the tarball"
   --import-alias "@/*" --use-npm --disable-git --yes)
 APP="$WORK/app"
 cd "$APP"
-npm i "$TARBALL"
+npm i "$TOKENS" "$ELEMENTS" "$TARBALL"
+# ui and elements must resolve to the packed tokens, and the other two load.
+npm ls @puranderdua/tokens
+node --input-type=module -e '
+await import("@puranderdua/elements");
+import.meta.resolve("@puranderdua/tokens/themes/base.css");
+console.log("ok: elements imports and tokens resolves");
+'
 # A non-Base theme: the consumer imports foundations plus exactly one theme CSS
 # file (S32). The theme JSON export must resolve through the package `exports`.
 cat >src/app/globals.css <<'CSS'

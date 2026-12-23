@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildTokens } from "./build-tokens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const committed = join(root, "packages/ui/src/styles/generated");
+const committed = join(root, "packages/tokens/src/generated");
 // Child scripts print their own diagnostics; exit with their status instead
 // of adding a stack trace from execFileSync.
 let tmp; // temp build dir, removed on every exit path

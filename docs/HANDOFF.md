@@ -1,16 +1,16 @@
 # Handoff
 
-Updated: S75, commit 4e83570
+Updated: S76, commit c1eaee7
 
 ## Now
 
-S75 is done and G1 is **go** (D-195), in an open PR. The trial is in `docs/evidence/2026-12-23-elements-trial.md`; NVDA was not run.
+S76 is done, in an open PR: `tokens`, `elements` (empty) and `ui`, at tokens 0.1.0 and elements 0.1.0, none published (D-196). `release.yml` has not run with the new tags.
 
 ## Next
 
-1. Maintainer: merge the S75 PR.
-2. Maintainer: the one-time npm setup for the two new packages, step 1 only (runbook, "New npm packages").
-3. S76. Read its section of `docs/PLAN.md`.
+1. Maintainer: merge the S76 PR.
+2. Maintainer, before S81: add tag rules `tokens-v*` and `elements-v*` to the `npm-publish` environment (`docs/releasing.md`).
+3. S77. Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
@@ -28,13 +28,13 @@ S75 is done and G1 is **go** (D-195), in an open PR. The trial is in `docs/evide
 
 ## Open
 
-- The report asks for a change to spec 2.9: an enhancer wrapper has to render ids and ARIA.
+- The trial report asks for a change to spec 2.9: an enhancer wrapper has to render ids and ARIA.
 - A role that dark changes is listed in every theme's switch; only a default role may alias it.
-- S86 scores the saved runs. One run per prompt, under the conditions in D-181.
-- `evals/baseline-1.0/` is git-ignored: S86 must run where the folder still exists.
+- Theme files on `main` hold the same content as ui 1.1.0 in another order (since S74c).
+- S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.
 - T0 and T1 have not run; the T1 findings (S62, second half) are open.
 
 ## Proof
 
-- `pnpm check`, 2026-12-23, after the report (site e2e not run: no site change).
+- `pnpm check`, `check:rsc` and `clean-install.sh`, 2026-12-23 (site e2e not run).

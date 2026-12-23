@@ -1,7 +1,9 @@
 name: Release
 
-# Publishes @puranderdua/ui when the maintainer pushes a tag `v<version>` and approves the
-# `npm-publish` deployment. Trusted publishing (OIDC): there is no npm token.
+# Publishes one package when the maintainer pushes its tag and approves the `npm-publish`
+# deployment: `v<version>` is @puranderdua/ui, `tokens-v<version>` is @puranderdua/tokens and
+# `elements-v<version>` is @puranderdua/elements. A version with a hyphen goes to the npm tag
+# `next`. Trusted publishing (OIDC): there is no npm token.
 #
 # Two jobs (R40). `verify` runs the whole toolchain (install, tests, Storybook, a fresh Next app)
 # with no `id-token`, so none of that code can ask for a publishing credential, and uploads the
@@ -9,13 +11,14 @@ name: Release
 # and publishes exactly that tarball.
 on:
   push:
-    tags: ["v*"]
+    tags: ["v*", "tokens-v*", "elements-v*"]
 
 permissions:
   contents: read
 
+# Per tag: a shared group keeps only one waiting run, so a third tag would drop the second.
 concurrency:
-  group: release
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -24,14 +27,34 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
+    outputs:
+      tarball: ${{ steps.package.outputs.tarball }}
+      dist-tag: ${{ steps.package.outputs.dist-tag }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0 # check-handoff needs history (D-178)
-      - name: Tag must equal the package version
+      - name: Choose the package; the tag must equal its version
+        id: package
         env:
           TAG: ${{ github.ref_name }}
-        run: scripts/check-release-tag.sh "$TAG" packages/ui/package.json
+        run: |
+          case "$TAG" in
+            tokens-v*) name=tokens ;;
+            elements-v*) name=elements ;;
+            *) name=ui ;;
+          esac
+          scripts/check-release-tag.sh "$TAG" "packages/$name/package.json"
+          version="$(node -p "require('./packages/$name/package.json').version")"
+          case "$version" in
+            *-*) dist_tag=next ;;
+            *) dist_tag=latest ;;
+          esac
+          {
+            echo "dir=packages/$name"
+            echo "tarball=puranderdua-$name-$version.tgz"
+            echo "dist-tag=$dist_tag"
+          } >> "$GITHUB_OUTPUT"
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -43,12 +66,12 @@ jobs:
       - run: pnpm check
       - run: pnpm check:rsc
       - name: Pack the tarball
-        working-directory: packages/ui
+        working-directory: ${{ steps.package.outputs.dir }}
         run: pnpm pack --pack-destination "$GITHUB_WORKSPACE/release"
       - name: Tarball name must match the tag
         env:
-          TAG: ${{ github.ref_name }}
-        run: test -f "release/puranderdua-ui-${TAG#v}.tgz"
+          TARBALL: ${{ steps.package.outputs.tarball }}
+        run: test -f "release/$TARBALL"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: package-tarball
@@ -80,7 +103,8 @@ jobs:
         run: npm install --global npm@11.5.1
       - name: Publish the verified tarball with provenance
         env:
-          TAG: ${{ github.ref_name }}
+          TARBALL: ${{ needs.verify.outputs.tarball }}
+          DIST_TAG: ${{ needs.verify.outputs.dist-tag }}
         # The leading ./ is required: npm reads `release/x.tgz` as a GitHub `owner/repo` shorthand
         # and runs `git ls-remote` on it (failed the first 0.9.0 publish).
-        run: npm publish "./release/puranderdua-ui-${TAG#v}.tgz" --provenance --access public --loglevel verbose
+        run: npm publish "./release/$TARBALL" --tag "$DIST_TAG" --provenance --access public --loglevel verbose

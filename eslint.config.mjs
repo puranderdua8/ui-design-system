@@ -24,6 +24,7 @@ export default tseslint.config(
       "**/.next/**",
       "**/storybook-static/**",
       "**/generated/**",
+      "packages/elements/test/.out/**",
       ".claude/**",
       "pnpm-lock.yaml",
       // Saved eval output: kept exactly as the run left it (S66).
@@ -33,9 +34,15 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ["scripts/**/*.mjs", "evals/*.mjs", "packages/ui/playground/*.mjs"],
+    files: [
+      "scripts/**/*.mjs",
+      "evals/*.mjs",
+      "packages/ui/playground/*.mjs",
+      "packages/elements/test/*.mjs",
+    ],
     languageOptions: {
       globals: {
+        URL: "readonly",
         console: "readonly",
         process: "readonly",
         fetch: "readonly",
