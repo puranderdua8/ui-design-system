@@ -4,13 +4,12 @@ Updated: S75, commit 4e83570
 
 ## Now
 
-The S75 trial is run and written up in `docs/evidence/2026-12-23-elements-trial.md`, in an open PR. Recommendation: go. **S75 is not done:** the screen reader has not run and G1 is not decided.
+The S75 trial is written up in `docs/evidence/2026-12-23-elements-trial.md`, in an open PR. VoiceOver passed; NVDA was not run. Recommendation: go. **S75 is not done:** G1 is not decided.
 
 ## Next
 
-1. Maintainer: in `../s75-trial/` run `node servers.mjs`, then the screen-reader check on `http://localhost:4761` and `:4760` (report, question 2). Record what was heard.
-2. Maintainer: decide G1 and record it as a D-entry; tick S75 in `PROGRESS.md`.
-3. Then, if go: S76. Its first step is the maintainer's npm setup.
+1. Maintainer: decide G1 and record it as a D-entry; tick S75 in `PROGRESS.md`.
+2. Then, if go: S76. Its first step is the maintainer's npm setup.
 
 ## Do not repeat
 

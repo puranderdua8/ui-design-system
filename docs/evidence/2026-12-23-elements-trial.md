@@ -2,18 +2,18 @@
 
 The trial behind gate **G1**: Button and a text field as enhancers, Dialog as a shadow element, used from plain HTML, Next.js, Vue and Angular. Throwaway code, kept in `s75-trial/` next to the repo and not committed.
 
-## Recommendation: go, once the screen-reader check passes
+## Recommendation: go
 
 | #   | Question                                                             | Answer                                     |
 | --- | -------------------------------------------------------------------- | ------------------------------------------ |
 | 1   | Forms submit with Enter and the button, and reset                    | **Yes**                                    |
-| 2   | VoiceOver and NVDA read label, help and error                        | **Not answered:** no screen reader was run |
+| 2   | VoiceOver and NVDA read label, help and error                        | **Yes** for VoiceOver; NVDA not run        |
 | 3   | Complete in server HTML and streaming, no hydration error, no jump   | **Yes**, under two rules below             |
 | 4   | Theme, dark mode, density and tone reach inside the shadow root      | **Yes**                                    |
 | 5   | Typed React props and events; Vue and Angular without element change | **Yes** (client side only for Vue/Angular) |
 | 6   | Lit plus Dialog under 10 KB compressed                               | **Yes:** 6.6 KB                            |
 
-No answer is a "no". Question 2 is one of the two worth stopping for, so G1 stays open until the maintainer has run it.
+No answer is a "no". The one gap is NVDA, which needs Windows. G1 is the maintainer's decision.
 
 ## What was run
 
@@ -28,9 +28,9 @@ Next.js 16.4.5 (App Router, production and dev), React 19.3.1, Lit 3.3.3, `@lit/
 
 On the Next.js page and the plain HTML page, in three browsers, with JavaScript on and off: Enter and the Save button submit with the expected values, Reset restores the value, an empty `required` field blocks submit. A form slotted into the dialog submits by Enter and by button. A `loading` button does not submit (JavaScript on only: **before the script runs, a server-rendered loading submit button does submit**).
 
-### 2. Screen readers: not answered
+### 2. Screen readers: yes for VoiceOver, NVDA not run
 
-No VoiceOver or NVDA run. What was checked instead, which does not replace it:
+The maintainer ran VoiceOver with Safari and heard what was expected ([what was heard](2026-12-23-screen-reader.md)). Also checked by test:
 
 - In three browsers, the computed accessible name and description of each field match the label, help text and error; the field with an error has `aria-invalid="true"`; the dialog has its name; Escape closes it and focus returns to the opener.
 - Chromium's accessibility tree puts the slotted field inside the named dialog:
@@ -43,8 +43,6 @@ dialog "Edit profile"
     textbox "Nickname" desc="Shown to your team."
     button "Send"
 ```
-
-**To do (maintainer):** in `s75-trial/` run `node servers.mjs`, open `http://localhost:4761` (Next.js) or `http://localhost:4760` (plain HTML), and follow the [screen-reader check](../release-3-runbook.md#screen-reader-check-ten-minutes) on "Full name", "Email" and "Edit profile". Record what was heard. NVDA needs Windows.
 
 ### 3. Server rendering: yes, under two rules
 
@@ -147,4 +145,4 @@ Vue passes `".open": open` and `onDsClose` to `h("ds-dialog", …)`. Angular use
 
 ## Not run
 
-A screen reader, real Safari, a phone, Windows, the script-tag and polyfill route (covered on 2026-12-16), a server-rendered `open` dialog, and whether `ds-close` should fire when the app itself sets `open` to false.
+NVDA, the test suite in real Safari, a phone, Windows, the script-tag and polyfill route (covered on 2026-12-16), a server-rendered `open` dialog, and whether `ds-close` should fire when the app itself sets `open` to false.
