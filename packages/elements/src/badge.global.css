@@ -1,0 +1,52 @@
+/* The coloured variants carry their own fill, so they read on any tone.
+   Neutral has none and takes the surface's text colour. */
+@layer ds.components {
+  ds-badge {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    /* Stays as wide as its words inside a stretching column. */
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    padding-inline: var(--ds-control-xs-padding-x);
+    border: var(--ds-border-width-default) solid var(--ds-border-default);
+    border-radius: var(--ds-radius-pill);
+    color: var(--ds-text-primary);
+    font-family: var(--ds-type-caption-font-family);
+    font-size: var(--ds-type-caption-font-size);
+    line-height: var(--ds-type-caption-line-height);
+    font-weight: var(--ds-control-font-weight);
+    letter-spacing: var(--ds-type-caption-letter-spacing);
+    print-color-adjust: exact;
+  }
+
+  ds-badge[variant="accent"] {
+    border-color: transparent;
+    background: var(--ds-accent-bg);
+    color: var(--ds-accent-fg);
+  }
+  ds-badge[variant="success"] {
+    border-color: var(--ds-feedback-success-border);
+    background: var(--ds-feedback-success-bg);
+    color: var(--ds-feedback-success-fg);
+  }
+  ds-badge[variant="warning"] {
+    border-color: var(--ds-feedback-warning-border);
+    background: var(--ds-feedback-warning-bg);
+    color: var(--ds-feedback-warning-fg);
+  }
+  ds-badge[variant="info"] {
+    border-color: var(--ds-feedback-info-border);
+    background: var(--ds-feedback-info-bg);
+    color: var(--ds-feedback-info-fg);
+  }
+  ds-badge[variant="danger"] {
+    border-color: var(--ds-feedback-danger-border);
+    background: var(--ds-feedback-danger-bg);
+    color: var(--ds-feedback-danger-fg);
+  }
+
+  ds-badge[hidden] {
+    display: none;
+  }
+}

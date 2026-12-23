@@ -39,7 +39,7 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "build": "node ../../scripts/build-elements.mjs && cem analyze --config custom-elements-manifest.config.mjs",
+    "build": "node ../../scripts/build-elements.mjs && cem analyze --config custom-elements-manifest.config.mjs && node ../../scripts/build-element-types.mjs",
     "test:browsers": "node --test test/manifest.test.mjs && playwright test"
   },
   "dependencies": {

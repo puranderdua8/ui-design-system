@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S79. See `docs/HANDOFF.md`.
+- **Next session:** S80. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -136,7 +136,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S76 Three packages                                                           | M25       | ☑      |
 | S77 Conventions and manifest                                                 | M25       | ☑      |
 | S78 Test rig                                                                 | M25       | ☑      |
-| S79 Style-only kind                                                          | M25       | ☐      |
+| S79 Style-only kind                                                          | M25       | ☑      |
 | S80 Enhancer kind                                                            | M25       | ☐      |
 | S81 React wrappers, first elements release                                   | M25       | ☐      |
 | S82 Guidance for every component                                             | M26       | ☐      |
@@ -1315,7 +1315,19 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: Safari itself, a screen reader.
 - Next: S79.
 
+### S79: style-only kind — 2026-12-23, 20:47 to 21:04 IST
+
+- Done: `ds-stack`, `ds-text`, `ds-badge` in `@layer ds.components`; `attributes.d.ts` from the manifest; parity and JavaScript-off tests in `consumers/`; story, screenshots in `evidence/release-3-s79-style-only/` (D-199).
+- Verified: `pnpm check` passed; `pnpm check:consumers` 57 of 57 (Stack, Text and Heading equal the React output in three browsers, also compact and inverse). A planted `display: block` on the stack failed the new tests.
+- Not verified: per-theme screenshots (colour pairs are covered by the contrast matrix). One `next-dev-firefox` load timeout recurs now and then; whether `main` has it is not tested.
+- Next: S80.
+
 ## Parking lot (out of scope, later)
+
+- S79: `check:consumers`, `next-dev-firefox` "/ hydrates" sometimes times out in `waitForLoadState`.
+- From the handoff: a role that dark changes is listed in every theme's switch; only a default role may alias it.
+- S79: `ds-stack` has no list form (React's `Stack as="ul"`); needed by the M31 port.
+- S79: from the import order in `consumers/next`, the `ds` layer follows Tailwind's `utilities`, so an app's utility class cannot override a `ds-*` style (since S77; read, not tested).
 
 - S77: `ds-button` and `ds-tooltip` have no right-to-left, forced-colours, print or per-theme and tone tests (spec 4.4). S78 added axe (stories and consumer apps).
 - S77: the tooltip does not open on touch, does not follow a scroll and does not use anchor positioning (S92, D-197).

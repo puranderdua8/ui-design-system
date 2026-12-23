@@ -47,7 +47,10 @@ export default defineConfig({
         project(
           `${app.name}-${browser}`,
           app.url,
-          app.ssr ? ["rig.spec.ts", "ssr.spec.ts"] : ["rig.spec.ts"],
+          // Parity needs the React components, which the SSR app has.
+          app.ssr
+            ? ["rig.spec.ts", "nojs.spec.ts", "ssr.spec.ts", "parity.spec.ts"]
+            : ["rig.spec.ts", "nojs.spec.ts"],
         ),
         // Attribute mismatches on hydration are only reported in dev.
         ...(app.devUrl
