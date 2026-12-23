@@ -203,6 +203,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-195 Gate G1 is go: the elements are web components
 - D-196 Token output is built in `packages/tokens`; `ui` and `elements` depend on it at runtime
 - D-197 Element conventions: kinds, files, events, tooltip text in the page, fixed `ds-` prefix
+- D-198 Test rig: consumer apps outside the workspace, one Storybook, the Next app holds a stand-in wrapper
 
 ### D-001
 
@@ -1349,3 +1350,9 @@ The element conventions are spec 2.3 as rewritten in S77, proven on `ds-button` 
 - **The tooltip is placed once by script on open.** CSS anchor positioning, a touch trigger and following a scroll are left to S92.
 
 **Why:** `aria-describedby` cannot point from the page into a shadow root; server HTML without the wiring gives a React hydration warning and, without JavaScript, no description (trial, rule B); and an event for an app's own change makes controlled wrappers loop.
+
+### D-198
+
+The test rig (S78). (1) `consumers/` is outside the pnpm workspace and installs packed tarballs with npm. A folder with a `consumer.json` and a `package.json` is an app under test. (2) `pnpm check:consumers` is not part of `pnpm check`, because it needs the network; CI runs it in its own job when `tokens`, `elements`, `ui` or the rig change. (3) The server-rendering suite also runs against `next dev`, the only place React reports attribute mismatches. (4) One Storybook: the React one also holds the element stories, so `@storybook/web-components-vite` is not added. (5) `ui` has no element wrappers until S81, so the Next app holds its own Tooltip wrapper and a test-only element with an array property. (6) The Lit server packages of spec 2.6 are installed in `consumers/next` only, at the trial's versions.
+
+**Why:** an app that resolves the workspace would not catch a broken tarball; a second Storybook is a second build and theme setup for plain tags that React 19 already renders; and the three faults of spec 2.6 cannot be planted without a wrapper.

@@ -51,6 +51,9 @@ importers:
 
   apps/docs:
     dependencies:
+      '@puranderdua/elements':
+        specifier: workspace:*
+        version: link:../../packages/elements
       '@puranderdua/ui':
         specifier: workspace:*
         version: link:../../packages/ui

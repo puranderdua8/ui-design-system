@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@puranderdua/ui/foundations.css";
+@import "@puranderdua/ui/themes/base.css";
+@import "@puranderdua/elements/styles.css";
+
+body {
+  margin: 0;
+  background: var(--ds-surface-canvas);
+  color: var(--ds-text-primary);
+  font-family: var(--ds-font-family-body);
+}

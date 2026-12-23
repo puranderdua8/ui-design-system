@@ -25,6 +25,8 @@ export default tseslint.config(
       "**/storybook-static/**",
       "**/generated/**",
       "packages/elements/test/.out/**",
+      "**/.next-dev/**",
+      "consumers/next/next-env.d.ts",
       ".claude/**",
       "pnpm-lock.yaml",
       // Saved eval output: kept exactly as the run left it (S66).
@@ -39,6 +41,7 @@ export default tseslint.config(
       "evals/*.mjs",
       "packages/ui/playground/*.mjs",
       "packages/elements/test/*.mjs",
+      "consumers/*/*.mjs",
     ],
     languageOptions: {
       globals: {

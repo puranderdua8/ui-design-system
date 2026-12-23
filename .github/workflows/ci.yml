@@ -103,6 +103,51 @@ jobs:
       - name: Shell scripts pass shellcheck
         run: shellcheck scripts/*.sh
 
+  # The consumer apps against the packed tarballs, in three browsers (needs network), so
+  # it only runs when one of the three packages, or the rig itself, changes (S78).
+  consumers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Does this change touch the packages or the rig?
+        id: changes
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" > "$RUNNER_TEMP/changed" &&
+            ! grep -qE '^(packages/(tokens|elements|ui)/|consumers/|scripts/check-consumers\.mjs$)' "$RUNNER_TEMP/changed"; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No change to the packages or the rig; skipping."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.changes.outputs.run == 'true'
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - if: steps.changes.outputs.run == 'true'
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - if: steps.changes.outputs.run == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.changes.outputs.run == 'true'
+        name: Cache Playwright browsers
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: playwright-${{ runner.os }}-
+      # The rig pins the same Playwright version as the workspace, so these are its browsers.
+      - if: steps.changes.outputs.run == 'true'
+        name: Install Playwright browsers
+        run: pnpm --filter site exec playwright install --with-deps chromium firefox webkit
+      - if: steps.changes.outputs.run == 'true'
+        run: pnpm check:consumers
+
   # Packs the three tarballs into a fresh Next app (needs network), so it only runs when a
   # package, the token sources or the script change. Always runs on pushes to main.
   check-rsc:

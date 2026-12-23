@@ -159,6 +159,11 @@ vite.config.ts.timestamp-*
 /packages/ui/coverage/
 /packages/elements/test-results/
 /packages/elements/test/.out/
+/consumers/test-results/
+/consumers/.tarballs/
+/consumers/*/.next-dev/
+/consumers/*/next-env.d.ts
+*.tsbuildinfo
 
 # Claude Code: per-machine settings and session worktrees (may hold local paths)
 .claude/settings.local.json

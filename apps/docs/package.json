@@ -4,12 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "storybook": "pnpm --filter @puranderdua/ui build && storybook dev -p 6006",
-    "build-storybook": "pnpm --filter @puranderdua/ui build && storybook build -o storybook-static",
-    "test:stories": "pnpm --filter @puranderdua/ui build && vitest run",
-    "typecheck": "pnpm --filter @puranderdua/ui build && tsc --noEmit"
+    "storybook": "pnpm build:packages && storybook dev -p 6006",
+    "build:packages": "pnpm --filter @puranderdua/elements build && pnpm --filter @puranderdua/ui build",
+    "build-storybook": "pnpm build:packages && storybook build -o storybook-static",
+    "test:stories": "pnpm build:packages && vitest run",
+    "typecheck": "pnpm build:packages && tsc --noEmit"
   },
   "dependencies": {
+    "@puranderdua/elements": "workspace:*",
     "@puranderdua/ui": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

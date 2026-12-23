@@ -19,6 +19,7 @@ pnpm check          # lint, knip, tokens, typecheck, tests, build, Storybook (wh
 | `pnpm --filter @puranderdua/ui test:layout`         | Rendered layout and environment tests (Chromium, Firefox, WebKit)     |
 | `pnpm --filter docs storybook`                      | Storybook on :6006 (props tables and usage notes on each Docs page)   |
 | `pnpm --filter docs test:stories`                   | Every story as a browser test; axe violations fail                    |
+| `pnpm check:consumers`                              | Pack, then test the apps in `consumers/` (needs network)              |
 | `pnpm --filter site test:e2e`                       | Playwright and axe against the site (`SITE_URL=<url>` tests a deploy) |
 | `pnpm check:rsc`                                    | Packs the tarballs into a fresh Next app to check the RSC boundary    |
 | `pnpm check:core`                                   | `tokens` and `elements` hold no framework code (part of `pnpm check`) |
