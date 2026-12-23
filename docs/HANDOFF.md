@@ -1,20 +1,21 @@
 # Handoff
 
-Updated: S74b, commit 2156deb
+Updated: S75, commit 4e83570
 
 ## Now
 
-`@puranderdua/ui` 1.1.0 is published, M24 is closed, and the site is on 1.1.0 with Aurora (D-194), in an open PR.
+The S75 trial is run and written up in `docs/evidence/2026-12-23-elements-trial.md`, in an open PR. Recommendation: go. **S75 is not done:** the screen reader has not run and G1 is not decided.
 
 ## Next
 
-1. The maintainer merges the S74b PR, deploys the site and runs its e2e against it.
-2. S75 (trial and gate G1). Read its section of `docs/PLAN.md`.
+1. Maintainer: in `../s75-trial/` run `node servers.mjs`, then the screen-reader check on `http://localhost:4761` and `:4760` (report, question 2). Record what was heard.
+2. Maintainer: decide G1 and record it as a D-entry; tick S75 in `PROGRESS.md`.
+3. Then, if go: S76. Its first step is the maintainer's npm setup.
 
 ## Do not repeat
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
-- The D-043 hook rejects `cat`, `sed`, `tail`, `awk`, `echo` to a file and shell redirects.
+- The D-043 hook rejects `cat`, `sed`, `tail`, `awk`, `node -e` file access and shell redirects.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
 - `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
@@ -27,6 +28,7 @@ Updated: S74b, commit 2156deb
 
 ## Open
 
+- The report asks for a change to spec 2.9: an enhancer wrapper has to render ids and ARIA.
 - A role that dark changes is listed in every theme's switch; only a default role may alias it.
 - S86 scores the saved runs. One run per prompt, under the conditions in D-181.
 - `evals/baseline-1.0/` is git-ignored: S86 must run where the folder still exists.
@@ -35,4 +37,4 @@ Updated: S74b, commit 2156deb
 
 ## Proof
 
-- `pnpm check` and `pnpm --filter site test:e2e` (641 passed, 7 skipped), 2026-12-23.
+- `pnpm check`, 2026-12-23, after the report (site e2e not run: no site change).

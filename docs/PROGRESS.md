@@ -5,9 +5,9 @@
 ## Current state
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
-- **Current milestone:** **M24 Foundations → ui 1.1.0** (S67 to S74). M23 is done.
-- **Next session:** S75. See `docs/HANDOFF.md`.
-- **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
+- **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
+- **Next session:** S76, after gate G1. See `docs/HANDOFF.md`.
+- **Blockers:** G1 (end of S75): the screen-reader check and the decision are the maintainer's. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
 ## Brand (filled in S1)
@@ -1285,7 +1285,16 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: the deployed site; a screen reader; dark mode (the site and the Builder are light only).
 - Next: the maintainer merges and deploys; then S75.
 
+### S75: elements trial — 2026-12-23, 15:32 to 16:00 IST
+
+- Done: throwaway Button and Field enhancers and a Dialog shadow element, used from plain HTML, Next.js 16.4.5, Vue and Angular; report in `docs/evidence/2026-12-23-elements-trial.md`. Recommendation: go, once the screen reader has run.
+- Verified: trial tests in three browsers (questions 1 and 3 to 6 yes); `pnpm check`.
+- Not verified: VoiceOver and NVDA (question 2), real Safari, a phone, Angular server rendering. **G1 is not decided,** so the session is not ticked.
+- Next: the maintainer's screen-reader check and G1.
+
 ## Parking lot (out of scope, later)
+
+- S75: what S76 to S90 should take from the trial is listed in its report ("What the later sessions should take from this").
 
 - S74b: the Builder does not check that the chart colours stay apart (`distinct`); only a hand-set chart colour in Studio can break it, and `tokens:check` then rejects the export.
 - S74b: the one-file DTCG export aliases `input.*` roles to primitives, so they no longer follow the `on-raised.*` roles.
