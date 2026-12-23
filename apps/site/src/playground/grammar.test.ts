@@ -192,7 +192,13 @@ describe("exports refuse a value that does not parse", () => {
   });
 
   it("every shipped look still exports", () => {
-    for (const name of ["base", "corporate", "nature", "quirky"] as const)
+    for (const name of [
+      "base",
+      "corporate",
+      "nature",
+      "quirky",
+      "aurora",
+    ] as const)
       expect(() => exportTheme(resolveTheme(themeMaps[name]))).not.toThrow();
   });
 });

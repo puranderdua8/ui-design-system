@@ -46,7 +46,14 @@ export const contrastRatio = (a: string, b: string): number => {
   return (hi + 0.05) / (lo + 0.05);
 };
 
-type Check = { fg: string; bg: string; min: number; tone: string };
+type Check = {
+  fg: string;
+  bg: string;
+  /** Checked instead when `fg` is below the minimum and this one is not. */
+  or?: string;
+  min: number;
+  tone: string;
+};
 
 /** Evaluates every pair, tone x role check and scrim strength on `vars`. */
 export const evaluateContrast = (
@@ -67,7 +74,15 @@ export const evaluateContrast = (
   for (const [name, { surface, surfaceEnd, map }] of Object.entries(
     spec.contexts ?? {},
   )) {
-    for (const { fg, bg, min } of spec.roles ?? []) {
+    const roles: {
+      fg: string;
+      bg?: string;
+      or?: string;
+      min: string;
+      on?: string[];
+    }[] = [...(spec.roles ?? []), ...(spec.scopedRoles ?? [])];
+    for (const { fg, bg, or, min, on } of roles) {
+      if (on && !on.includes(name)) continue;
       if (excluded.has(`${name}|${fg}`) && !bg) {
         skipped++;
         continue;
@@ -79,13 +94,14 @@ export const evaluateContrast = (
           fg: varName(map[fg] ?? fg),
           bg: varName(bg ? (map[bg] ?? bg) : (stop as string)),
           min: minimum(min, fg),
+          or: or && varName(map[or] ?? or),
           tone: i === 0 ? ` in ${name}` : ` in ${name} (end)`,
         }),
       );
     }
   }
 
-  const results: ContrastResult[] = checks.map(({ fg, bg, min, tone }) => {
+  const results: ContrastResult[] = checks.map(({ fg, bg, or, min, tone }) => {
     const fgValue = String(vars[`--ds-${fg}`] ?? "");
     const bgValue = String(vars[`--ds-${bg}`] ?? "");
     const base = { kind: "pair" as const, fg, bg, fgValue, bgValue, tone, min };
@@ -93,6 +109,12 @@ export const evaluateContrast = (
       return { ...base, ratio: null, ok: false, error: "token missing" };
     try {
       const ratio = contrastRatio(fgValue, bgValue);
+      const other = or ? String(vars[`--ds-${or}`] ?? "") : "";
+      if (ratio < min && or && other) {
+        const second = contrastRatio(other, bgValue);
+        if (second >= min)
+          return { ...base, fg: or, fgValue: other, ratio: second, ok: true };
+      }
       return { ...base, ratio, ok: ratio >= min };
     } catch (error) {
       return {

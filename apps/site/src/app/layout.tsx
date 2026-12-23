@@ -5,7 +5,9 @@ import {
   Fraunces,
   IBM_Plex_Sans,
   Inter,
+  Manrope,
   Nunito_Sans,
+  Sora,
 } from "next/font/google";
 import { SiteAnalytics } from "@/components/site-analytics";
 import { SiteFooter } from "@/components/site-footer";
@@ -52,7 +54,22 @@ const bricolage = Bricolage_Grotesque({
   preload: false,
 });
 
-const fontVariables = [inter, plex, fraunces, nunito, bricolage]
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
+});
+const manrope = Manrope({
+  variable: "--font-manrope",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  preload: false,
+});
+
+const fontVariables = [inter, plex, fraunces, nunito, bricolage, sora, manrope]
   .map((font) => font.variable)
   .join(" ");
 

@@ -199,6 +199,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-191 A default role may follow an existing role; the `input.*` marks and text do
 - D-192 The 1.0.1 field classes stay, deprecated, until 2.0.0
 - D-193 Theme stylesheets leave a `ThemeScope` alone; partial contrast roles are `scopedRoles`
+- D-194 A Builder export holds a default only when the theme changes it
 
 ### D-001
 
@@ -1315,3 +1316,9 @@ A role in `tokens/defaults/` may alias an existing semantic role, one step. `inp
 Theme stylesheets do not apply to a `ThemeScope` or its portals: they mark themselves with the private `data-ds-scope` (`light`, or `dual` with `darkVars`), and a theme's values are declared for `[data-ds-theme="<name>"]` without that mark. A `dual` scope still takes the mode switch, and every themed element still declares the follower roles of D-191. Roles that `contrast-pairs.json` checks on some contexts only live in `scopedRoles`.
 
 **Why:** 1.0.x had no rule for `data-ds-theme`, so a scope inherited what its `vars` left out. Matching the attribute made the imported theme beat the app's `:root` overrides after an upgrade. A 1.0.x reader of the contrast file ignores `on`, so it checked new roles on tones that never draw them.
+
+### D-194
+
+The Builder's theme-folder export writes a primitive that `tokens/defaults/` also defines only when its value differs from Base, and never writes the `--ds-motion-spring-*` curves, which the build derives from the springs. The one-file DTCG export, read without the repo, holds every default, and aliases a role that follows another role to the primitive at the end.
+
+**Why:** a theme folder "may override and need not define" a default (D-095), so writing all of them would pin today's values in every exported theme. DTCG cannot hold `linear()`, and the validator lets only default roles follow a role (D-191).

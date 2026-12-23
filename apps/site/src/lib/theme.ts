@@ -8,7 +8,13 @@
 // `themeInitScript` (inline in <head>) turns the cached map into a style rule for
 // `[data-examples-scope]`, so a reload does not flash Base in the examples.
 
-export const themeNames = ["base", "corporate", "nature", "quirky"] as const;
+export const themeNames = [
+  "base",
+  "corporate",
+  "nature",
+  "quirky",
+  "aurora",
+] as const;
 export type ThemeName = (typeof themeNames)[number];
 
 export const themeLabels: Record<ThemeName, string> = {
@@ -16,6 +22,7 @@ export const themeLabels: Record<ThemeName, string> = {
   corporate: "Corporate",
   nature: "Nature",
   quirky: "Quirky",
+  aurora: "Aurora",
 };
 
 export const defaultTheme: ThemeName = "base";
@@ -57,6 +64,7 @@ const themeFontVars: Record<ThemeName, { heading: string; body: string }> = {
   corporate: { heading: "--font-plex", body: "--font-plex" },
   nature: { heading: "--font-fraunces", body: "--font-nunito" },
   quirky: { heading: "--font-bricolage", body: "--font-bricolage" },
+  aurora: { heading: "--font-sora", body: "--font-manrope" },
 };
 
 const headingVar = "--ds-font-family-heading";
@@ -85,6 +93,7 @@ const loaders: Record<
   corporate: () => import("@puranderdua/ui/themes/corporate.json"),
   nature: () => import("@puranderdua/ui/themes/nature.json"),
   quirky: () => import("@puranderdua/ui/themes/quirky.json"),
+  aurora: () => import("@puranderdua/ui/themes/aurora.json"),
 };
 
 export const readStoredTheme = (): StoredTheme | null => {

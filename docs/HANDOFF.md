@@ -1,22 +1,20 @@
 # Handoff
 
-Updated: S74, commit 17e6d69
+Updated: S74b, commit 2156deb
 
 ## Now
 
-`@puranderdua/ui` 1.1.0 is prepared on PR #126 and every Definition of Done check passes (D-191 to D-193).
+`@puranderdua/ui` 1.1.0 is published, M24 is closed, and the site is on 1.1.0 with Aurora (D-194), in an open PR.
 
 ## Next
 
-1. The maintainer merges #126, tags `v1.1.0` on the merge commit, pushes it and approves `npm-publish`.
-2. The maintainer runs the site e2e workflow to close M24 (D-182).
-3. A site session pins 1.1.0: update the Builder (44 unit tests, `scopedRoles`/`on`/`or`) and offer Aurora.
-4. Then S75 (trial and gate G1). Read its section of `docs/PLAN.md`.
+1. The maintainer merges the S74b PR, deploys the site and runs its e2e against it.
+2. S75 (trial and gate G1). Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
-- The D-043 hook rejects `cat`, `sed`, `tail`, `echo >`, `>` redirects and `node -e` with `fs`.
+- The D-043 hook rejects `cat`, `sed`, `tail`, `awk`, `echo` to a file and shell redirects.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
 - `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
@@ -24,6 +22,8 @@ Updated: S74, commit 17e6d69
 - WebKit mouse tests fail with the display off: run `caffeinate -d -u -i pnpm check`.
 - Borders transition: emulate reduced motion before comparing colours in a browser test.
 - A theme stylesheet must not apply to a `ThemeScope`: it beats the app's `:root` rules (D-193).
+- A browser test of a resting colour must move the pointer away: CI had it over the button.
+- A new look needs a line in the start step's `choices` in `content/builder.ts`, or the build fails.
 
 ## Open
 
@@ -35,4 +35,4 @@ Updated: S74, commit 17e6d69
 
 ## Proof
 
-- `docs/evidence/release-3-s74-release-prep.md`: check, rsc, clean install, e2e, audit, diff with 1.0.1.
+- `pnpm check` and `pnpm --filter site test:e2e` (641 passed, 7 skipped), 2026-12-23.

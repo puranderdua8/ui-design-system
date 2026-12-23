@@ -74,7 +74,7 @@ test("choosing a look creates a project that wears it, drawn in the thumbnails",
   page,
 }) => {
   const expected = await startNew(page);
-  for (const look of ["base", "corporate", "nature", "quirky"])
+  for (const look of ["base", "corporate", "nature", "quirky", "aurora"])
     await expect(page.getByTestId(`thumbnail-${look}`)).toBeVisible();
   await page.getByRole("radio", { name: looks[2]!.name }).click();
   await expect(page.getByTestId("choice-start")).toHaveText(
@@ -92,7 +92,7 @@ test("a typed colour restyles the preview's main button and the thumbnails", asy
   await expect.poll(() => background(page)).toBe("rgb(192, 57, 43)");
   expect(before).not.toBe("rgb(192, 57, 43)");
   // Every thumbnail redraws in the colour.
-  for (const look of ["base", "corporate", "nature", "quirky"])
+  for (const look of ["base", "corporate", "nature", "quirky", "aurora"])
     await expect(page.getByTestId(`thumbnail-${look}-button`)).toHaveCSS(
       "background-color",
       "rgb(192, 57, 43)",

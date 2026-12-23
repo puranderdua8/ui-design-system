@@ -7,6 +7,12 @@ const themes = [
   { name: "corporate", label: "Corporate", brand600: "#1762b6", font: /Plex/i },
   { name: "nature", label: "Nature", brand600: "#2f7442", font: /Fraunces/i },
   { name: "quirky", label: "Quirky", brand600: "#703dc6", font: /Bricolage/i },
+  {
+    name: "aurora",
+    label: "Aurora",
+    brand600: "#3655cd",
+    font: /Sora|Manrope/i,
+  },
 ] as const;
 
 const switcher = "Showing examples in";

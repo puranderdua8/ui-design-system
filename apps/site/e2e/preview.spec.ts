@@ -8,7 +8,7 @@ import { builderContent } from "../src/content/builder";
 
 const { preview: text, shell } = builderContent;
 const pages = Object.values(text.pages);
-const looks = ["Base", "Corporate", "Nature", "Quirky"];
+const looks = ["Base", "Corporate", "Nature", "Quirky", "Aurora"];
 
 const region = (page: Page) => page.getByTestId("preview");
 

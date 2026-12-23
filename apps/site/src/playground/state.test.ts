@@ -52,7 +52,13 @@ describe("parseState", () => {
   });
 
   it("an untouched state is exactly its starting look", () => {
-    for (const name of ["base", "corporate", "nature", "quirky"] as const) {
+    for (const name of [
+      "base",
+      "corporate",
+      "nature",
+      "quirky",
+      "aurora",
+    ] as const) {
       const { resolved, error } = safeResolve(startFrom(name), themeMaps);
       expect(error).toBeUndefined();
       expect(resolved.vars).toEqual(themeMaps[name].vars);
