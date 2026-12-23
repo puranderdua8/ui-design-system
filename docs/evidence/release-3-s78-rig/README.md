@@ -7,7 +7,12 @@ Chromium, Firefox and WebKit on macOS (Node 26.11.0, Playwright 1.65.0).
 ## Result
 
 48 tests passed. Wall time on the maintainer's machine, from a clean install:
-49 s and 51 s in two runs (npm and Playwright caches warm). CI time: see below.
+49 s and 51 s in two runs (npm and Playwright caches warm).
+
+CI time (the first run of [PR 133](https://github.com/puranderdua8/ui-design-system/pull/133),
+`ubuntu-24.04`): the `consumers` job took 3 min 23 s, of which
+`pnpm check:consumers` took 74 s (48 passed). It runs beside `check`, which took
+8 min 35 s.
 
 A third app, copied from `html/` with its own URL in `consumer.json`, ran
 `rig.spec.ts` with no other change (60 tests passed), then was removed.
