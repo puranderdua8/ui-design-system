@@ -33,7 +33,6 @@ S80 is done, in an open PR: `ds-field` and `ds-input` around a real label and in
 - Theme files on `main` hold the same content as ui 1.1.0 in another order (since S74c).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.
-- T0 and T1 have not run; the T1 findings (S62, second half) are open.
 
 ## Proof
 
