@@ -11,6 +11,11 @@ test.describe("with JavaScript off", () => {
       page.getByRole("button", { name: "Archive" }),
     ).toHaveAccessibleDescription("Hidden from lists, not deleted");
     await expect(page.getByText("Hidden from lists, not deleted")).toBeHidden();
+    // The React Badge is finished too, styled by ui's foundations.css alone.
+    await expect(page.locator("ds-badge[variant='info']")).not.toHaveCSS(
+      "background-color",
+      "rgba(0, 0, 0, 0)",
+    );
 
     await page.goto("/probe");
     // Rendered in the shadow root by the server, from an array property.

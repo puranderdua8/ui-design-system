@@ -23,7 +23,7 @@
     "check:core": "node scripts/check-core.mjs",
     "check:compiler": "node scripts/check-react-compiler.mjs",
     "check:handoff": "node --test scripts/check-handoff.test.mjs && node scripts/check-handoff.mjs",
-    "check": "pnpm lint && pnpm knip && pnpm test:hooks && pnpm test:scripts && pnpm check:handoff && pnpm check:compiler && pnpm check:core && pnpm tokens:check && pnpm typecheck && pnpm test && pnpm build && node scripts/check-client-exports.mjs && pnpm --filter @puranderdua/ui playground:check && pnpm --filter @puranderdua/ui test:layout && pnpm --filter @puranderdua/elements test:browsers &&pnpm --filter docs test:stories && pnpm --filter docs build-storybook"
+    "check": "pnpm lint && pnpm knip && pnpm test:hooks && pnpm test:scripts && pnpm check:handoff && pnpm check:compiler && pnpm check:core && pnpm tokens:check && pnpm --filter @puranderdua/elements... build && pnpm typecheck && pnpm test && pnpm build && node scripts/check-client-exports.mjs && pnpm --filter @puranderdua/ui playground:check && pnpm --filter @puranderdua/ui test:layout && pnpm --filter @puranderdua/elements test:browsers &&pnpm --filter docs test:stories && pnpm --filter docs build-storybook"
   },
   "devDependencies": {
     "@babel/core": "^7.29.21",

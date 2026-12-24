@@ -11,6 +11,8 @@ const steps = [
   // foundations.css and the theme files are copied from the tokens package.
   ["node", [resolve(scripts, "build-tokens-package.mjs")]],
   ["node", [resolve(scripts, "build-classes.mjs")]],
+  // src/wrappers/generated/, from the elements manifest.
+  ["node", [resolve(scripts, "build-wrappers.mjs")]],
   ["pnpm", ["exec", "tsup"]],
   ["node", [resolve(scripts, "build-foundations.mjs")]],
 ];

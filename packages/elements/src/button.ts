@@ -41,14 +41,14 @@ export class DsButton extends DsEnhancer {
     return (this.getAttribute("variant") as DsButtonVariant) ?? "primary";
   }
   set variant(value: DsButtonVariant) {
-    this.setAttribute("variant", value);
+    this.reflect("variant", value);
   }
 
   get size(): DsButtonSize {
     return (this.getAttribute("size") as DsButtonSize) ?? "md";
   }
   set size(value: DsButtonSize) {
-    this.setAttribute("size", value);
+    this.reflect("size", value);
   }
 
   get loading() {

@@ -187,3 +187,9 @@ export type {
   BannerJustify,
 } from "./components/banner.styles";
 export type { BannerVideoSource } from "./components/banner-video";
+// Wrappers around @puranderdua/elements. A name is exported from here only when
+// no React component of this package has it (D-173).
+export { BadgeElement as Badge } from "./wrappers/generated/badge";
+export type { BadgeElementProps as BadgeProps } from "./wrappers/generated/badge";
+export { Tooltip } from "./wrappers/tooltip";
+export type { TooltipProps } from "./wrappers/tooltip";

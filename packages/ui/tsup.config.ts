@@ -1,4 +1,4 @@
-import { basename, dirname, resolve, sep } from "node:path";
+import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, type Options } from "tsup";
 
@@ -6,9 +6,10 @@ import { defineConfig, type Options } from "tsup";
 // this package (R03).
 type Plugin = NonNullable<Options["esbuildPlugins"]>[number];
 
-const componentsDir = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  "src/components",
+const srcDir = resolve(dirname(fileURLToPath(import.meta.url)), "src");
+// The flat folders whose files are each their own output file.
+const entryDirs = ["components", "wrappers", "wrappers/generated"].map((dir) =>
+  resolve(srcDir, dir),
 );
 
 // Keeps "use client" working (D-065). A single bundle strips the directive, so
@@ -24,22 +25,21 @@ const componentsAsExternals: Plugin = {
     build.onResolve({ filter: /^(\.\.?\/)|^@\// }, (args) => {
       if (args.kind === "entry-point" || !args.importer) return;
       const target = args.path.startsWith("@/")
-        ? resolve(componentsDir, "..", args.path.slice(2))
+        ? resolve(srcDir, args.path.slice(2))
         : resolve(args.resolveDir, args.path);
-      // A component in a subfolder would be bundled into a chunk and lose its
-      // "use client" with no error, so refuse it (R14).
-      if (
-        target.startsWith(componentsDir + sep) &&
-        dirname(target) !== componentsDir
-      )
-        throw new Error(
-          `components-as-externals: ${args.path} (imported by ${args.importer}) is inside a subfolder of src/components. Components must live in the flat folder (D-065).`,
-        );
-      if (dirname(target) !== componentsDir) return;
-      const name = basename(target);
-      const fromIndex = dirname(args.importer) !== componentsDir;
+      if (!entryDirs.includes(dirname(target))) {
+        // A file in another subfolder would be bundled into a chunk and lose
+        // its "use client" with no error, so refuse it (R14).
+        if (entryDirs.some((dir) => target.startsWith(dir + sep)))
+          throw new Error(
+            `components-as-externals: ${args.path} (imported by ${args.importer}) is inside a subfolder that is not an entry folder (D-065).`,
+          );
+        return;
+      }
+      // The output mirrors src/, so the path between sources holds in dist/.
+      const path = relative(dirname(args.importer), target);
       return {
-        path: `${fromIndex ? "./components/" : "./"}${name}.js`,
+        path: `${path.startsWith(".") ? path : `./${path}`}.js`,
         external: true,
       };
     });
@@ -54,6 +54,9 @@ export default defineConfig({
     "src/components/*.tsx",
     "src/components/*.styles.ts",
     "!src/components/*.test.tsx",
+    "src/wrappers/*.{ts,tsx}",
+    "src/wrappers/generated/*.tsx",
+    "!src/wrappers/*.test.tsx",
   ],
   format: ["esm"],
   dts: { entry: ["src/index.ts"] },

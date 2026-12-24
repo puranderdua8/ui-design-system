@@ -24,14 +24,14 @@ export class DsStack extends DsStyle {
     return (this.getAttribute("gap") as DsStackGap) ?? "md";
   }
   set gap(value: DsStackGap) {
-    this.setAttribute("gap", value);
+    this.reflect("gap", value);
   }
 
   get align(): DsStackAlign {
     return (this.getAttribute("align") as DsStackAlign) ?? "stretch";
   }
   set align(value: DsStackAlign) {
-    this.setAttribute("align", value);
+    this.reflect("align", value);
   }
 }
 

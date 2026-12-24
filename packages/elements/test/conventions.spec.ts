@@ -56,6 +56,33 @@ test("button: a property set before the element is defined is kept", async ({
   expect(attribute).toBe("secondary");
 });
 
+// React, Vue and Angular clear a prop by setting the property to undefined or null.
+test("a property set to undefined or null removes its attribute", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const left = await page.evaluate(() => {
+    const props = {
+      "ds-button": ["variant", "size"],
+      "ds-input": ["size"],
+      "ds-stack": ["gap", "align"],
+      "ds-text": ["variant"],
+      "ds-badge": ["variant"],
+    };
+    return Object.entries(props).flatMap(([tag, names]) =>
+      names.flatMap((name) =>
+        [undefined, null].flatMap((empty) => {
+          const el = document.createElement(tag);
+          el.setAttribute(name, "x");
+          (el as unknown as Record<string, unknown>)[name] = empty;
+          return el.hasAttribute(name) ? [`${tag}.${name}=${empty}`] : [];
+        }),
+      ),
+    );
+  });
+  expect(left).toEqual([]);
+});
+
 test("tooltip: opens on focus, closes on Escape, and says so", async ({
   page,
 }) => {

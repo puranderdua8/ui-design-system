@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@puranderdua/ui";
-import { Tooltip } from "../ds/tooltip";
+import { Button, Tooltip } from "@puranderdua/ui";
 
 export const Hinted = () => {
   const [opened, setOpened] = useState(false);

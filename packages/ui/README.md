@@ -1,6 +1,21 @@
 # @puranderdua/ui
 
-Token-driven React components: `Text`, `Heading`, `Button`, `Link` and the layout set (`Container`, `Grid`, `Stack`, `Cluster`, `Section`, `Split`, `Sidebar`) and the form set (`Label`, `Field`, `Fieldset`, `Input`, `Checkbox`, `RadioGroup`, `RadioCard`, `Select`, `Slider`, `ToggleGroup`) and the overlay `AlertDialog` and the display set (`Card`, `Tabs`, `Banner`). React 19 and Tailwind CSS v4 only.
+Token-driven React components: `Text`, `Heading`, `Button`, `Link` and the layout set (`Container`, `Grid`, `Stack`, `Cluster`, `Section`, `Split`, `Sidebar`) and the form set (`Label`, `Field`, `Fieldset`, `Input`, `Checkbox`, `RadioGroup`, `RadioCard`, `Select`, `Slider`, `ToggleGroup`) and the overlay `AlertDialog` and the display set (`Card`, `Tabs`, `Banner`), and from 1.2.0 `Badge` and `Tooltip`. React 19 and Tailwind CSS v4 only.
+
+## Badge and Tooltip
+
+These two wrap web components from `@puranderdua/elements`. `foundations.css` already styles them.
+
+```tsx
+<Badge variant="success">Paid</Badge>
+<Tooltip content="Hidden from lists, not deleted">
+  <Button variant="secondary">Archive</Button>
+</Tooltip>
+```
+
+- `Badge` variants: `neutral` (default), `accent`, `success`, `warning`, `info`, `danger`. The words carry the meaning, not the colour. A Server Component can render it.
+- `Tooltip` shows a short hint on hover and focus; `placement` is `top` or `bottom`, and `onOpen` and `onClose` report what the user did. Its child must be focusable and pass `aria-describedby` to the control. Do not put links, or anything needed to finish a task, in the hint.
+- The server renders the tooltip's shadow root with an inline `<style>`, so a content security policy must allow inline styles.
 
 ## Install
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Button, Field, Heading, Input, Stack } from "@puranderdua/ui";
+import { Badge, Button, Field, Heading, Input, Stack } from "@puranderdua/ui";
 import { Hinted } from "./hinted";
 
 // A Server Component: the client boundary is inside the packages and `Hinted`.
@@ -29,7 +29,8 @@ const Page = () => (
         <ds-text variant="caption">Updated daily</ds-text>
         <div>
           <ds-badge>Draft</ds-badge> <ds-badge variant="success">Paid</ds-badge>{" "}
-          <ds-badge variant="danger">Failed</ds-badge>
+          <ds-badge variant="danger">Failed</ds-badge>{" "}
+          <Badge variant="info">Sent</Badge>
         </div>
       </ds-stack>
       <Link href="/probe">Probe</Link>

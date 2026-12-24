@@ -25,6 +25,6 @@ The app shows the same page as `html/index.html`. The other keys of
 `consumer.json` are optional: `devUrl` (the dev server, started with
 `npm run dev`) and `ssr` (run `ssr.spec.ts` against this app).
 
-The Tooltip wrapper in `next/ds/` is a stand-in until S81 generates the wrappers
-into `ui`. `next/ds/probe.tsx` is a test-only element: no shipped element has an
-array property yet.
+The `Tooltip` and `Badge` wrappers come from the packed `ui`.
+`next/ds/probe.tsx` is a test-only element: no shipped element has an array
+property yet, so the app wraps it itself with `next/ds/create.ts`.

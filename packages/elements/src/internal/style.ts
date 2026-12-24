@@ -6,6 +6,13 @@ const Base = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
 export class DsStyle extends Base {
   static observedAttributes: string[] = [];
 
+  // Frameworks clear a property with undefined or null; that removes the
+  // attribute, where `setAttribute` would write the word.
+  protected reflect(name: string, value: string | null | undefined) {
+    if (value == null) this.removeAttribute(name);
+    else this.setAttribute(name, value);
+  }
+
   connectedCallback() {
     // A property set before the element was defined would hide the accessor.
     const self = this as unknown as Record<string, unknown>;

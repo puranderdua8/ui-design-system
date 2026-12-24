@@ -60,6 +60,16 @@ for server in text heading label button link stack grid cluster container sectio
   reject "$DIST/components/$server.js" '"use client"'
 done
 reject "$DIST/index.js" '"use client"'
+# Element wrappers (S81, spec 2.6): a shadow wrapper and each element's register
+# file are client files; enhancer and style-only wrappers carry no directive.
+for client in tooltip generated/tooltip generated/register-badge generated/register-button \
+  generated/register-field generated/register-input generated/register-stack generated/register-text; do
+  expect "$DIST/wrappers/$client.js" '"use client"'
+done
+for server in button field input create generated/badge generated/button generated/field \
+  generated/input generated/stack generated/text; do
+  reject "$DIST/wrappers/$server.js" '"use client"'
+done
 node "$REPO_ROOT/scripts/check-client-exports.mjs" "$DIST"
 
 # Every theme ships as CSS and as a resolved JSON map (S32). Nature's primary
@@ -104,6 +114,7 @@ import * as ui from "@puranderdua/ui";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger,
+  Badge, Tooltip,
   RadioCard, Slider, ToggleGroup, ToggleGroupItem,
   Banner, Button, Card, CardContent, CardDescription, CardFooter, CardHeader, CardMedia, CardTitle,
   Checkbox, Cluster, Container, Field, Grid, Heading, Input, Link, Label,
@@ -140,6 +151,8 @@ export default function Page() {
       <p data-testid="server-safe">{serverSafe.every((v) => typeof v === "string" && v.length > 0) ? "server-safe ok" : "server-safe broken"}</p>
       <Container><Stack><Cluster><Grid><Section contentWidth="md"><Split><div>a</div><div>b</div></Split><Sidebar sidebarSide="end" sidebar="s">c</Sidebar></Section></Grid></Cluster></Stack></Container>
       <Button>Go</Button>
+      <Badge variant="success">Paid</Badge>
+      <Tooltip content="Kept in the archive"><Button>Archive</Button></Tooltip>
       <Link href="/">Home</Link>
       <Label htmlFor="x">Label</Label>
       <Field label="Email" description="Work address." error="Enter a valid email." required>
@@ -207,6 +220,12 @@ done
 curl -fsS "http://localhost:3103/" >"$WORK/page.html"
 expect "$WORK/page.html" 'data-slot="heading"'
 expect "$WORK/page.html" 'data-slot="text"'
+# The element wrappers: a plain tag, and a shadow root rendered by the server.
+expect "$WORK/page.html" '<ds-badge variant="success"'
+expect "$WORK/page.html" ',\"Tooltip\"]'
+reject "$WORK/page.html" ',\"BadgeElement\"]'
+expect "$WORK/page.html" '<template shadowroot="open" shadowrootmode="open"'
+expect "$WORK/page.html" 'role="tooltip"'
 # Client components are rendered on the server too (SSR), with the Field wiring.
 expect "$WORK/page.html" 'data-slot="field"'
 expect "$WORK/page.html" 'data-slot="input"'

@@ -22,7 +22,7 @@ export class DsInput extends DsEnhancer {
     return (this.getAttribute("size") as DsInputSize) ?? "md";
   }
   set size(value: DsInputSize) {
-    this.setAttribute("size", value);
+    this.reflect("size", value);
   }
 }
 
