@@ -1,16 +1,16 @@
 # Handoff
 
-Updated: S79, commit 624960f
+Updated: S80, commit bde7345
 
 ## Now
 
-S79 is done, in an open PR: `ds-stack`, `ds-text` and `ds-badge`, style only (D-199), with attribute types from the manifest and a React parity page in `consumers/next`. Nothing is published.
+S80 is done, in an open PR: `ds-field` and `ds-input` around a real label and input (D-200), with a `/field` page in both consumer apps. Nothing is published.
 
 ## Next
 
-1. Maintainer: merge the S79 PR.
+1. Maintainer: merge the S80 PR. Try autofill in Safari and Firefox and a screen reader on `/field`.
 2. Maintainer, before S81: add tag rules `tokens-v*` and `elements-v*` to the `npm-publish` environment (`docs/releasing.md`).
-3. S80. Read its section of `docs/PLAN.md`.
+3. S81. Read its section of `docs/PLAN.md`.
 
 ## Do not repeat
 
@@ -18,7 +18,7 @@ S79 is done, in an open PR: `ds-stack`, `ds-text` and `ds-badge`, style only (D-
 - The D-043 hook rejects `cat`, `sed`, `tail`, `awk`, `node -e` file access and shell redirects.
 - `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
-- `contrast.mjs` reads resolved JSON values, so it cannot see a broken `var()` in the CSS.
+- `contrast.mjs` cannot see a broken `var()` in CSS; error roles are `--ds-feedback-danger-*`.
 - After a planted fault in `build-tokens.mjs`, run `pnpm tokens:build`: the CSS stays broken.
 - WebKit mouse tests fail with the display off: run `caffeinate -d -u -i pnpm check`.
 - Borders transition: emulate reduced motion before comparing colours in a browser test.
@@ -37,4 +37,4 @@ S79 is done, in an open PR: `ds-stack`, `ds-text` and `ds-badge`, style only (D-
 
 ## Proof
 
-- `pnpm check` 2026-12-23: passed. `pnpm check:consumers`: 57 of 57, with the timeout above in other runs (site e2e, `check:rsc`, `clean-install.sh` not run).
+- 2026-12-24: elements 84 of 84, `check:consumers` 92 of 92, `pnpm check` (site e2e, `check:rsc`, `clean-install.sh` not run).

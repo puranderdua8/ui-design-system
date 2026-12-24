@@ -113,7 +113,25 @@ ${sample}
 <div id="compact" data-ds-density="compact"><ds-stack><span>a</span><span>b</span></ds-stack></div>
 </main></body></html>`;
 
+// ds-field and ds-input. `?script=off` serves the same markup with no script.
+const fields = `<main style="display:grid;padding:2rem 1rem;max-inline-size:24rem">
+<form id="form" action="/field.html" style="display:grid;gap:1rem">
+  <ds-field id="f-name"><label for="full-name">Full name</label><ds-input><input id="full-name" name="name"></ds-input></ds-field>
+  <ds-field id="f-email"><label>Email</label><ds-input><input type="email" name="email" autocomplete="email" required></ds-input><p slot="description">We send the receipt here.</p></ds-field>
+  <ds-field id="f-city"><label for="city">City</label><ds-input><input name="city"></ds-input></ds-field>
+  <ds-field id="f-country"><label for="nation">Country</label><ds-input><input id="country" name="country"></ds-input></ds-field>
+  <ds-field id="f-user"><label>Username</label><ds-input><input name="user" aria-describedby="ask"></ds-input><p slot="description">Letters only.</p><p slot="error">That name is taken.</p><p id="ask">Ask us if unsure.</p></ds-field>
+  <ds-field><label>Plan</label><select name="plan"><option>Free</option><option>Paid</option></select><p slot="description">You can change it later.</p></ds-field>
+  <ds-field><label>Note</label><textarea name="note"></textarea><p slot="error">Write a note.</p></ds-field>
+  <div><ds-button><button type="submit">Save</button></ds-button> <ds-button variant="secondary"><button type="reset">Reset</button></ds-button></div>
+</form>
+</main>`;
+const withBody = (modules, content) =>
+  `${page(modules).split("<body>")[0]}<body>${content}</body></html>`;
+
 const pages = {
+  "/field.html": withBody(["/one/index.js"], fields),
+  "/field-off.html": withBody([], fields),
   "/style.html": style,
   "/default.html": page(["/one/index.js"]),
   "/native.html": page(["/one/native/index.js"], polyfill),
@@ -122,7 +140,9 @@ const pages = {
 const types = { ".js": "text/javascript", ".css": "text/css" };
 
 createServer(async (request, response) => {
-  const path = normalize(new URL(request.url, "http://localhost").pathname);
+  const url = new URL(request.url, "http://localhost");
+  let path = normalize(url.pathname);
+  if (url.searchParams.get("script") === "off") path = "/field-off.html";
   const send = (status, type, body) =>
     response.writeHead(status, { "content-type": type }).end(body);
   if (path in pages) return send(200, "text/html", pages[path]);

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consumer app: fields</title>
+    <link rel="icon" href="data:," />
+    <link
+      rel="stylesheet"
+      href="/node_modules/@puranderdua/tokens/dist/layers.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/node_modules/@puranderdua/tokens/dist/themes/base.css"
+    />
+    <link
+      rel="stylesheet"
+      href="/node_modules/@puranderdua/elements/dist/styles.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: var(--ds-surface-canvas);
+        color: var(--ds-text-primary);
+        font-family: var(--ds-font-family-body);
+      }
+      main {
+        padding: 4rem 1rem;
+      }
+      form {
+        display: grid;
+        gap: 1rem;
+        max-inline-size: 24rem;
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "@puranderdua/elements": "/node_modules/@puranderdua/elements/dist/index.js",
+          "lit": "/node_modules/lit/index.js",
+          "lit/": "/node_modules/lit/",
+          "lit-html": "/node_modules/lit-html/lit-html.js",
+          "lit-html/": "/node_modules/lit-html/",
+          "lit-element/lit-element.js": "/node_modules/lit-element/lit-element.js",
+          "@lit/reactive-element": "/node_modules/@lit/reactive-element/reactive-element.js",
+          "@lit/reactive-element/": "/node_modules/@lit/reactive-element/"
+        }
+      }
+    </script>
+    <script type="module">
+      import "@puranderdua/elements";
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>Fields</h1>
+      <form action="/field">
+        <ds-field>
+          <label for="name">Name</label>
+          <ds-input
+            ><input id="name" name="name" autocomplete="name"
+          /></ds-input>
+        </ds-field>
+        <ds-field>
+          <label for="email">Email</label>
+          <ds-input>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+              aria-describedby="email-description"
+            />
+          </ds-input>
+          <p slot="description" id="email-description">
+            We send the receipt here.
+          </p>
+        </ds-field>
+        <ds-field>
+          <label for="user">Username</label>
+          <ds-input>
+            <input
+              id="user"
+              name="user"
+              aria-describedby="user-error"
+              aria-invalid="true"
+            />
+          </ds-input>
+          <p slot="error" id="user-error" role="alert">That name is taken.</p>
+        </ds-field>
+        <ds-field>
+          <label for="plan">Plan</label>
+          <select id="plan" name="plan">
+            <option>Free</option>
+            <option>Paid</option>
+          </select>
+        </ds-field>
+        <ds-field>
+          <label for="note">Note</label>
+          <textarea id="note" name="note"></textarea>
+        </ds-field>
+        <div>
+          <ds-button><button type="submit">Save</button></ds-button>
+          <ds-button variant="secondary">
+            <button type="reset">Reset</button>
+          </ds-button>
+        </div>
+      </form>
+    </main>
+  </body>
+</html>

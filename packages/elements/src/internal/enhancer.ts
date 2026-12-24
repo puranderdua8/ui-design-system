@@ -6,12 +6,13 @@ import { DsStyle } from "./style.js";
 // which must be safe to run again and again.
 export class DsEnhancer extends DsStyle {
   #observer?: MutationObserver;
+  // What makes `sync()` run again. Content can arrive after the element does.
+  protected observed: MutationObserverInit = { childList: true };
 
   override connectedCallback() {
     super.connectedCallback();
-    // Content can arrive after the element does.
     this.#observer ??= new MutationObserver(() => this.sync());
-    this.#observer.observe(this, { childList: true });
+    this.#observer.observe(this, this.observed);
     this.sync();
   }
 

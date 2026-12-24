@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S80. See `docs/HANDOFF.md`.
+- **Next session:** S81. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
 
@@ -137,7 +137,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S77 Conventions and manifest                                                 | M25       | ☑      |
 | S78 Test rig                                                                 | M25       | ☑      |
 | S79 Style-only kind                                                          | M25       | ☑      |
-| S80 Enhancer kind                                                            | M25       | ☐      |
+| S80 Enhancer kind                                                            | M25       | ☑      |
 | S81 React wrappers, first elements release                                   | M25       | ☐      |
 | S82 Guidance for every component                                             | M26       | ☐      |
 | S83 Command line                                                             | M26       | ☐      |
@@ -1322,8 +1322,17 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: per-theme screenshots (colour pairs are covered by the contrast matrix). One `next-dev-firefox` load timeout recurs now and then; whether `main` has it is not tested.
 - Next: S80.
 
+### S80: enhancer kind — 2026-12-24, 08:50 to 11:00 IST
+
+- Done: `ds-field` and `ds-input`; `/field` in both consumer apps; a test that fails on a `--ds-*` role no theme declares; the manifest leaves out protected members (D-200).
+- Verified: element tests 84 of 84; `pnpm check:consumers` 92 of 92 (label, help, error, submit, reset, validation, JavaScript off; autofill in Chromium only). Screenshots of `/field` at 375 and 1280 px, light and dark, looked at (`evidence/release-3-s80-enhancer/`). `pnpm check` passed.
+- Not verified: autofill in Firefox and Safari; screen readers; the other themes and tones.
+- Next: S81.
+
 ## Parking lot (out of scope, later)
 
+- S80: `ds-field` has no inline layout (React's `Field layout="inline"`); needed with `ds-checkbox`.
+- S80: `ds-field` styles a plain `select` and `textarea`; move that to their own elements when built.
 - S79: `check:consumers`, `next-dev-firefox` "/ hydrates" sometimes times out in `waitForLoadState`.
 - From the handoff: a role that dark changes is listed in every theme's switch; only a default role may alias it.
 - S79: `ds-stack` has no list form (React's `Stack as="ul"`); needed by the M31 port.
