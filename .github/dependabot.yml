@@ -1,7 +1,9 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /
+    # consumers/ is outside the pnpm workspace, and its Playwright pin must match the
+    # workspace's: CI installs the browsers from apps/site.
+    directories: [/, /consumers]
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
@@ -12,6 +14,10 @@ updates:
       # apps/site pins the published package on purpose (CLAUDE.md); the release-prep
       # session moves it to the exact version that was just published.
       - dependency-name: "@puranderdua/ui"
+      # babel-plugin-react-compiler (1.0.0) depends on Babel 7, and `check:compiler` fails
+      # on Babel 8. Remove once the compiler supports Babel 8.
+      - dependency-name: "@babel/core"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
