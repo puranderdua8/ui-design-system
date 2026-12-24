@@ -1,0 +1,94 @@
+/* ds-field lays out the label, control and messages that are already in the
+   page. Values match today's React Field and Label. */
+@layer ds.components {
+  ds-field {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--ds-layout-gap-xs) * var(--ds-density-scale, 1));
+    min-inline-size: 0;
+  }
+
+  ds-field[hidden],
+  ds-field > [hidden] {
+    display: none;
+  }
+
+  ds-field > label {
+    display: block;
+    color: var(--ds-text-primary);
+    font-family: var(--ds-type-label-font-family);
+    font-size: var(--ds-type-label-font-size);
+    line-height: var(--ds-type-label-line-height);
+    font-weight: var(--ds-type-label-font-weight);
+    letter-spacing: var(--ds-type-label-letter-spacing);
+  }
+
+  /* The required mark follows the control's own `required`, so it needs no
+     script. The empty text after the slash keeps it out of the label's name. */
+  ds-field:has(:is(input, select, textarea):required) > label::after {
+    content: "*" / "";
+    margin-inline-start: var(--ds-layout-gap-xs);
+    color: var(--ds-feedback-danger-fg);
+  }
+
+  /* A plain select or textarea takes the input's look, so it does not vanish
+     under a CSS reset. */
+  ds-field > :is(select, textarea) {
+    box-sizing: border-box;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    min-block-size: max(
+      var(--ds-control-target-min),
+      calc(var(--ds-control-md-height) * var(--ds-density-scale, 1))
+    );
+    padding-inline: calc(
+      var(--ds-control-md-padding-x) * var(--ds-density-scale, 1)
+    );
+    border: var(--ds-border-width-default) solid var(--ds-input-border);
+    border-radius: var(--ds-radius-control);
+    background-color: var(--ds-input-bg);
+    color: var(--ds-input-fg);
+    font-family: var(--ds-font-family-body);
+    font-size: var(--ds-control-md-font-size);
+    line-height: var(--ds-control-md-line-height);
+  }
+
+  ds-field > :is(select, textarea):hover {
+    border-color: var(--ds-input-border-hover);
+  }
+
+  ds-field > :is(select, textarea)[aria-invalid="true"]:enabled {
+    border-color: var(--ds-feedback-danger-border);
+  }
+
+  ds-field > :is(select, textarea):focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+
+  ds-field > :is(select, textarea):disabled {
+    cursor: not-allowed;
+    border-color: var(--ds-disabled-border);
+    background-color: var(--ds-disabled-bg);
+    color: var(--ds-disabled-fg);
+  }
+
+  ds-field > :is([slot="description"], [slot="error"]) {
+    margin: 0;
+    color: var(--ds-text-muted);
+    font-family: var(--ds-type-caption-font-family);
+    font-size: var(--ds-type-caption-font-size);
+    line-height: var(--ds-type-caption-line-height);
+    font-weight: var(--ds-type-caption-font-weight);
+    letter-spacing: var(--ds-type-caption-letter-spacing);
+  }
+
+  ds-field > [slot="error"] {
+    color: var(--ds-feedback-danger-fg);
+  }
+
+  ds-field > [slot="error"]:empty {
+    display: none;
+  }
+}

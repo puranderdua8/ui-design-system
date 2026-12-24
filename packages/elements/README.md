@@ -6,6 +6,8 @@ Web components (`ds-*`) built with [Lit](https://lit.dev), for plain HTML and an
 | ------------ | --------------------------------------------- |
 | `ds-badge`   | A status or category in a word or two         |
 | `ds-button`  | An action: wraps your own `<button>` or `<a>` |
+| `ds-field`   | A label, help and error around one control    |
+| `ds-input`   | A text input: wraps your own `<input>`        |
 | `ds-stack`   | A column with an even gap                     |
 | `ds-text`    | A type role, around your own tag              |
 | `ds-tooltip` | A short hint for a control                    |
@@ -15,6 +17,25 @@ Web components (`ds-*`) built with [Lit](https://lit.dev), for plain HTML and an
 ```html
 <ds-text variant="h2"><h2>Orders</h2></ds-text>
 ```
+
+A form field keeps your own label and control. `ds-field` adds the ids and ARIA you left out; for a page without JavaScript, write `for`, `id` and `aria-describedby` yourself, as here:
+
+```html
+<ds-field>
+  <label for="email">Email</label>
+  <ds-input
+    ><input
+      id="email"
+      type="email"
+      name="email"
+      required
+      aria-describedby="email-help"
+  /></ds-input>
+  <p slot="description" id="email-help">We send the receipt here.</p>
+</ds-field>
+```
+
+An error is `<p slot="error" role="alert">`: while it has text and is not hidden, the control is `aria-invalid`. The required mark follows the control's `required`. A plain `<select>` or `<textarea>` goes where `ds-input` is.
 
 The attributes of every tag are typed in `@puranderdua/elements/attributes.js` (`DsElementAttributes`, types only).
 

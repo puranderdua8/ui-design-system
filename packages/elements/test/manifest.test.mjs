@@ -21,6 +21,8 @@ test("every element has its kind and three lines of guidance", () => {
   assert.deepEqual(Object.keys(elements).sort(), [
     "ds-badge",
     "ds-button",
+    "ds-field",
+    "ds-input",
     "ds-stack",
     "ds-text",
     "ds-tooltip",
@@ -38,6 +40,16 @@ test("ds-button lists its attributes, properties and slot", () => {
   assert.deepEqual(names(button.attributes), ["variant", "size", "loading"]);
   assert.deepEqual(properties(button).sort(), ["loading", "size", "variant"]);
   assert.deepEqual(names(button.slots), [""]);
+});
+
+test("ds-field lists its slots, ds-input its size", () => {
+  const field = elements["ds-field"];
+  assert.equal(field.ds.kind, "enhancer");
+  assert.deepEqual(names(field.slots), ["", "description", "error"]);
+  const input = elements["ds-input"];
+  assert.equal(input.ds.kind, "enhancer");
+  assert.deepEqual(names(input.attributes), ["size"]);
+  assert.deepEqual(properties(input), ["size"]);
 });
 
 test("ds-tooltip lists attributes, properties, events, slots and parts", () => {
@@ -82,6 +94,20 @@ test("paths point at published files, and the version matches", async () => {
     assert.ok(readFileSync(new URL(`../dist/${path}`, import.meta.url)), path);
   const { version } = await import("../dist/internal/version.js");
   assert.equal(version, read("../package.json").version);
+});
+
+// A misspelled role is silent in a browser: the colour falls back to the text's.
+test("every role the page styles read is declared by the tokens", () => {
+  const text = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+  const tokens = ["layers.css", "themes/base.css"]
+    .map((file) => text(`../../tokens/src/generated/${file}`))
+    .join("");
+  const styles = text("../dist/styles.css");
+  const declared = new Set((tokens + styles).match(/--ds-[\w-]+(?=\s*:)/g));
+  // A var() with a fallback may name an optional override.
+  const read = [...styles.matchAll(/var\(\s*(--ds-[\w-]+)\s*\)/g)];
+  const missing = read.map((m) => m[1]).filter((name) => !declared.has(name));
+  assert.deepEqual([...new Set(missing)], []);
 });
 
 test("the package imports on a server", async () => {

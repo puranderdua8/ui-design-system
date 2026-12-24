@@ -205,6 +205,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-197 Element conventions: kinds, files, events, tooltip text in the page, fixed `ds-` prefix
 - D-198 Test rig: consumer apps outside the workspace, one Storybook, the Next app holds a stand-in wrapper
 - D-199 Style-only elements: a heading is wrapped, never replaced; badge variants; generated attribute types
+- D-200 Form elements: `ds-field` uses the control's own id; messages are slots; the required mark is CSS
 
 ### D-001
 
@@ -1363,3 +1364,9 @@ The test rig (S78). (1) `consumers/` is outside the pnpm workspace and installs 
 The style-only kind (S79). (1) A heading keeps its real tag and `ds-text` wraps it: `<ds-text variant="h2"><h2>…</h2></ds-text>`. `variant` is the look, the tag is the meaning; without `variant` the look is body. This narrows rule 2 of spec 2.2. (2) `ds-badge` variants are `neutral` (outline only, the surface's text colour), `accent`, `success`, `warning`, `info`, `danger`, from existing roles. (3) A style-only element still has a small registered class, so it has properties like the others; its look needs no script. (4) `scripts/build-element-types.mjs` writes `attributes.d.ts` from the manifest, with no framework in it. (5) `ds-stack` lays out its direct children; it has no list form yet.
 
 **Why:** an element that renders the heading would need a level attribute and script, and would hide the outline from the author; a wrapped real tag is complete in the page's HTML.
+
+### D-200
+
+The enhancer kind for forms (S80). (1) `ds-field` wraps a real `<label>` and one control: a `ds-input`, a `<select>` or a `<textarea>`. Help and error are its children with `slot="description"` and `slot="error"`; an error that has text and is not hidden makes the control `aria-invalid`. (2) The control's id is used and there is no warning for it, unlike D-097: the id is on the control itself, so no second id can disagree. A `<label for>` that points elsewhere is corrected, with one warning. (3) The element adds only missing ids and ARIA. A server render or a page without JavaScript writes `for`, `id` and `aria-describedby` itself (D-197). (4) The required mark is CSS generated content with empty alternative text, driven by the control's `required`: no node, no script, not in the label's name. (5) `ds-field` gives a plain `select` or `textarea` the input's look until they have elements of their own. (6) There is no inline layout for a checkbox yet.
+
+**Why:** the control the author wrote is the source of its own state, so the field cannot drift from it; a CSS reset would otherwise leave a bare textarea with no border.
