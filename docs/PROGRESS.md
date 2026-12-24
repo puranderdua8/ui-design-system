@@ -8,7 +8,7 @@
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
 - **Next session:** S81. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
-- **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have not run, so the T1 findings (S62, second half) are open. S64 started before these, against D-174, at the maintainer's request.
+- **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have since run (reported by the maintainer on 2026-12-24); T1 found no problems, so S62 is closed. S64 started before these, against D-174, at the maintainer's request.
 
 ## Brand (filled in S1)
 
@@ -85,37 +85,37 @@ S12: Storybook and release docs are done; the optional Penpot board was not made
 
 Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 
-| Session                                           | Milestone | Status                                        |
-| ------------------------------------------------- | --------- | --------------------------------------------- |
-| S36 Release 2 kickoff                             | M13       | ☑                                             |
-| S37 Analytics and privacy note                    | M13       | ☑                                             |
-| S38 Playground quick wins                         | M14       | ☑                                             |
-| S39 Export quick win                              | M14       | ☑                                             |
-| S40 Components quick wins                         | M14       | ☑                                             |
-| T0 First usability round (maintainer)             | M14       | ☐                                             |
-| S41 RadioCard and Slider                          | M15       | ☑                                             |
-| S42 ToggleGroup and AlertDialog                   | M15       | ☑                                             |
-| S43 1.0.0 release prep                            | M15       | ☑                                             |
-| S44 Content file and plain-language rules         | M16       | ☑                                             |
-| S45 State v2, projects and history                | M16       | ☑                                             |
-| S46 Presets, three questions and shuffle          | M16       | ☑                                             |
-| S47 Explain and fix                               | M16       | ☑                                             |
-| S48 Value grammar, share link, project file       | M16       | ☑                                             |
-| S49 CSS-variables and DTCG-file formats           | M16       | ☑                                             |
-| S50 Site on 1.0.0, neutral chrome, examples scope | M17       | ☑                                             |
-| S51 Builder shell                                 | M17       | ☑                                             |
-| S52 Preview pages                                 | M17       | ☑                                             |
-| S53 Start and Colour                              | M17       | ☑                                             |
-| S54 Typography                                    | M17       | ☑                                             |
-| S55 Shape, Spacing, Depth and motion, shuffle     | M17       | ☑                                             |
-| S56 Check                                         | M17       | ☑                                             |
-| S57 Use it and the shared view                    | M17       | ☑                                             |
-| S58 Style guide and print                         | M17       | ☑                                             |
-| S59 Phones, accessibility, e2e suite              | M17       | ◐                                             |
-| S60 Independent review                            | M17       | ☑                                             |
-| T1 Second usability round (maintainer)            | M17       | ☐                                             |
-| S61, S62 Fix review and T1 findings               | M17       | ◐ S61, S62 (register done; T1 findings to do) |
-| S63 Product home, About and launch                | M17       | ◐ built; deploy and live e2e to do            |
+| Session                                           | Milestone | Status                             |
+| ------------------------------------------------- | --------- | ---------------------------------- |
+| S36 Release 2 kickoff                             | M13       | ☑                                  |
+| S37 Analytics and privacy note                    | M13       | ☑                                  |
+| S38 Playground quick wins                         | M14       | ☑                                  |
+| S39 Export quick win                              | M14       | ☑                                  |
+| S40 Components quick wins                         | M14       | ☑                                  |
+| T0 First usability round (maintainer)             | M14       | ☑                                  |
+| S41 RadioCard and Slider                          | M15       | ☑                                  |
+| S42 ToggleGroup and AlertDialog                   | M15       | ☑                                  |
+| S43 1.0.0 release prep                            | M15       | ☑                                  |
+| S44 Content file and plain-language rules         | M16       | ☑                                  |
+| S45 State v2, projects and history                | M16       | ☑                                  |
+| S46 Presets, three questions and shuffle          | M16       | ☑                                  |
+| S47 Explain and fix                               | M16       | ☑                                  |
+| S48 Value grammar, share link, project file       | M16       | ☑                                  |
+| S49 CSS-variables and DTCG-file formats           | M16       | ☑                                  |
+| S50 Site on 1.0.0, neutral chrome, examples scope | M17       | ☑                                  |
+| S51 Builder shell                                 | M17       | ☑                                  |
+| S52 Preview pages                                 | M17       | ☑                                  |
+| S53 Start and Colour                              | M17       | ☑                                  |
+| S54 Typography                                    | M17       | ☑                                  |
+| S55 Shape, Spacing, Depth and motion, shuffle     | M17       | ☑                                  |
+| S56 Check                                         | M17       | ☑                                  |
+| S57 Use it and the shared view                    | M17       | ☑                                  |
+| S58 Style guide and print                         | M17       | ☑                                  |
+| S59 Phones, accessibility, e2e suite              | M17       | ◐                                  |
+| S60 Independent review                            | M17       | ☑                                  |
+| T1 Second usability round (maintainer)            | M17       | ☑                                  |
+| S61, S62 Fix review and T1 findings               | M17       | ☑                                  |
+| S63 Product home, About and launch                | M17       | ◐ built; deploy and live e2e to do |
 
 ### Release 3
 
