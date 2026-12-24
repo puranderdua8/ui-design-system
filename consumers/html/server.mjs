@@ -12,8 +12,10 @@ const types = {
 createServer(async (request, response) => {
   // normalize() on an absolute path cannot climb above "/".
   const url = new URL(request.url, "http://localhost").pathname;
-  const path = url === "/" ? "/index.html" : normalize(url);
-  const served = path === "/index.html" || path.startsWith("/node_modules/");
+  const pages = { "/": "/index.html", "/field": "/field.html" };
+  const path = pages[url] ?? normalize(url);
+  const served =
+    Object.values(pages).includes(path) || path.startsWith("/node_modules/");
   try {
     if (!served) throw new Error("not served");
     const body = await readFile(join(import.meta.dirname, path));

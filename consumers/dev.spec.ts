@@ -3,7 +3,7 @@
 import { expect, test } from "@playwright/test";
 import { collectErrors } from "./console";
 
-for (const route of ["/", "/probe", "/stream"])
+for (const route of ["/", "/probe", "/stream", "/field"])
   test(`${route} hydrates with no error in dev`, async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto(route);

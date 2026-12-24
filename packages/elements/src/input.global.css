@@ -1,0 +1,104 @@
+/* ds-input styles the real input in the page, so it looks finished before the
+   script runs. Values match today's React Input. `--_*` names are private. */
+@layer ds.components {
+  ds-input {
+    --_height: var(--ds-control-md-height);
+    --_padding: var(--ds-control-md-padding-x);
+    --_font-size: var(--ds-control-md-font-size);
+    --_line-height: var(--ds-control-md-line-height);
+    display: block;
+    min-inline-size: 0;
+  }
+
+  ds-input[size="xs"] {
+    --_height: var(--ds-control-xs-height);
+    --_padding: var(--ds-control-xs-padding-x);
+    --_font-size: var(--ds-control-xs-font-size);
+    --_line-height: var(--ds-control-xs-line-height);
+  }
+
+  ds-input[size="sm"] {
+    --_height: var(--ds-control-sm-height);
+    --_padding: var(--ds-control-sm-padding-x);
+    --_font-size: var(--ds-control-sm-font-size);
+    --_line-height: var(--ds-control-sm-line-height);
+  }
+
+  ds-input[size="lg"] {
+    --_height: var(--ds-control-lg-height);
+    --_padding: var(--ds-control-lg-padding-x);
+    --_font-size: var(--ds-control-lg-font-size);
+    --_line-height: var(--ds-control-lg-line-height);
+  }
+
+  ds-input[size="xl"] {
+    --_height: var(--ds-control-xl-height);
+    --_padding: var(--ds-control-xl-padding-x);
+    --_font-size: var(--ds-control-xl-font-size);
+    --_line-height: var(--ds-control-xl-line-height);
+  }
+
+  ds-input[hidden] {
+    display: none;
+  }
+
+  ds-input > input {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    margin: 0;
+    block-size: max(
+      var(--ds-control-target-min),
+      calc(var(--_height) * var(--ds-density-scale, 1))
+    );
+    padding-block: 0;
+    padding-inline: calc(var(--_padding) * var(--ds-density-scale, 1));
+    border: var(--ds-border-width-default) solid var(--ds-input-border);
+    border-radius: var(--ds-radius-control);
+    background-color: var(--ds-input-bg);
+    color: var(--ds-input-fg);
+    font-family: var(--ds-font-family-body);
+    font-size: var(--_font-size);
+    line-height: var(--_line-height);
+    transition-property: color, background-color, border-color;
+    transition-duration: calc(
+      var(--ds-motion-duration-normal) * var(--ds-motion-tempo, 1)
+    );
+    transition-timing-function: var(--ds-motion-easing-standard);
+  }
+
+  ds-input > input::placeholder {
+    color: var(--ds-input-placeholder);
+  }
+
+  ds-input > input:hover {
+    border-color: var(--ds-input-border-hover);
+  }
+
+  ds-input > input[aria-invalid="true"]:enabled {
+    border-color: var(--ds-feedback-danger-border);
+  }
+
+  ds-input > input:focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--ds-focus-ring);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+
+  ds-input > input:disabled {
+    cursor: not-allowed;
+    border-color: var(--ds-disabled-border);
+    background-color: var(--ds-disabled-bg);
+    color: var(--ds-disabled-fg);
+  }
+
+  ds-input > input:disabled::placeholder {
+    color: var(--ds-disabled-fg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ds-input > input {
+      transition-duration: 0s;
+    }
+  }
+}

@@ -44,13 +44,23 @@ export default defineConfig({
         use: { ...device, baseURL },
       });
       return [
+        // Only Chromium's autofill can be driven from a test.
+        ...(browser === "chromium"
+          ? [project(`${app.name}-autofill`, app.url, ["autofill.spec.ts"])]
+          : []),
         project(
           `${app.name}-${browser}`,
           app.url,
           // Parity needs the React components, which the SSR app has.
           app.ssr
-            ? ["rig.spec.ts", "nojs.spec.ts", "ssr.spec.ts", "parity.spec.ts"]
-            : ["rig.spec.ts", "nojs.spec.ts"],
+            ? [
+                "rig.spec.ts",
+                "nojs.spec.ts",
+                "field.spec.ts",
+                "ssr.spec.ts",
+                "parity.spec.ts",
+              ]
+            : ["rig.spec.ts", "nojs.spec.ts", "field.spec.ts"],
         ),
         // Attribute mismatches on hydration are only reported in dev.
         ...(app.devUrl

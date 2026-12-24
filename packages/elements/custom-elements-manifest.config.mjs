@@ -25,9 +25,13 @@ const dsFields = {
       path?.replace(/^\/?src\//, "").replace(/\.ts$/, ".js");
     const walk = (value) => {
       if (!value || typeof value !== "object") return;
-      // Private fields are not part of the element.
+      // Private and protected members are not part of the element.
       if (Array.isArray(value.members))
-        value.members = value.members.filter((m) => !m.name.startsWith("#"));
+        value.members = value.members.filter(
+          (m) =>
+            !m.name.startsWith("#") &&
+            !["private", "protected"].includes(m.privacy),
+        );
       for (const key of ["path", "module"])
         if (typeof value[key] === "string") value[key] = published(value[key]);
       Object.values(value).forEach(walk);
