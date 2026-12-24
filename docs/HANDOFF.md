@@ -1,6 +1,6 @@
 # Handoff
 
-Updated: S81, commit 6251f6f
+Updated: S81, commit 8b70583
 
 ## Now
 
@@ -17,7 +17,6 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` and
 
 - Do not name a session-branch commit in "Updated:": squash merges drop it (D-178).
 - The D-043 hook rejects `cat`, `sed`, `tail`, `awk`, `node -e` file access and shell redirects.
-- `evals/run.mjs` uses the `claude` CLI's own login (`claude auth login`), not the desktop app's.
 - A new token goes in `tokens/defaults/`, not `semantic/` or the theme folders (D-183).
 - `contrast.mjs` cannot see a broken `var()` in CSS; error roles are `--ds-feedback-danger-*`.
 - After a planted fault in `build-tokens.mjs`, run `pnpm tokens:build`: the CSS stays broken.
@@ -38,4 +37,4 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` and
 
 ## Proof
 
-- 2026-12-24: `check:consumers` 92 of 92 five times, `check:rsc` and `clean-install.sh` passed (before the rebase on 6251f6f). Site e2e not run.
+- 2026-12-24: `pnpm check` passed on 6251f6f. `check:consumers` 92 of 92 five times, `check:rsc` and `clean-install.sh` passed before that rebase. Site e2e not run.
