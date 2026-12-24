@@ -71,8 +71,8 @@ importers:
         specifier: 10.6.6
         version: 10.6.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(storybook@10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
       '@storybook/addon-vitest':
-        specifier: 10.6.6
-        version: 10.6.6(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2)
+        specifier: 11.0.7
+        version: 11.0.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2)
       '@storybook/react-vite':
         specifier: ^10.6.6
         version: 10.6.6(@types/react-dom@19.3.0(@types/react@19.3.4))(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rollup@4.64.7)(storybook@10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(supports-color@7.2.0)(typescript@6.0.3)(vite@8.4.5(@types/node@22.20.5)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
@@ -2882,12 +2882,12 @@ packages:
       '@types/react':
         optional: true
 
-  '@storybook/addon-vitest@10.6.6':
-    resolution: {integrity: sha512-wyCJ6922tD/xxcADk0lnKqZ5OiekD59oIyt7iUZM7X/nUOqfoY3AU4kwvvIM+6sd68YUT8QyTmGZAzyiLVduFA==}
+  '@storybook/addon-vitest@11.0.7':
+    resolution: {integrity: sha512-9typ8UHaUSexfNYr797pBDCaCbU41nkDpOsha4vs80zr32FpfZuZhL6XSqrvgmFN+0PxJRWjXp//25Ila4j8gQ==}
     peerDependencies:
       '@vitest/browser': ^4.0.0 || ^5.0.0
       '@vitest/browser-playwright': ^4.0.0 || ^5.0.0
-      storybook: ^10.6.6
+      storybook: ^11.0.7
       vitest: ^4.0.0 || ^5.0.0
     peerDependenciesMeta:
       '@vitest/browser':
@@ -8192,9 +8192,8 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react-dom'
 
-  '@storybook/addon-vitest@10.6.6(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2)':
+  '@storybook/addon-vitest@11.0.7(@vitest/browser-playwright@5.1.2)(@vitest/browser@5.1.2)(react@19.3.1)(storybook@10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@5.1.2)':
     dependencies:
-      '@storybook/global': 5.0.0
       '@storybook/icons': 2.2.0(react@19.3.1)
       storybook: 10.6.6(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
     optionalDependencies:
