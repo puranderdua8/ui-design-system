@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S81. See `docs/HANDOFF.md`.
+- **Next session:** S82, after the maintainer's M25 review and release. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have since run (reported by the maintainer on 2026-12-24); T1 found no problems, so S62 is closed. S64 started before these, against D-174, at the maintainer's request.
 
@@ -138,7 +138,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S78 Test rig                                                                 | M25       | ☑      |
 | S79 Style-only kind                                                          | M25       | ☑      |
 | S80 Enhancer kind                                                            | M25       | ☑      |
-| S81 React wrappers, first elements release                                   | M25       | ☐      |
+| S81 React wrappers, first elements release                                   | M25       | ☑      |
 | S82 Guidance for every component                                             | M26       | ☐      |
 | S83 Command line                                                             | M26       | ☐      |
 | S84 The checker                                                              | M26       | ☐      |
@@ -1329,11 +1329,24 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: autofill in Firefox and Safari; screen readers; the other themes and tones.
 - Next: S81.
 
+### S81: React wrappers, first elements release — 2026-12-24, 11:29 to 12:10 IST
+
+- Done: wrapper generator (`scripts/wrappers/`), wrappers in `packages/ui/src/wrappers/`, `Badge` and `Tooltip` exported, release prep for ui 1.2.0 (D-201). Fixed: an element property set to `undefined` wrote the word into the attribute. The dev hydration test counts open requests itself.
+- Verified: see `evidence/release-3-s81-wrappers/`. Planted faults failed the new server-HTML tests and the one-Lit-file check.
+- Not verified: M25 milestone review, site e2e, real Safari, a screen reader. `pnpm audit --prod` fails (`parse5`).
+- Next: the maintainer's M25 review, then S82.
+- Later the same day: the maintainer held `Tooltip` back (D-202). Then the audit, `pnpm check`, `check:consumers` 92 of 92, `check:rsc` and `clean-install.sh` passed.
+- M25 review fixes (to 13:24 IST), tests first: element styles moved into Tailwind's `components` layer in `foundations.css` (M25-02), `""` reads as on for `loading` and `open` (M25-03), `hidden` works on `ds-button` and `ds-tooltip` (M25-04). Verified: every step of `pnpm check` (elements browsers 96 of 96 under `caffeinate`), `check:consumers`, `check:rsc`, `clean-install.sh`, audit. Not verified: site e2e, a screen reader. Open: M25-05 to M25-09.
+
 ## Parking lot (out of scope, later)
+
+- S81: a Server Component hands `Tooltip` the rendered output of its child, so the wrapped `Button` would take `aria-describedby` on `ds-button`, not the inner button. Solve in the M31 port.
+- S81: Storybook 11.1 (#142) writes an untracked `apps/docs/.storybook/storybook.lock` on a local run and asks for it to be committed.
+- S81: `@lit-labs/ssr` is a caret dependency of `@lit-labs/ssr-react`, so apps can get a newer one than tested (spec 2.6 rule 7).
 
 - S80: `ds-field` has no inline layout (React's `Field layout="inline"`); needed with `ds-checkbox`.
 - S80: `ds-field` styles a plain `select` and `textarea`; move that to their own elements when built.
-- S79: `check:consumers`, `next-dev-firefox` "/ hydrates" sometimes times out in `waitForLoadState`.
+- ~~S79: `check:consumers`, `next-dev-firefox` "/ hydrates" sometimes times out in `waitForLoadState`.~~ Fixed in S81.
 - From the handoff: a role that dark changes is listed in every theme's switch; only a default role may alias it.
 - S79: `ds-stack` has no list form (React's `Stack as="ul"`); needed by the M31 port.
 - S79: from the import order in `consumers/next`, the `ds` layer follows Tailwind's `utilities`, so an app's utility class cannot override a `ds-*` style (since S77; read, not tested).

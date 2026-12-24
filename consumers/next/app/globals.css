@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "@puranderdua/ui/foundations.css";
 @import "@puranderdua/ui/themes/base.css";
-@import "@puranderdua/elements/styles.css";
 
 body {
   margin: 0;

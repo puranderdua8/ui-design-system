@@ -1,6 +1,6 @@
 {
   "name": "@puranderdua/ui",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Token-driven design system for React 19 and Tailwind v4: typography, actions, layout, forms and overlay scoping (ThemeScope), with themeable tokens.",
   "license": "MIT",
   "keywords": [
@@ -55,6 +55,9 @@
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
+    "@lit-labs/ssr-client": "1.1.8",
+    "@lit-labs/ssr-react": "0.3.4",
+    "@lit/react": "1.0.8",
     "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
@@ -75,7 +78,8 @@
     "vitest-axe": "^0.1.0"
   },
   "dependencies": {
-    "@puranderdua/tokens": "workspace:^",
+    "@puranderdua/elements": "workspace:*",
+    "@puranderdua/tokens": "workspace:*",
     "@radix-ui/react-alert-dialog": "^1.2.6",
     "@radix-ui/react-checkbox": "^1.4.6",
     "@radix-ui/react-direction": "^1.2.2",

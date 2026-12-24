@@ -2,7 +2,16 @@
 
 ## Unreleased
 
-Three packages (D-170), none published yet.
+## ui 1.2.0, tokens 0.1.0, elements 0.1.0 — not yet released
+
+Three packages (D-170). The first release of the web components. It only adds to the public API of `ui`.
+
+**Migration:** nothing is required.
+
+- `@puranderdua/ui` adds `Badge`, a React wrapper around `ds-badge`. A Server Component can render it.
+- `ui` now depends on `@puranderdua/elements` (exact version).
+- `foundations.css` also holds the element styles, in the `components` layer, so your utility classes win over them. They select `ds-*` tags only, so existing pages do not change.
+- A property of an element set to `undefined` or `null` removes its attribute.
 
 - New `@puranderdua/tokens` 0.1.0: the theme CSS and JSON files, `layers.css`, `defaults.css` and `contrast-pairs.json`.
 - New `@puranderdua/elements` 0.1.0: `ds-button` and a first `ds-tooltip`, `styles.css` and `custom-elements.json`.

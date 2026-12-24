@@ -43,7 +43,7 @@
     "test:browsers": "node --test test/manifest.test.mjs && playwright test"
   },
   "dependencies": {
-    "@puranderdua/tokens": "workspace:^",
+    "@puranderdua/tokens": "workspace:*",
     "lit": "3.3.3"
   },
   "devDependencies": {

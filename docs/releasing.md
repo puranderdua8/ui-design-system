@@ -12,7 +12,7 @@ Each package has its own tag, and a tag publishes only that package's tarball:
 
 A version with a hyphen (`2.0.0-rc.1`) is published under the npm tag `next`, any other under `latest`.
 
-**Order.** `elements` and `ui` depend on `tokens` (`workspace:^` in the repo, written as `^<version>` in the tarball). Publish `tokens` first and wait for it to be on npm; publishing a package before what it depends on gives users a failed install.
+**Order.** `elements` depends on `tokens`, and `ui` on both (`workspace:*` in the repo, written as the exact version in the tarball, because a 0.x minor may break). Publish `tokens`, then `elements`, then `ui`, and wait for each to be on npm; publishing a package before what it depends on gives users a failed install.
 
 ## One-time setup (the maintainer)
 

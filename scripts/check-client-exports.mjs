@@ -56,10 +56,20 @@ if (!existsSync(dist)) {
   process.exit(1);
 }
 
+// Lit's server and React packages have one owner (spec 2.6, rule 7), so their
+// load order and the server flag cannot drift between wrappers.
+const LIT_FILE = join("wrappers", "create.js");
+const importsLit = (code) =>
+  /(?:from|import)\s*\(?\s*["']@lit(?:-labs)?\/(?:react|ssr)/.test(code);
+
 const problems = [];
 let clientFiles = 0;
 for (const file of files(dist)) {
   const code = readFileSync(file, "utf8");
+  if (file.slice(dist.length + 1) !== LIT_FILE && importsLit(code))
+    problems.push(
+      `${file.slice(dist.length + 1)} imports Lit's server or React package; only ${LIT_FILE} may`,
+    );
   if (!hasDirective(code)) continue;
   clientFiles += 1;
   for (const name of exportedNames(code)) {

@@ -11,6 +11,11 @@ test.describe("with JavaScript off", () => {
       page.getByRole("button", { name: "Archive" }),
     ).toHaveAccessibleDescription("Hidden from lists, not deleted");
     await expect(page.getByText("Hidden from lists, not deleted")).toBeHidden();
+    // The React Badge is finished too, styled by ui's foundations.css alone.
+    await expect(page.locator("ds-badge[variant='info']")).not.toHaveCSS(
+      "background-color",
+      "rgba(0, 0, 0, 0)",
+    );
 
     await page.goto("/probe");
     // Rendered in the shadow root by the server, from an array property.
@@ -18,6 +23,17 @@ test.describe("with JavaScript off", () => {
     await expect(page.getByRole("button", { name: "Beta" })).toBeVisible();
     await expect(page.locator("ds-probe")).toHaveAttribute("label", "Letters");
   });
+});
+
+test("a utility class of the app wins over an element's style", async ({
+  page,
+}) => {
+  await page.goto("/");
+  // px-4 is 16px; a badge's own padding is 8px.
+  await expect(page.locator("ds-badge[variant='info']")).toHaveCSS(
+    "padding-left",
+    "16px",
+  );
 });
 
 test("events and object properties work after load", async ({ page }) => {
