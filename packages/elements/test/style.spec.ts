@@ -14,6 +14,16 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/style.html");
 });
 
+// The README's line for an app that uses Tailwind.
+test("an app can order the ds layer below its utilities", async ({ page }) => {
+  const css = await (await page.request.get("/one/styles.css")).text();
+  await page.setContent(
+    `<style>@layer theme, base, ds, components, utilities;</style><style>${css}</style>` +
+      `<style>@layer utilities { .pad { padding-left: 16px } }</style><ds-badge class="pad">x</ds-badge>`,
+  );
+  await expect(page.locator("ds-badge")).toHaveCSS("padding-left", "16px");
+});
+
 test("stack, text and badge are finished without script", async ({ page }) => {
   const read = (selector: string, property: string) => {
     const [s, fn, name] = style(selector, property);

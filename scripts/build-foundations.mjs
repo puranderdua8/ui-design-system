@@ -43,13 +43,15 @@ const defaults = stripHeader(
 );
 
 // The looks of the ds-* elements the wrappers render. They select ds-* tags only.
+// Their layer moves inside Tailwind's `components`: on its own it would come
+// after `utilities` and beat every class an app writes.
 const elements = readFileSync(
   resolve(
     root,
     "packages/ui/node_modules/@puranderdua/elements/dist/styles.css",
   ),
   "utf8",
-);
+).replaceAll("@layer ds.components", "@layer components.ds");
 
 const parts = [layers, defaults, theme, stripHeader(elements)]
   .map((p) => p.trim())

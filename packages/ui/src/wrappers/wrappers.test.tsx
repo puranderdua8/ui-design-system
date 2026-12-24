@@ -1,6 +1,6 @@
 // The unexported wrappers have no consumer app until M31, so this is where their
 // server HTML is compared with what the element would set (D-197).
-import { act } from "react";
+import { act, createElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { render, screen } from "@testing-library/react";
@@ -126,6 +126,14 @@ describe("Tooltip", () => {
 });
 
 describe("attributes", () => {
+  // The typed form of a boolean on the tag itself (`DsElementAttributes`).
+  it('keeps loading="" written on a defined element', async () => {
+    await import("@puranderdua/elements/button.js");
+    const { container } = render(createElement("ds-button", { loading: "" }));
+    const button = container.querySelector("ds-button")!;
+    expect(button.hasAttribute("loading")).toBe(true);
+  });
+
   it("removes an attribute the app clears", async () => {
     await import("@puranderdua/elements/badge.js");
     const { container, rerender } = render(<Badge variant="danger">x</Badge>);

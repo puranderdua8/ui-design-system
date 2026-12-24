@@ -47,6 +47,12 @@ import "@puranderdua/elements/styles.css";
 import "@puranderdua/elements";
 ```
 
+With Tailwind, declare the layer order before any stylesheet, so your utility classes win over the element styles:
+
+```css
+@layer theme, base, ds, components, utilities;
+```
+
 ```html
 <ds-button variant="secondary"
   ><button type="button">Archive</button></ds-button

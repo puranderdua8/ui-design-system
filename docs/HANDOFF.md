@@ -8,7 +8,7 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` is 
 
 ## Next
 
-1. Maintainer: run the M25 milestone review in a fresh session (`docs/PLAN.md`); not done yet. Fix critical and serious findings as `S81b`.
+1. M25 review is in its own PR (`s81-m25-review`): M25-01 to M25-04 are fixed in S81; M25-05 to M25-09 (minor) are open.
 2. Maintainer: merge, `gh workflow run e2e.yml --ref main`, then add trusted publishers and the `tokens-v*`, `elements-v*` tag rules, and release tokens, elements, ui (runbook, "Releasing").
 3. S82, which starts with the M26 kickoff check.
 

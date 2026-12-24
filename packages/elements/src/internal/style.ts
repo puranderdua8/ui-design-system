@@ -1,6 +1,8 @@
 // The server has no HTMLElement; the class must still import there.
 const Base = (globalThis.HTMLElement ?? class {}) as typeof HTMLElement;
 
+import { isOn } from "./boolean.js";
+
 // The base of a style-only element: `styles.css` does all the work by tag and
 // attribute, so this adds only the matching properties.
 export class DsStyle extends Base {
@@ -11,6 +13,10 @@ export class DsStyle extends Base {
   protected reflect(name: string, value: string | null | undefined) {
     if (value == null) this.removeAttribute(name);
     else this.setAttribute(name, value);
+  }
+
+  protected reflectBoolean(name: string, value: unknown) {
+    this.toggleAttribute(name, isOn(value));
   }
 
   connectedCallback() {

@@ -30,7 +30,9 @@ const Page = () => (
         <div>
           <ds-badge>Draft</ds-badge> <ds-badge variant="success">Paid</ds-badge>{" "}
           <ds-badge variant="danger">Failed</ds-badge>{" "}
-          <Badge variant="info">Sent</Badge>
+          <Badge variant="info" className="px-4">
+            Sent
+          </Badge>
         </div>
       </ds-stack>
       <Link href="/probe">Probe</Link>

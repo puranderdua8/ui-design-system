@@ -25,6 +25,17 @@ test.describe("with JavaScript off", () => {
   });
 });
 
+test("a utility class of the app wins over an element's style", async ({
+  page,
+}) => {
+  await page.goto("/");
+  // px-4 is 16px; a badge's own padding is 8px.
+  await expect(page.locator("ds-badge[variant='info']")).toHaveCSS(
+    "padding-left",
+    "16px",
+  );
+});
+
 test("events and object properties work after load", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/probe");

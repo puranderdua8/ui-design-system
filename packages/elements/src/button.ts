@@ -55,7 +55,7 @@ export class DsButton extends DsEnhancer {
     return this.hasAttribute("loading");
   }
   set loading(value: boolean) {
-    this.toggleAttribute("loading", value);
+    this.reflectBoolean("loading", value);
   }
 
   protected override sync() {

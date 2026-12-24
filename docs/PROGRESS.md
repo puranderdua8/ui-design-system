@@ -1336,6 +1336,7 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: M25 milestone review, site e2e, real Safari, a screen reader. `pnpm audit --prod` fails (`parse5`).
 - Next: the maintainer's M25 review, then S82.
 - Later the same day: the maintainer held `Tooltip` back (D-202). Then the audit, `pnpm check`, `check:consumers` 92 of 92, `check:rsc` and `clean-install.sh` passed.
+- M25 review fixes (to 13:24 IST), tests first: element styles moved into Tailwind's `components` layer in `foundations.css` (M25-02), `""` reads as on for `loading` and `open` (M25-03), `hidden` works on `ds-button` and `ds-tooltip` (M25-04). Verified: every step of `pnpm check` (elements browsers 96 of 96 under `caffeinate`), `check:consumers`, `check:rsc`, `clean-install.sh`, audit. Not verified: site e2e, a screen reader. Open: M25-05 to M25-09.
 
 ## Parking lot (out of scope, later)
 

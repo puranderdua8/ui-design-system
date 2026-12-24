@@ -1,4 +1,5 @@
 import { html, type PropertyValues } from "lit";
+import { isOn } from "./internal/boolean.js";
 import { define } from "./internal/define.js";
 import { DsShadow } from "./internal/shadow.js";
 import sheet from "./tooltip.css" with { type: "css" };
@@ -35,9 +36,17 @@ export class DsTooltip extends DsShadow {
     placement: { reflect: true },
   };
 
-  declare open: boolean;
   declare placement: DsTooltipPlacement;
+  #open = false;
   #timer?: ReturnType<typeof setTimeout>;
+
+  // Lit reflects this accessor; it only normalises what is set (`isOn`).
+  get open(): boolean {
+    return this.#open;
+  }
+  set open(value: boolean) {
+    this.#open = isOn(value);
+  }
 
   constructor() {
     super();
