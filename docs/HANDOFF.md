@@ -4,14 +4,13 @@ Updated: S81, commit 8b70583
 
 ## Now
 
-S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` and `Tooltip` are exported, D-201) and release prep for tokens 0.1.0, elements 0.1.0, ui 1.2.0. Nothing is published. The PR's dependency audit fails: see Open.
+S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` is shipped, D-201, D-202) and release prep for tokens 0.1.0, elements 0.1.0, ui 1.2.0. Nothing is published.
 
 ## Next
 
-1. Maintainer: decide the `parse5` advisory (Open). CI stays red until then.
-2. Maintainer: run the M25 milestone review in a fresh session (`docs/PLAN.md`); not done yet. Fix critical and serious findings as `S81b`.
-3. Maintainer: merge, `gh workflow run e2e.yml --ref main`, then add trusted publishers and the `tokens-v*`, `elements-v*` tag rules, and release tokens, elements, ui (runbook, "Releasing").
-4. S82, which starts with the M26 kickoff check.
+1. Maintainer: run the M25 milestone review in a fresh session (`docs/PLAN.md`); not done yet. Fix critical and serious findings as `S81b`.
+2. Maintainer: merge, `gh workflow run e2e.yml --ref main`, then add trusted publishers and the `tokens-v*`, `elements-v*` tag rules, and release tokens, elements, ui (runbook, "Releasing").
+3. S82, which starts with the M26 kickoff check.
 
 ## Do not repeat
 
@@ -30,11 +29,11 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` and
 
 ## Open
 
-- `pnpm audit --prod` fails: GHSA-wp8c-jm64-5g84, `parse5` under `@lit-labs/ssr` 4.1.0 (latest). It parses only our templates' static strings. Options: ignore it in `auditConfig`, or hold `Tooltip` and the Lit server packages back from 1.2.0.
+- `ui` does not ship `Tooltip` until `@lit-labs/ssr` takes `parse5` 8.1.1 or later (D-202).
 - Theme files on `main` hold the same content as ui 1.1.0 in another order (since S74c).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.
 
 ## Proof
 
-- 2026-12-24: `pnpm check` passed on 6251f6f. `check:consumers` 92 of 92 five times, `check:rsc` and `clean-install.sh` passed before that rebase. Site e2e not run.
+- 2026-12-24: audit, `pnpm check`, `check:consumers` 92 of 92, `check:rsc` and `clean-install.sh` passed. Site e2e not run.

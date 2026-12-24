@@ -37,8 +37,7 @@
     "dist"
   ],
   "sideEffects": [
-    "*.css",
-    "./dist/wrappers/create.js"
+    "*.css"
   ],
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
@@ -56,6 +55,9 @@
     "tailwindcss": "^4.0.0"
   },
   "devDependencies": {
+    "@lit-labs/ssr-client": "1.1.8",
+    "@lit-labs/ssr-react": "0.3.4",
+    "@lit/react": "1.0.8",
     "@playwright/test": "1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
@@ -76,9 +78,6 @@
     "vitest-axe": "^0.1.0"
   },
   "dependencies": {
-    "@lit-labs/ssr-client": "1.1.8",
-    "@lit-labs/ssr-react": "0.3.4",
-    "@lit/react": "1.0.8",
     "@puranderdua/elements": "workspace:*",
     "@puranderdua/tokens": "workspace:*",
     "@radix-ui/react-alert-dialog": "^1.2.6",

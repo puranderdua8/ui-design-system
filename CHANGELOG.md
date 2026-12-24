@@ -8,8 +8,8 @@ Three packages (D-170). The first release of the web components. It only adds to
 
 **Migration:** nothing is required.
 
-- `@puranderdua/ui` adds `Badge` and `Tooltip`, React wrappers around `ds-badge` and `ds-tooltip`. A Server Component can render both, and the server's HTML includes the tooltip's shadow root.
-- `ui` now depends on `@puranderdua/elements` (exact version) and, for the wrappers, on Lit, `@lit/react`, `@lit-labs/ssr-react` and `@lit-labs/ssr-client` (exact versions).
+- `@puranderdua/ui` adds `Badge`, a React wrapper around `ds-badge`. A Server Component can render it.
+- `ui` now depends on `@puranderdua/elements` (exact version).
 - `foundations.css` also holds the element styles. They select `ds-*` tags only, so existing pages do not change.
 - A property of an element set to `undefined` or `null` removes its attribute.
 

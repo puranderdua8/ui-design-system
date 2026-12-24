@@ -207,6 +207,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-199 Style-only elements: a heading is wrapped, never replaced; badge variants; generated attribute types
 - D-200 Form elements: `ds-field` uses the control's own id; messages are slots; the required mark is CSS
 - D-201 React wrappers: generated host per element, hand-written markup; `foundations.css` holds the element styles
+- D-202 ui 1.2.0 ships `Badge` only; `Tooltip` waits for Lit's server renderer to take a patched `parse5`
 
 ### D-001
 
@@ -1377,3 +1378,9 @@ The enhancer kind for forms (S80). (1) `ds-field` wraps a real `<label>` and one
 React wrappers (S81). (1) `scripts/wrappers/model.mjs` reads the manifest and knows no framework; `scripts/wrappers/react.mjs` writes one `<Name>Element` per tag into `packages/ui/src/wrappers/generated/`, committed, and rebuilt by the `ui` build. Markup a wrapper must write (`Button`, `Field`, `Input`, `Tooltip`) is hand-written beside it. (2) A style-only or enhancer wrapper has no directive and renders a client `Register<Name>` inside the tag, so it returns one element. (3) `wrappers/create.ts` alone imports the Lit server and React packages; it has no directive, and `check-client-exports` enforces the one owner. (4) Only new names are exported: `Badge` and `Tooltip`. (5) `foundations.css` holds the element styles. (6) While `tokens` and `elements` are 0.x, they are depended on at exact versions (`workspace:*`). (7) The class assertions of the Button tests stay with the React `Button`; the wrapper runs the behaviour ones.
 
 **Why:** a generated host follows a new attribute or event without a table per element; markup and ids differ per element and are clearer as code; and an app on `ui` should not need a second stylesheet for two new components.
+
+### D-202
+
+The maintainer's choice on 2026-12-24, amending D-201: `ui` 1.2.0 ships `Badge` only. `Tooltip`, its generated host and `wrappers/create.ts` stay in the source, with their unit tests, but are not built into `dist`; `@lit/react`, `@lit-labs/ssr-react` and `@lit-labs/ssr-client` are dev dependencies. The Next consumer app keeps its stand-in Tooltip (D-198). `elements` still ships `ds-tooltip`. Ship the wrapper when `@lit-labs/ssr` accepts `parse5` 8.1.1 or later.
+
+**Why:** `@lit-labs/ssr` 4.1.0, the latest, requires `parse5` 7, which has a high-severity advisory (GHSA-wp8c-jm64-5g84). Ignoring it would have left every app that installs `ui` with the audit warning, and a pnpm override would only have changed this repo.

@@ -1334,7 +1334,8 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Done: wrapper generator (`scripts/wrappers/`), wrappers in `packages/ui/src/wrappers/`, `Badge` and `Tooltip` exported, release prep for ui 1.2.0 (D-201). Fixed: an element property set to `undefined` wrote the word into the attribute. The dev hydration test counts open requests itself.
 - Verified: see `evidence/release-3-s81-wrappers/`. Planted faults failed the new server-HTML tests and the one-Lit-file check.
 - Not verified: M25 milestone review, site e2e, real Safari, a screen reader. `pnpm audit --prod` fails (`parse5`).
-- Next: the maintainer's audit decision and review, then S82.
+- Next: the maintainer's M25 review, then S82.
+- Later the same day: the maintainer held `Tooltip` back (D-202). Then the audit, `pnpm check`, `check:consumers` 92 of 92, `check:rsc` and `clean-install.sh` passed.
 
 ## Parking lot (out of scope, later)
 

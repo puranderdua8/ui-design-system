@@ -57,6 +57,12 @@ export default defineConfig({
     "src/wrappers/*.{ts,tsx}",
     "src/wrappers/generated/*.tsx",
     "!src/wrappers/*.test.tsx",
+    // The shadow wrappers are not shipped: Lit's server renderer asks for a
+    // parse5 with an advisory (GHSA-wp8c-jm64-5g84), so its packages are dev
+    // dependencies until it takes parse5 8.1.1 or later (D-202).
+    "!src/wrappers/create.ts",
+    "!src/wrappers/tooltip.tsx",
+    "!src/wrappers/generated/tooltip.tsx",
   ],
   format: ["esm"],
   dts: { entry: ["src/index.ts"] },
