@@ -293,7 +293,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S83. Read spec 5.2. Add the `elements` command with `find`, `show`, `tokens`, `template` (lists none yet) and `init`. It reads only the manifest and token files in the package, with no network. `show` prints React when the project has React, otherwise HTML; a framework with its own wrapper is added as one more template. `init` writes a marked block and is safe to run twice.
+> S83. Read spec 5.2. Add the `elements` command with `find`, `show`, `tokens`, `template` (lists none yet) and `init`. It reads only the manifest in the package and the token files of `@puranderdua/tokens` (D-196), with no network. `show` prints React when the project has React and `ui` ships the component (`Badge` but not `Tooltip`, D-202), otherwise HTML; a framework with its own wrapper is added as one more template. `init` writes a marked block and is safe to run twice.
 
 **Done when:** no answer is longer than 60 lines; twelve plain-language searches find the right component; it runs from the packed tarball in both consumer apps.
 
@@ -317,7 +317,7 @@ Critical and serious findings are fixed in the release-prep session or an `S<n>b
 
 **Prompt:**
 
-> S86. Read spec 5.7. Extend `evals/run.mjs`: score old and new outputs with the same checker, with and without the package's agent files, and print one comparison table. Score the saved S66 baseline first. Run the new set three times per prompt.
+> S86. Read spec 5.7. Extend `evals/run.mjs`: score old and new outputs with the same checker, with and without the package's agent files, and print one comparison table. Score the saved S66 baseline first. Run the new set three times per prompt; the baseline is one run per prompt (D-181), so say so beside the numbers.
 
 **Note from S66:** 30 tool calls were denied in the baseline runs (`docs/evidence/release-3-s66-baseline.md`). Before new runs, fix the runner's permissions (try allowing all Bash inside the sandbox, and writes under `/tmp`), check it with one run, then re-run the 1.0 prompts under the same settings as the new ones and compare those.
 
