@@ -41,6 +41,7 @@ export default tseslint.config(
       "evals/*.mjs",
       "packages/ui/playground/*.mjs",
       "packages/elements/test/*.mjs",
+      "packages/elements/cli/*.mjs",
       "consumers/*/*.mjs",
     ],
     languageOptions: {

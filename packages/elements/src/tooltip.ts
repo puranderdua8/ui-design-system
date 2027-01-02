@@ -28,6 +28,13 @@ let count = 0;
  * @dsWhen A control needs a few extra words that are not needed to use it.
  * @dsNotWhen The words are needed to finish the task, or hold a link; put them in the page.
  * @dsPairsWith ds-button, or any focusable control.
+ * @dsAlso hint, help bubble, explain an icon, hover, more information
+ * @dsKeyboard Shows on keyboard focus of the control; Escape hides it.
+ * @dsExample
+ * <ds-tooltip>
+ *   <ds-button variant="secondary"><button type="button">Archive</button></ds-button>
+ *   <span slot="content">Hidden from lists, not deleted</span>
+ * </ds-tooltip>
  */
 export class DsTooltip extends DsShadow {
   static override styles = sheet;

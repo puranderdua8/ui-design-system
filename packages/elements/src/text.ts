@@ -17,6 +17,9 @@ export type DsTextVariant =
  * @dsWhen Running text, a caption, a label's look or a heading's look.
  * @dsNotWhen The text is a control's label inside a form field; use the field.
  * @dsPairsWith ds-stack to space one block from the next.
+ * @dsAlso paragraph, typography, copy, font size, small print
+ * @dsExample
+ * <ds-text variant="lead"><p>Orders from the last thirty days.</p></ds-text>
  */
 export class DsText extends DsStyle {
   static override observedAttributes = ["variant"];

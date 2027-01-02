@@ -68,6 +68,21 @@ On a server, `ds-tooltip` is not supported yet. The other elements are plain tag
 
 `custom-elements.json` lists every attribute, property, event, slot and part.
 
+## Command line
+
+For people and coding agents. It answers from the installed version, without the network.
+
+```bash
+npx @puranderdua/elements find "choose a country from a long list"
+npx @puranderdua/elements show Select
+npx @puranderdua/elements tokens surface
+npx @puranderdua/elements init
+```
+
+`show` answers with React when the project has `react` and `@puranderdua/ui` has the component, otherwise with HTML (`--framework` overrides). `init` writes a short block into `AGENTS.md` and `CLAUDE.md`. `--json` is for scripts.
+
+## The two builds
+
 The package ships each element twice:
 
 - `@puranderdua/elements/<name>.js`: the default. The CSS is inlined, so a bundler or app needs nothing extra.

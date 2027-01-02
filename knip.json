@@ -11,7 +11,12 @@
         "test/*.test.mjs",
         "custom-elements-manifest.config.mjs"
       ],
-      "project": ["src/**/*.ts", "test/**/*.{ts,mjs}", "*.{ts,mjs}"],
+      "project": [
+        "src/**/*.ts",
+        "cli/**/*.mjs",
+        "test/**/*.{ts,mjs}",
+        "*.{ts,mjs}"
+      ],
       "ignoreDependencies": ["@puranderdua/tokens", "es-module-shims"]
     },
     "packages/ui": {
