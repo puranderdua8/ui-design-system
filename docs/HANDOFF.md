@@ -4,7 +4,7 @@ Updated: S82, commit 975b1b4
 
 ## Now
 
-S82 is committed on `s82-guidance`, not pushed: guidance for the 26 `ui` components is in the manifest under `ds.react`, and a component without it fails the check (D-203).
+S82 is done, in an open PR (`s82-guidance`): guidance for the 26 `ui` components is in the manifest under `ds.react`, and a component without it fails the check (D-203).
 
 ## Next
 
@@ -27,7 +27,7 @@ S83: command line. Read: spec 5.2, `packages/elements/custom-elements-manifest.c
 
 ## Open
 
-- Push `s82-guidance` and open its PR (`/close-session`); read the lines in `react.json`.
+- Maintainer: read the lines in `react.json`, then merge the S82 PR.
 - The PR also edits the S83 and S86 prompts (M26 kickoff check).
 - `ui` does not ship `Tooltip` until `@lit-labs/ssr` takes `parse5` 8.1.1 or later (D-202).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.

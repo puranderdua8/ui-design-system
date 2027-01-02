@@ -1344,7 +1344,7 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Kickoff check (D-175 to D-202): three edits to M26 prompts in `PLAN.md` (S83 twice, S86).
 - Done: `packages/elements/guidance/react.json` (26 components), written to `ds.react` in the manifest; `manifest.test.mjs` takes both component lists from the sources (D-203). The 7 elements already had their lines (S77).
 - Verified: a planted element and a planted `ui` export without guidance failed `test:browsers`; `pnpm check` passed (layout 354, 3 skipped; elements 108).
-- Not verified: CI on GitHub (no PR yet); the maintainer has not read the lines.
+- Not verified: CI on GitHub at the time of writing; the maintainer has not read the lines.
 - Next: S83.
 
 ## Parking lot (out of scope, later)
