@@ -11,12 +11,13 @@ const HELP = `Usage: npx @puranderdua/elements <command>
   show <name>                import, attributes, keyboard and one example
   tokens [group]             token names and what they are for
   template [name]            pages to copy (none yet)
+  check [paths]              what breaks the system, in JSX and HTML files
   init                       tell coding agents about these commands
 
   --json                     for scripts
   --framework react|html     instead of reading package.json`;
 
-function run(argv) {
+async function run(argv) {
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,
@@ -39,6 +40,9 @@ function run(argv) {
   else if (command === "tokens") result = token(value);
   else if (command === "template") result = template(value);
   else if (command === "init") result = init(projectRoot());
+  // Loaded here, so the other commands do not load the parsers.
+  else if (command === "check")
+    result = (await import("./check.mjs")).check(rest);
   else result = usage;
   console.log(
     values.json ? JSON.stringify(result.data) : result.lines.join("\n"),
@@ -47,7 +51,7 @@ function run(argv) {
 }
 
 try {
-  run(process.argv.slice(2));
+  await run(process.argv.slice(2));
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;

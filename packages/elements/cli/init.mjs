@@ -16,6 +16,7 @@ This project uses @puranderdua. Ask it before writing UI; do not guess names or 
 - Colours, spacing, motion: \`${RUN} tokens <group>\`
 - Use a component where one exists, and only the attributes and props it has.
 - Style with the tokens (\`var(--ds-…)\`), never a raw colour or size.
+- Before you finish: \`${RUN} check <folder>\` must pass.
 ${END}`;
 
 // Returns the new text, or null when the markers are broken.

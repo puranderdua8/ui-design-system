@@ -17,10 +17,13 @@ const OpengraphImage = () =>
         flexDirection: "column",
         justifyContent: "center",
         padding: 96,
+        // ds-allow raw-value: next/og has no site CSS
         background: "#ffffff",
+        // ds-allow raw-value: next/og has no site CSS
         color: "#262626",
       }}
     >
+      {/* ds-allow raw-value: next/og has no site CSS */}
       <div style={{ fontSize: 32, color: "#595959" }}>{siteName}</div>
       <div style={{ fontSize: 88, fontWeight: 700, marginTop: 16 }}>
         {builderContent.home.title}
