@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M26 AI layer** (S82 to S87). M23 to M25 are done.
-- **Next session:** S83. See `docs/HANDOFF.md`.
+- **Next session:** S84. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have since run (reported by the maintainer on 2026-12-24); T1 found no problems, so S62 is closed. S64 started before these, against D-174, at the maintainer's request.
 
@@ -140,7 +140,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S80 Enhancer kind                                                            | M25       | ☑      |
 | S81 React wrappers, first elements release                                   | M25       | ☑      |
 | S82 Guidance for every component                                             | M26       | ☑      |
-| S83 Command line                                                             | M26       | ☐      |
+| S83 Command line                                                             | M26       | ☑      |
 | S84 The checker                                                              | M26       | ☐      |
 | S85 Builder skills                                                           | M26       | ☐      |
 | S86 Eval runner                                                              | M26       | ☐      |
@@ -1347,7 +1347,16 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Not verified: CI on GitHub at the time of writing; the maintainer has not read the lines.
 - Next: S83.
 
+### S83: Command line — 2027-01-02, 15:42 to 16:08 IST
+
+- Done: `packages/elements/cli/` (`find`, `show`, `tokens`, `template`, `init`; `--json`, `--framework`), a `bin` entry, and an example, search words and keyboard notes for every component (D-204).
+- Verified: `pnpm check` passed; `check:consumers` 95 of 95, and both apps got four answers from the packed tarball. A planted fault in React detection failed the Next app's command check. Tests hold every answer to 60 lines, twelve searches, and a second `init`.
+- Not verified: CI on GitHub at the time of writing. The search words and the twelve searches have one author, so they say little about other people's wording. No coding agent has used the command yet.
+- Next: S84.
+
 ## Parking lot (out of scope, later)
+
+- S83: `show` does not read the installed `ui` version; an app before 1.2.0 is still shown `Badge`.
 
 - S82: `CHANGELOG.md` still says "not yet released" for ui 1.2.0, tokens 0.1.0 and elements 0.1.0, which have tags.
 

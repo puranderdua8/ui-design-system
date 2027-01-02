@@ -2,131 +2,347 @@
   "Text": {
     "when": "Running text, a lead paragraph, a caption or a label-sized line needs the theme's type roles.",
     "notWhen": "It is a section title; use Heading, so the page keeps its outline.",
-    "pairsWith": "Heading above it, inside a Stack."
+    "pairsWith": "Heading above it, inside a Stack.",
+    "also": "paragraph, typography, copy, font size, small print",
+    "example": [
+      "<Text variant=\"lead\">Orders from the last thirty days.</Text>"
+    ]
   },
   "Heading": {
     "when": "A title starts a page or a part of it; pick the tag from the outline, then the look.",
     "notWhen": "The words are only meant to look large; use Text, which adds nothing to the outline.",
-    "pairsWith": "Text below it; CardTitle already is one inside a Card."
+    "pairsWith": "Text below it; CardTitle already is one inside a Card.",
+    "also": "headline, title, h1, h2, h3",
+    "example": ["<Heading as=\"h2\" variant=\"h3\">", "  Orders", "</Heading>"]
   },
   "Container": {
     "when": "Page content needs one readable width and side space on every screen.",
     "notWhen": "A Section already adds one through its content width; a second one doubles the side space.",
-    "pairsWith": "Section around it; Stack, Grid or Split inside it."
+    "pairsWith": "Section around it; Stack, Grid or Split inside it.",
+    "also": "max width, centre the page, wrapper, margins",
+    "example": [
+      "<Container size=\"md\">",
+      "  <p>Page content</p>",
+      "</Container>"
+    ]
   },
   "Grid": {
     "when": "Several items of equal weight repeat in columns, such as cards or figures.",
     "notWhen": "There are two unequal columns (use Split) or rows of records to compare (that is a table).",
-    "pairsWith": "Card items, inside a Container."
+    "pairsWith": "Card items, inside a Container.",
+    "also": "gallery, tiles, products, responsive columns",
+    "example": [
+      "<Grid cols={3} gap=\"md\">",
+      "  <div>One</div>",
+      "  <div>Two</div>",
+      "  <div>Three</div>",
+      "</Grid>"
+    ]
   },
   "Stack": {
     "when": "Content reads top to bottom with one spacing step between the parts.",
     "notWhen": "The parts sit side by side and wrap; use Cluster.",
-    "pairsWith": "Heading, Text and Field inside it."
+    "pairsWith": "Heading, Text and Field inside it.",
+    "also": "vertical, column, spacing, one below another",
+    "example": [
+      "<Stack gap=\"sm\">",
+      "  <p>First</p>",
+      "  <p>Second</p>",
+      "</Stack>"
+    ]
   },
   "Cluster": {
     "when": "Small items of different widths, such as actions or tags, sit in a row that may wrap.",
     "notWhen": "The items must line up in equal columns; use Grid.",
-    "pairsWith": "Button and Link, often at the end of a CardFooter or a form."
+    "pairsWith": "Button and Link, often at the end of a CardFooter or a form.",
+    "also": "horizontal, row, toolbar, wrap, group of buttons",
+    "example": [
+      "<Cluster gap=\"sm\" justify=\"end\">",
+      "  <button type=\"button\">Cancel</button>",
+      "  <button type=\"submit\">Save</button>",
+      "</Cluster>"
+    ]
   },
   "Section": {
     "when": "A page is divided into bands, and a band may need its own background tone.",
     "notWhen": "Only one boxed item needs a surface; use Card. Do not put a toned band inside another.",
-    "pairsWith": "Heading and Grid or Split inside it; Banner above the first one."
+    "pairsWith": "Heading and Grid or Split inside it; Banner above the first one.",
+    "also": "band, background colour, landing page part",
+    "example": [
+      "<Section tone=\"subtle\" contentWidth=\"md\">",
+      "  <h2>Pricing</h2>",
+      "</Section>"
+    ]
   },
   "Split": {
     "when": "Two pieces of comparable importance sit side by side, such as text and a picture.",
     "notWhen": "One side is navigation or filters of a steady width; use Sidebar.",
-    "pairsWith": "Stack in each half, inside a Section."
+    "pairsWith": "Stack in each half, inside a Section.",
+    "also": "two columns, halves, side by side, image next to text",
+    "example": [
+      "<Split ratio=\"1:1\">",
+      "  <p>Words</p>",
+      "  <p>Picture</p>",
+      "</Split>"
+    ]
   },
   "Sidebar": {
     "when": "A narrow column of navigation or filters stays beside the main content.",
     "notWhen": "Both columns are content of equal standing; use Split.",
-    "pairsWith": "Stack of Link in the aside."
+    "pairsWith": "Stack of Link in the aside.",
+    "also": "side navigation, menu column, dashboard layout, filters",
+    "example": [
+      "<Sidebar sidebar={<nav aria-label=\"Main\">Links</nav>}>",
+      "  <p>Content</p>",
+      "</Sidebar>"
+    ]
   },
   "Button": {
     "when": "The user starts an action on this page; keep one primary per view and make the rest secondary.",
     "notWhen": "It takes the user somewhere; use Link, or render the link through the button when it must look like one.",
-    "pairsWith": "Cluster for a group of actions; AlertDialog before one that destroys something."
+    "pairsWith": "Cluster for a group of actions; AlertDialog before one that destroys something.",
+    "also": "submit, click, press, send, save, call to action",
+    "keyboard": "Enter or Space presses it.",
+    "example": [
+      "<Button variant=\"secondary\" size=\"sm\">",
+      "  Archive",
+      "</Button>"
+    ]
   },
   "Link": {
     "when": "The user goes to another page or place, in running text or in a list of links.",
     "notWhen": "Nothing is navigated to and something happens instead; use Button.",
-    "pairsWith": "Text around an inline link; a framework's own link through asChild."
+    "pairsWith": "Text around an inline link; a framework's own link through asChild.",
+    "also": "anchor, href, url, navigate, open a website",
+    "keyboard": "Enter follows it.",
+    "example": [
+      "<Link href=\"https://example.com\" external>",
+      "  Documentation",
+      "</Link>"
+    ]
   },
   "Label": {
     "when": "A control that cannot sit in a Field still needs a visible name tied to it.",
     "notWhen": "The control is in a Field, which writes the label; for a group, use the Fieldset legend.",
-    "pairsWith": "Checkbox or Input, through htmlFor."
+    "pairsWith": "Checkbox or Input, through htmlFor.",
+    "also": "name of a control, caption for an input",
+    "example": ["<Label htmlFor=\"q\" required>", "  Search", "</Label>"]
   },
   "Field": {
     "when": "One control needs a name, and maybe help or an error message.",
     "notWhen": "Several controls answer one question; use Fieldset.",
-    "pairsWith": "Input, Select, Checkbox or Slider inside it."
+    "pairsWith": "Input, Select, Checkbox or Slider inside it.",
+    "also": "form field, label, error message, help text, validation, required",
+    "example": [
+      "<Field label=\"Email\" description=\"We send the receipt here.\" required>",
+      "  <Input type=\"email\" name=\"email\" />",
+      "</Field>"
+    ]
   },
   "Fieldset": {
     "when": "Several controls answer one question and share its name, help and error.",
     "notWhen": "There is one control with its own name; use Field.",
-    "pairsWith": "RadioGroup, RadioCard, or one inline Field for each Checkbox."
+    "pairsWith": "RadioGroup, RadioCard, or one inline Field for each Checkbox.",
+    "also": "group of checkboxes, legend, several answers",
+    "example": [
+      "<Fieldset legend=\"Notify me by\">",
+      "  <Field label=\"Email\" layout=\"inline\">",
+      "    <Checkbox name=\"email\" />",
+      "  </Field>",
+      "  <Field label=\"Text message\" layout=\"inline\">",
+      "    <Checkbox name=\"sms\" />",
+      "  </Field>",
+      "</Fieldset>"
+    ]
   },
   "Input": {
     "when": "The user types a short, single-line value of their own.",
     "notWhen": "The answer is one of a known set; use RadioGroup or Select.",
-    "pairsWith": "Field around it, which names it and carries its error."
+    "pairsWith": "Field around it, which names it and carries its error.",
+    "also": "text box, textbox, type, enter, email, password, search, number",
+    "example": [
+      "<Field label=\"Name\">",
+      "  <Input name=\"name\" autoComplete=\"name\" />",
+      "</Field>"
+    ]
   },
   "Checkbox": {
     "when": "A yes or no that takes effect when the form is sent, or any number of choices from a list.",
     "notWhen": "Exactly one of the choices is allowed; use RadioGroup.",
-    "pairsWith": "An inline Field for one; a Fieldset for a list."
+    "pairsWith": "An inline Field for one; a Fieldset for a list.",
+    "also": "tick box, agree, accept terms, multiple selection, opt in",
+    "keyboard": "Space ticks and unticks it.",
+    "example": [
+      "<Field label=\"I accept the terms\" layout=\"inline\">",
+      "  <Checkbox name=\"terms\" />",
+      "</Field>"
+    ]
   },
   "RadioGroup": {
     "when": "Exactly one of a few options, all worth seeing at once.",
     "notWhen": "The list is long or space is tight; use Select. For options that need a picture, use RadioCard.",
-    "pairsWith": "Fieldset, which names the group and carries its error."
+    "pairsWith": "Fieldset, which names the group and carries its error.",
+    "also": "radio buttons, choose one, single choice",
+    "keyboard": "Tab enters the group; arrow keys move and select.",
+    "example": [
+      "<Fieldset legend=\"Delivery\">",
+      "  <RadioGroup name=\"delivery\" defaultValue=\"post\">",
+      "    <Field label=\"Post\" layout=\"inline\">",
+      "      <RadioGroupItem value=\"post\" />",
+      "    </Field>",
+      "    <Field label=\"Pick up\" layout=\"inline\">",
+      "      <RadioGroupItem value=\"pickup\" />",
+      "    </Field>",
+      "  </RadioGroup>",
+      "</Fieldset>"
+    ]
   },
   "Select": {
     "when": "One value from a list too long to show in full.",
     "notWhen": "There are only a few options; a RadioGroup shows them without a click.",
-    "pairsWith": "Field around it, with the label naming the trigger."
+    "pairsWith": "Field around it, with the label naming the trigger.",
+    "also": "dropdown, drop-down, combo, picker, choose from a list, country",
+    "keyboard": "Enter, Space or arrows open it; arrows and typing move; Enter picks; Escape closes.",
+    "example": [
+      "<Field label=\"Country\">",
+      "  <Select name=\"country\">",
+      "    <SelectTrigger>",
+      "      <SelectValue placeholder=\"Choose one\" />",
+      "    </SelectTrigger>",
+      "    <SelectContent>",
+      "      <SelectItem value=\"in\">India</SelectItem>",
+      "      <SelectItem value=\"nl\">Netherlands</SelectItem>",
+      "    </SelectContent>",
+      "  </Select>",
+      "</Field>"
+    ]
   },
   "ThemeScope": {
     "when": "One part of a page needs another theme or reading direction, with values set from JavaScript.",
     "notWhen": "The whole page has one theme; set the theme attribute on the root and load its stylesheet.",
-    "pairsWith": "Select and other overlays, which keep the scope when they open."
+    "pairsWith": "Select and other overlays, which keep the scope when they open.",
+    "also": "theming, brand colours, right to left, preview a theme",
+    "example": [
+      "<ThemeScope theme=\"preview\" vars={{ \"--ds-action-primary-bg\": \"var(--ds-surface-inverse)\" }}>",
+      "  <p>Themed part</p>",
+      "</ThemeScope>"
+    ]
   },
   "Card": {
     "when": "One item of a set needs its own surface, with its title, content and actions together.",
     "notWhen": "It would only add a border around a whole page band; use Section.",
-    "pairsWith": "Grid for a set of them; RadioCard instead when the card itself is the choice."
+    "pairsWith": "Grid for a set of them; RadioCard instead when the card itself is the choice.",
+    "also": "panel, box, tile, product, summary",
+    "example": [
+      "<Card>",
+      "  <CardHeader>",
+      "    <CardTitle>Pro plan</CardTitle>",
+      "    <CardDescription>For small teams.</CardDescription>",
+      "  </CardHeader>",
+      "  <CardContent>Twelve seats.</CardContent>",
+      "  <CardFooter>",
+      "    <Button>Choose</Button>",
+      "  </CardFooter>",
+      "</Card>"
+    ]
   },
   "Tabs": {
     "when": "A few views of the same subject share one place and are read one at a time.",
     "notWhen": "The views are separate pages with addresses (use Link), or must be compared side by side.",
-    "pairsWith": "Card or Stack inside each panel."
+    "pairsWith": "Card or Stack inside each panel.",
+    "also": "switch between views, sections of settings",
+    "keyboard": "Tab enters the list; arrow keys move and switch.",
+    "example": [
+      "<Tabs defaultValue=\"profile\">",
+      "  <TabsList aria-label=\"Settings\">",
+      "    <TabsTrigger value=\"profile\">Profile</TabsTrigger>",
+      "    <TabsTrigger value=\"billing\">Billing</TabsTrigger>",
+      "  </TabsList>",
+      "  <TabsContent value=\"profile\">Your name.</TabsContent>",
+      "  <TabsContent value=\"billing\">Your card.</TabsContent>",
+      "</Tabs>"
+    ]
   },
   "Slider": {
     "when": "A rough value in a range, where the effect of moving matters more than the exact number.",
     "notWhen": "The user knows the exact number; let them type it in an Input.",
-    "pairsWith": "Field around it, for its name and help."
+    "pairsWith": "Field around it, for its name and help.",
+    "also": "range, volume, price range, drag, minimum and maximum",
+    "keyboard": "Arrow keys step; Page Up and Down step further; Home and End jump to the ends.",
+    "example": [
+      "<Field label=\"Volume\">",
+      "  <Slider defaultValue={[40]} max={100} step={5} />",
+      "</Field>"
+    ]
   },
   "RadioCard": {
     "when": "One choice among a few that need a picture or a description to tell apart.",
     "notWhen": "A short label says enough; use RadioGroup items.",
-    "pairsWith": "RadioGroup inside a Fieldset, often laid out with Grid."
+    "pairsWith": "RadioGroup inside a Fieldset, often laid out with Grid.",
+    "also": "pricing plan picker, choose one with pictures, selectable card",
+    "keyboard": "As RadioGroup: arrow keys move and select.",
+    "example": [
+      "<Fieldset legend=\"Plan\">",
+      "  <RadioGroup name=\"plan\">",
+      "    <RadioCard value=\"free\" label=\"Free\" description=\"One seat.\" />",
+      "    <RadioCard value=\"pro\" label=\"Pro\" description=\"Twelve seats.\" />",
+      "  </RadioGroup>",
+      "</Fieldset>"
+    ]
   },
   "ToggleGroup": {
     "when": "A view or formatting setting switches at once, from a handful of short options.",
     "notWhen": "It is a form answer that must be given; use RadioGroup, which cannot be switched off by a second press.",
-    "pairsWith": "The content it changes, placed directly below or beside it."
+    "pairsWith": "The content it changes, placed directly below or beside it.",
+    "also": "segmented control, bold italic, list or grid view, alignment",
+    "keyboard": "Arrow keys move; Space or Enter switches.",
+    "example": [
+      "<ToggleGroup type=\"single\" defaultValue=\"list\" aria-label=\"View\">",
+      "  <ToggleGroupItem value=\"list\">List</ToggleGroupItem>",
+      "  <ToggleGroupItem value=\"grid\">Grid</ToggleGroupItem>",
+      "</ToggleGroup>"
+    ]
   },
   "AlertDialog": {
     "when": "An action destroys or changes something and the user must decide before it runs.",
     "notWhen": "The action can be undone, or there is only information to show; say it in the page.",
-    "pairsWith": "Button as its trigger."
+    "pairsWith": "Button as its trigger.",
+    "also": "confirm, are you sure, delete, modal, popup, warning",
+    "keyboard": "Focus moves to Cancel and stays inside; Escape cancels.",
+    "example": [
+      "<AlertDialog>",
+      "  <AlertDialogTrigger asChild>",
+      "    <Button variant=\"secondary\">Delete</Button>",
+      "  </AlertDialogTrigger>",
+      "  <AlertDialogContent>",
+      "    <AlertDialogHeader>",
+      "      <AlertDialogTitle>Delete the project?</AlertDialogTitle>",
+      "      <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>",
+      "    </AlertDialogHeader>",
+      "    <AlertDialogFooter>",
+      "      <AlertDialogCancel>Cancel</AlertDialogCancel>",
+      "      <AlertDialogAction>Delete</AlertDialogAction>",
+      "    </AlertDialogFooter>",
+      "  </AlertDialogContent>",
+      "</AlertDialog>"
+    ]
   },
   "Banner": {
     "when": "The top of a landing page needs one large statement, over a colour, picture or video.",
     "notWhen": "It is a further band down the page or a notice about something that happened; use Section for a band.",
-    "pairsWith": "Heading, Text and a Cluster of Button inside it."
+    "pairsWith": "Heading, Text and a Cluster of Button inside it.",
+    "also": "hero, header image, splash, headline area",
+    "example": [
+      "<Banner tone=\"brand\">",
+      "  <h1>Ship faster</h1>",
+      "</Banner>"
+    ]
+  },
+  "Badge": {
+    "when": "Something has a state or a category that reads in a word or two.",
+    "notWhen": "The user can press or remove it; use a Button.",
+    "pairsWith": "Text beside it, naming the thing.",
+    "also": "status, tag, pill, chip, count, paid, draft, new",
+    "example": ["<Badge variant=\"success\">Paid</Badge>"]
   }
 }

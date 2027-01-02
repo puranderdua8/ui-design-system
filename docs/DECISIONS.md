@@ -209,6 +209,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-201 React wrappers: generated host per element, hand-written markup; `foundations.css` holds the element styles
 - D-202 ui 1.2.0 ships `Badge` only; `Tooltip` waits for Lit's server renderer to take a patched `parse5`
 - D-203 React guidance lives in a side file in `elements` and under `ds.react` in the manifest
+- D-204 The command line: plain Node in `elements`; the manifest carries examples and search words
 
 ### D-001
 
@@ -1391,3 +1392,9 @@ The maintainer's choice on 2026-12-24, amending D-201: `ui` 1.2.0 ships `Badge` 
 Guidance for the React components (S82) is in `packages/elements/guidance/react.json` and the build writes it to `ds.react` in `custom-elements.json`, outside `modules`, so the wrapper and type generators do not see it. One entry per component module that `ui` exports from, named after its file (26; `Label` counts, parts such as `CardTitle` and `DirectionProvider` do not). `manifest.test.mjs` takes both component lists from the sources and fails on a missing, empty or left-over entry. An entry describes the `ui` of the same commit, which may not be the `ui` an app has installed.
 
 **Why:** the command line (S83) reads the manifest in the elements package, and `ui` releases on its own tag.
+
+### D-204
+
+The command line (S83). (1) It is plain `.mjs` in `packages/elements/cli/`, not built, so it needs no Node types in the browser package; it needs Node 22. (2) Each component's example, search words and keyboard notes are in the manifest: JSDoc tags for elements, `react.json` for React. The React examples are type-checked in `packages/ui/src/examples.test.ts`. (3) `ds.react` now also holds wrappers that `ui` exports (`Badge`), amending D-203; an entry there is what "`ui` ships it" means. (4) A React answer has one example and points to the package types; it has no prop table. (5) `init` leaves a `CLAUDE.md` that imports `@AGENTS.md` alone.
+
+**Why:** the command must answer from the installed files alone; a hand-written prop table would drift before the M31 port replaces it with the elements' own attributes.

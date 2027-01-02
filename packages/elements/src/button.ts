@@ -17,6 +17,12 @@ export type DsButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
  * @dsWhen The user starts an action: save, send, delete, open.
  * @dsNotWhen The click only goes to another page; write a plain link.
  * @dsPairsWith ds-tooltip for a short hint; a form, through the inner button's type.
+ * @dsAlso submit, click, press, send, save, call to action, loading, spinner
+ * @dsKeyboard Enter or Space presses the inner button; while loading, neither does.
+ * @dsExample
+ * <ds-button variant="secondary" size="sm">
+ *   <button type="button">Archive</button>
+ * </ds-button>
  */
 export class DsButton extends DsEnhancer {
   static override observedAttributes = ["variant", "size", "loading"];

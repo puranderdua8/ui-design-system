@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `@puranderdua/elements`: a command line, `npx @puranderdua/elements`, with `find`, `show`, `tokens`, `template` (lists none yet) and `init`. It needs Node 22 or later. The manifest gains an example, search words and keyboard notes for each component, and `ds.react.Badge`; an attribute's type lists its values instead of naming a type.
 - `@puranderdua/elements`: `custom-elements.json` gains `ds.react`, three lines of guidance (`when`, `notWhen`, `pairsWith`) for each React component of `ui`.
 
 ## ui 1.2.0, tokens 0.1.0, elements 0.1.0 — not yet released

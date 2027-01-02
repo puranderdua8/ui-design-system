@@ -15,6 +15,9 @@ export type DsBadgeVariant =
  * @dsWhen Something has a state or a category that reads in a word or two.
  * @dsNotWhen The user can press or remove it; use a button.
  * @dsPairsWith ds-text beside it, naming the thing.
+ * @dsAlso status, tag, pill, chip, count, paid, draft, new
+ * @dsExample
+ * <ds-badge variant="success">Paid</ds-badge>
  */
 export class DsBadge extends DsStyle {
   static override observedAttributes = ["variant"];

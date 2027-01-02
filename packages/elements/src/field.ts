@@ -19,6 +19,15 @@ let count = 0;
  * @dsWhen The user types or picks one value in a form.
  * @dsNotWhen Several controls answer one question; use a `<fieldset>`.
  * @dsPairsWith ds-input, a plain select or textarea, ds-button to submit.
+ * @dsAlso form field, label, error message, help text, validation, required
+ * @dsKeyboard The control's own; a click on the label focuses the control.
+ * @dsExample
+ * <ds-field>
+ *   <label for="email">Email</label>
+ *   <ds-input><input id="email" name="email" type="email" required
+ *     aria-describedby="email-help" /></ds-input>
+ *   <p slot="description" id="email-help">We send the receipt here.</p>
+ * </ds-field>
  */
 export class DsField extends DsEnhancer {
   protected override observed: MutationObserverInit = {

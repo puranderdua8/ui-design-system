@@ -34,10 +34,18 @@ const defined = readdirSync(new URL("../src", import.meta.url))
 
 // One component per module that `ui` exports values from, named after the
 // file: `alert-dialog` is AlertDialog, and its parts need no lines of their own.
+// A wrapper around an element is named by what `ui` exports it as.
 const index = source("../../ui/src/index.ts");
 const components = [
-  ...index.matchAll(/^export \{[^}]*\} from "\.\/components\/([\w-]+)";/gm),
-].map((match) => match[1].replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase()));
+  ...[
+    ...index.matchAll(/^export \{[^}]*\} from "\.\/components\/([\w-]+)";/gm),
+  ].map((match) =>
+    match[1].replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase()),
+  ),
+  ...[
+    ...index.matchAll(/^export \{ \w+ as (\w+) \} from "\.\/wrappers\//gm),
+  ].map((match) => match[1]),
+];
 
 test("every element has its kind and three lines of guidance", () => {
   assert.deepEqual(Object.keys(elements).sort(), defined.sort());

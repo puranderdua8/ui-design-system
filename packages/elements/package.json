@@ -34,13 +34,20 @@
     "./package.json": "./package.json"
   },
   "customElements": "dist/custom-elements.json",
+  "bin": {
+    "elements": "./cli/main.mjs"
+  },
   "files": [
+    "cli",
     "dist"
   ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "node ../../scripts/build-elements.mjs && cem analyze --config custom-elements-manifest.config.mjs && node ../../scripts/build-element-types.mjs",
-    "test:browsers": "node --test test/manifest.test.mjs && playwright test"
+    "test:browsers": "node --test test/manifest.test.mjs test/cli.test.mjs &&playwright test"
   },
   "dependencies": {
     "@puranderdua/tokens": "workspace:*",

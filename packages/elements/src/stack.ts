@@ -16,6 +16,12 @@ export type DsStackAlign = "start" | "center" | "end" | "stretch";
  * @dsWhen Content reads top to bottom with one spacing step between the parts.
  * @dsNotWhen The parts are list items; write a real list.
  * @dsPairsWith ds-text for the text inside it.
+ * @dsAlso vertical, column, spacing, one below another
+ * @dsExample
+ * <ds-stack gap="sm">
+ *   <ds-text variant="h2"><h2>Orders</h2></ds-text>
+ *   <ds-text><p>The latest order of each customer.</p></ds-text>
+ * </ds-stack>
  */
 export class DsStack extends DsStyle {
   static override observedAttributes = ["gap", "align"];

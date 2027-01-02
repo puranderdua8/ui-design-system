@@ -78,6 +78,37 @@ for (const app of apps) {
     }
   }
   if (manifest.scripts.build) run(app, "npm", "run", "build");
+  checkCommand(app, uses("react"));
+}
+
+// The command line from the packed tarball (S83): the form the docs tell
+// people to type, answering for the app's own framework.
+function checkCommand(app, react) {
+  const expected = [
+    [
+      ["show", "badge"],
+      react
+        ? 'import { Badge } from "@puranderdua/ui"'
+        : 'import "@puranderdua/elements/styles.css"',
+    ],
+    [["find", "pick one from a long list"], "Select"],
+    [["tokens", "surface"], "--ds-surface-canvas"],
+    [["template"], "No templates yet"],
+  ];
+  for (const [args, text] of expected) {
+    const command = ["--no-install", "@puranderdua/elements", ...args];
+    const { status, stdout, stderr } = spawnSync("npx", command, {
+      cwd: app,
+      encoding: "utf8",
+    });
+    if (status !== 0 || !stdout.includes(text)) {
+      console.error(
+        `FAIL: ${app}: npx ${command.join(" ")}\n${stdout}${stderr}`,
+      );
+      process.exit(1);
+    }
+  }
+  console.log(`command line: ${expected.length} answers from ${app}`);
 }
 
 run(consumers, "npx", "playwright", "test", ...process.argv.slice(2));

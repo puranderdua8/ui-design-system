@@ -1,14 +1,14 @@
 # Handoff
 
-Updated: S82, commit 975b1b4
+Updated: S83, commit 7f8a16e
 
 ## Now
 
-S82 is done, in an open PR (`s82-guidance`): guidance for the 26 `ui` components is in the manifest under `ds.react`, and a component without it fails the check (D-203).
+S83 is done, in an open PR (`s83-command-line`): `npx @puranderdua/elements` has `find`, `show`, `tokens`, `template` and `init` (`packages/elements/cli/`, D-204).
 
 ## Next
 
-S83: command line. Read: spec 5.2, `packages/elements/custom-elements-manifest.config.mjs`, `packages/elements/guidance/react.json`.
+S84: the checker. Read: spec 5.3, `packages/elements/cli/main.mjs` and `facts.mjs`, `packages/elements/test/cli.test.mjs`.
 
 ## Do not repeat
 
@@ -24,15 +24,16 @@ S83: command line. Read: spec 5.2, `packages/elements/custom-elements-manifest.c
 - A new look needs a line in the start step's `choices` in `content/builder.ts`, or the build fails.
 - Through the polyfill, elements are defined after `load`: wait for `:defined` in a test.
 - A wrapper must return one element, not a fragment: `cloneElement` and `asChild` reach into it.
+- `pnpm check` leaves `apps/docs/.storybook/storybook.lock`: do not commit it.
 
 ## Open
 
-- Maintainer: read the lines in `react.json`, then merge the S82 PR.
-- The PR also edits the S83 and S86 prompts (M26 kickoff check).
+- Maintainer: merge the S83 PR.
+- `show` does not look at the installed `ui` version, so an app before 1.2.0 is still shown `Badge`.
 - `ui` does not ship `Tooltip` until `@lit-labs/ssr` takes `parse5` 8.1.1 or later (D-202).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.
 
 ## Proof
 
-- 2027-01-02: `pnpm check` passed. A planted element and `ui` export without guidance failed it.
+- 2027-01-02: `pnpm check` passed; `check:consumers` 95 of 95, with four command answers per app.
