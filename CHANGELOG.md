@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `@puranderdua/elements`: `custom-elements.json` gains `ds.react`, three lines of guidance (`when`, `notWhen`, `pairsWith`) for each React component of `ui`.
+
 ## ui 1.2.0, tokens 0.1.0, elements 0.1.0 — not yet released
 
 Three packages (D-170). The first release of the web components. It only adds to the public API of `ui`.

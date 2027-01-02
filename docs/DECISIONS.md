@@ -208,6 +208,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-200 Form elements: `ds-field` uses the control's own id; messages are slots; the required mark is CSS
 - D-201 React wrappers: generated host per element, hand-written markup; `foundations.css` holds the element styles
 - D-202 ui 1.2.0 ships `Badge` only; `Tooltip` waits for Lit's server renderer to take a patched `parse5`
+- D-203 React guidance lives in a side file in `elements` and under `ds.react` in the manifest
 
 ### D-001
 
@@ -1384,3 +1385,9 @@ React wrappers (S81). (1) `scripts/wrappers/model.mjs` reads the manifest and kn
 The maintainer's choice on 2026-12-24, amending D-201: `ui` 1.2.0 ships `Badge` only. `Tooltip`, its generated host and `wrappers/create.ts` stay in the source, with their unit tests, but are not built into `dist`; `@lit/react`, `@lit-labs/ssr-react` and `@lit-labs/ssr-client` are dev dependencies. The Next consumer app keeps its stand-in Tooltip (D-198). `elements` still ships `ds-tooltip`. Ship the wrapper when `@lit-labs/ssr` accepts `parse5` 8.1.1 or later.
 
 **Why:** `@lit-labs/ssr` 4.1.0, the latest, requires `parse5` 7, which has a high-severity advisory (GHSA-wp8c-jm64-5g84). Ignoring it would have left every app that installs `ui` with the audit warning, and a pnpm override would only have changed this repo.
+
+### D-203
+
+Guidance for the React components (S82) is in `packages/elements/guidance/react.json` and the build writes it to `ds.react` in `custom-elements.json`, outside `modules`, so the wrapper and type generators do not see it. One entry per component module that `ui` exports from, named after its file (26; `Label` counts, parts such as `CardTitle` and `DirectionProvider` do not). `manifest.test.mjs` takes both component lists from the sources and fails on a missing, empty or left-over entry. An entry describes the `ui` of the same commit, which may not be the `ui` an app has installed.
+
+**Why:** the command line (S83) reads the manifest in the elements package, and `ui` releases on its own tag.

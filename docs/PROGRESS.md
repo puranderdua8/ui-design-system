@@ -5,8 +5,8 @@
 ## Current state
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
-- **Current milestone:** **M25 Element platform** (S75 to S81). M23 and M24 are done.
-- **Next session:** S82, after the maintainer's M25 review and release. See `docs/HANDOFF.md`.
+- **Current milestone:** **M26 AI layer** (S82 to S87). M23 to M25 are done.
+- **Next session:** S83. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have since run (reported by the maintainer on 2026-12-24); T1 found no problems, so S62 is closed. S64 started before these, against D-174, at the maintainer's request.
 
@@ -139,7 +139,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S79 Style-only kind                                                          | M25       | ☑      |
 | S80 Enhancer kind                                                            | M25       | ☑      |
 | S81 React wrappers, first elements release                                   | M25       | ☑      |
-| S82 Guidance for every component                                             | M26       | ☐      |
+| S82 Guidance for every component                                             | M26       | ☑      |
 | S83 Command line                                                             | M26       | ☐      |
 | S84 The checker                                                              | M26       | ☐      |
 | S85 Builder skills                                                           | M26       | ☐      |
@@ -1339,7 +1339,17 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - M25 review fixes (to 13:24 IST), tests first: element styles moved into Tailwind's `components` layer in `foundations.css` (M25-02), `""` reads as on for `loading` and `open` (M25-03), `hidden` works on `ds-button` and `ds-tooltip` (M25-04). Verified: every step of `pnpm check` (elements browsers 96 of 96 under `caffeinate`), `check:consumers`, `check:rsc`, `clean-install.sh`, audit. Not verified: site e2e, a screen reader. Open: M25-05 to M25-09.
 - 2027-01-02, the minor M25 findings, tests first: a field keeps an author's `aria-invalid` (M25-05), a clicked tooltip closes when the pointer leaves (M25-06), an open tooltip follows a scroll (M25-07; a plain reposition, collision handling is still S92), textarea block padding (M25-08), README note on server-rendering `ds-tooltip` (M25-09). Verified: `pnpm check`, `check:consumers` 95 of 95, `check:rsc`, `clean-install.sh`, audit.
 
+### S82: Guidance for every component — 2027-01-02, 13:53 to 14:12 IST
+
+- Kickoff check (D-175 to D-202): three edits to M26 prompts in `PLAN.md` (S83 twice, S86).
+- Done: `packages/elements/guidance/react.json` (26 components), written to `ds.react` in the manifest; `manifest.test.mjs` takes both component lists from the sources (D-203). The 7 elements already had their lines (S77).
+- Verified: a planted element and a planted `ui` export without guidance failed `test:browsers`; `pnpm check` passed (layout 354, 3 skipped; elements 108).
+- Not verified: CI on GitHub at the time of writing; the maintainer has not read the lines.
+- Next: S83.
+
 ## Parking lot (out of scope, later)
+
+- S82: `CHANGELOG.md` still says "not yet released" for ui 1.2.0, tokens 0.1.0 and elements 0.1.0, which have tags.
 
 - S81: a Server Component hands `Tooltip` the rendered output of its child, so the wrapped `Button` would take `aria-describedby` on `ds-button`, not the inner button. Solve in the M31 port.
 - S81: Storybook 11.1 (#142) writes an untracked `apps/docs/.storybook/storybook.lock` on a local run and asks for it to be committed.
