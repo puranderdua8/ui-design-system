@@ -54,6 +54,10 @@
     line-height: var(--ds-control-md-line-height);
   }
 
+  ds-field > textarea {
+    padding-block: calc(var(--ds-space-2) * var(--ds-density-scale, 1));
+  }
+
   ds-field > :is(select, textarea):hover {
     border-color: var(--ds-input-border-hover);
   }

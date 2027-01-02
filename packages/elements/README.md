@@ -64,6 +64,8 @@ With Tailwind, declare the layer order before any stylesheet, so your utility cl
 </ds-tooltip>
 ```
 
+On a server, `ds-tooltip` is not supported yet. The other elements are plain tags around your own markup; a server can write them as they are. `ds-tooltip` has a shadow root, which React would have to render through Lit's server packages, and those depend on a `parse5` with a security advisory ([GHSA-wp8c-jm64-5g84](https://github.com/advisories/GHSA-wp8c-jm64-5g84)).
+
 `custom-elements.json` lists every attribute, property, event, slot and part.
 
 The package ships each element twice:

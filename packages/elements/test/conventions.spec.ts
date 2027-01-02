@@ -191,6 +191,33 @@ test("tooltip: the pointer can move onto it, and it sits by its control", async 
   await expect(panel).toBeHidden();
 });
 
+test("tooltip: closes when the pointer leaves a clicked control", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const trigger = page.locator("#plain button");
+  const panel = page.locator("#plain .panel");
+  await trigger.hover();
+  await expect(panel).toBeVisible();
+  await trigger.click();
+  await page.mouse.move(0, 0);
+  await expect(panel).toBeHidden();
+});
+
+test("tooltip: an open one follows its control on scroll", async ({ page }) => {
+  await page.goto("/default.html");
+  await page.evaluate(() => (document.body.style.paddingBottom = "2000px"));
+  await page.locator("#plain").evaluate((el) => el.setAttribute("open", ""));
+  const trigger = page.locator("#plain button");
+  const panel = page.locator("#plain .panel");
+  await expect(panel).toBeVisible();
+  const gap = async () =>
+    (await panel.boundingBox())!.y - (await trigger.boundingBox())!.y;
+  const before = await gap();
+  await page.evaluate(() => scrollTo(0, 20));
+  await expect.poll(gap).toBeCloseTo(before, 0);
+});
+
 test("tooltip: the control is described; an authored id is kept", async ({
   page,
 }) => {

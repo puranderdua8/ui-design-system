@@ -63,10 +63,12 @@ export class DsField extends DsEnhancer {
       else control.removeAttribute("aria-describedby");
     }
 
+    // Only what the field added is the field's to remove.
     if (invalid) {
-      this.#invalid.add(control);
-      if (control.getAttribute("aria-invalid") !== "true")
+      if (control.getAttribute("aria-invalid") !== "true") {
+        this.#invalid.add(control);
         control.setAttribute("aria-invalid", "true");
+      }
     } else if (this.#invalid.delete(control)) {
       control.removeAttribute("aria-invalid");
     }

@@ -8,7 +8,7 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` is 
 
 ## Next
 
-1. M25 review is in its own PR (`s81-m25-review`): M25-01 to M25-04 are fixed in S81; M25-05 to M25-09 (minor) are open.
+1. M25 review is in its own PR (`s81-m25-review`): all nine findings are fixed in S81.
 2. Maintainer: merge, `gh workflow run e2e.yml --ref main`, then add trusted publishers and the `tokens-v*`, `elements-v*` tag rules, and release tokens, elements, ui (runbook, "Releasing").
 3. S82, which starts with the M26 kickoff check.
 
@@ -36,4 +36,4 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` is 
 
 ## Proof
 
-- 2026-12-24: audit, `pnpm check`, `check:consumers` 92 of 92, `check:rsc` and `clean-install.sh` passed. Site e2e not run.
+- 2027-01-02: audit, `pnpm check`, `check:consumers` 95 of 95, `check:rsc` and `clean-install.sh` passed. Site e2e not run.

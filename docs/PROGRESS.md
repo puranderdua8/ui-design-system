@@ -1337,6 +1337,7 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Next: the maintainer's M25 review, then S82.
 - Later the same day: the maintainer held `Tooltip` back (D-202). Then the audit, `pnpm check`, `check:consumers` 92 of 92, `check:rsc` and `clean-install.sh` passed.
 - M25 review fixes (to 13:24 IST), tests first: element styles moved into Tailwind's `components` layer in `foundations.css` (M25-02), `""` reads as on for `loading` and `open` (M25-03), `hidden` works on `ds-button` and `ds-tooltip` (M25-04). Verified: every step of `pnpm check` (elements browsers 96 of 96 under `caffeinate`), `check:consumers`, `check:rsc`, `clean-install.sh`, audit. Not verified: site e2e, a screen reader. Open: M25-05 to M25-09.
+- 2027-01-02, the minor M25 findings, tests first: a field keeps an author's `aria-invalid` (M25-05), a clicked tooltip closes when the pointer leaves (M25-06), an open tooltip follows a scroll (M25-07; a plain reposition, collision handling is still S92), textarea block padding (M25-08), README note on server-rendering `ds-tooltip` (M25-09). Verified: `pnpm check`, `check:consumers` 95 of 95, `check:rsc`, `clean-install.sh`, audit.
 
 ## Parking lot (out of scope, later)
 
