@@ -1,0 +1,132 @@
+{
+  "Text": {
+    "when": "Running text, a lead paragraph, a caption or a label-sized line needs the theme's type roles.",
+    "notWhen": "It is a section title; use Heading, so the page keeps its outline.",
+    "pairsWith": "Heading above it, inside a Stack."
+  },
+  "Heading": {
+    "when": "A title starts a page or a part of it; pick the tag from the outline, then the look.",
+    "notWhen": "The words are only meant to look large; use Text, which adds nothing to the outline.",
+    "pairsWith": "Text below it; CardTitle already is one inside a Card."
+  },
+  "Container": {
+    "when": "Page content needs one readable width and side space on every screen.",
+    "notWhen": "A Section already adds one through its content width; a second one doubles the side space.",
+    "pairsWith": "Section around it; Stack, Grid or Split inside it."
+  },
+  "Grid": {
+    "when": "Several items of equal weight repeat in columns, such as cards or figures.",
+    "notWhen": "There are two unequal columns (use Split) or rows of records to compare (that is a table).",
+    "pairsWith": "Card items, inside a Container."
+  },
+  "Stack": {
+    "when": "Content reads top to bottom with one spacing step between the parts.",
+    "notWhen": "The parts sit side by side and wrap; use Cluster.",
+    "pairsWith": "Heading, Text and Field inside it."
+  },
+  "Cluster": {
+    "when": "Small items of different widths, such as actions or tags, sit in a row that may wrap.",
+    "notWhen": "The items must line up in equal columns; use Grid.",
+    "pairsWith": "Button and Link, often at the end of a CardFooter or a form."
+  },
+  "Section": {
+    "when": "A page is divided into bands, and a band may need its own background tone.",
+    "notWhen": "Only one boxed item needs a surface; use Card. Do not put a toned band inside another.",
+    "pairsWith": "Heading and Grid or Split inside it; Banner above the first one."
+  },
+  "Split": {
+    "when": "Two pieces of comparable importance sit side by side, such as text and a picture.",
+    "notWhen": "One side is navigation or filters of a steady width; use Sidebar.",
+    "pairsWith": "Stack in each half, inside a Section."
+  },
+  "Sidebar": {
+    "when": "A narrow column of navigation or filters stays beside the main content.",
+    "notWhen": "Both columns are content of equal standing; use Split.",
+    "pairsWith": "Stack of Link in the aside."
+  },
+  "Button": {
+    "when": "The user starts an action on this page; keep one primary per view and make the rest secondary.",
+    "notWhen": "It takes the user somewhere; use Link, or render the link through the button when it must look like one.",
+    "pairsWith": "Cluster for a group of actions; AlertDialog before one that destroys something."
+  },
+  "Link": {
+    "when": "The user goes to another page or place, in running text or in a list of links.",
+    "notWhen": "Nothing is navigated to and something happens instead; use Button.",
+    "pairsWith": "Text around an inline link; a framework's own link through asChild."
+  },
+  "Label": {
+    "when": "A control that cannot sit in a Field still needs a visible name tied to it.",
+    "notWhen": "The control is in a Field, which writes the label; for a group, use the Fieldset legend.",
+    "pairsWith": "Checkbox or Input, through htmlFor."
+  },
+  "Field": {
+    "when": "One control needs a name, and maybe help or an error message.",
+    "notWhen": "Several controls answer one question; use Fieldset.",
+    "pairsWith": "Input, Select, Checkbox or Slider inside it."
+  },
+  "Fieldset": {
+    "when": "Several controls answer one question and share its name, help and error.",
+    "notWhen": "There is one control with its own name; use Field.",
+    "pairsWith": "RadioGroup, RadioCard, or one inline Field for each Checkbox."
+  },
+  "Input": {
+    "when": "The user types a short, single-line value of their own.",
+    "notWhen": "The answer is one of a known set; use RadioGroup or Select.",
+    "pairsWith": "Field around it, which names it and carries its error."
+  },
+  "Checkbox": {
+    "when": "A yes or no that takes effect when the form is sent, or any number of choices from a list.",
+    "notWhen": "Exactly one of the choices is allowed; use RadioGroup.",
+    "pairsWith": "An inline Field for one; a Fieldset for a list."
+  },
+  "RadioGroup": {
+    "when": "Exactly one of a few options, all worth seeing at once.",
+    "notWhen": "The list is long or space is tight; use Select. For options that need a picture, use RadioCard.",
+    "pairsWith": "Fieldset, which names the group and carries its error."
+  },
+  "Select": {
+    "when": "One value from a list too long to show in full.",
+    "notWhen": "There are only a few options; a RadioGroup shows them without a click.",
+    "pairsWith": "Field around it, with the label naming the trigger."
+  },
+  "ThemeScope": {
+    "when": "One part of a page needs another theme or reading direction, with values set from JavaScript.",
+    "notWhen": "The whole page has one theme; set the theme attribute on the root and load its stylesheet.",
+    "pairsWith": "Select and other overlays, which keep the scope when they open."
+  },
+  "Card": {
+    "when": "One item of a set needs its own surface, with its title, content and actions together.",
+    "notWhen": "It would only add a border around a whole page band; use Section.",
+    "pairsWith": "Grid for a set of them; RadioCard instead when the card itself is the choice."
+  },
+  "Tabs": {
+    "when": "A few views of the same subject share one place and are read one at a time.",
+    "notWhen": "The views are separate pages with addresses (use Link), or must be compared side by side.",
+    "pairsWith": "Card or Stack inside each panel."
+  },
+  "Slider": {
+    "when": "A rough value in a range, where the effect of moving matters more than the exact number.",
+    "notWhen": "The user knows the exact number; let them type it in an Input.",
+    "pairsWith": "Field around it, for its name and help."
+  },
+  "RadioCard": {
+    "when": "One choice among a few that need a picture or a description to tell apart.",
+    "notWhen": "A short label says enough; use RadioGroup items.",
+    "pairsWith": "RadioGroup inside a Fieldset, often laid out with Grid."
+  },
+  "ToggleGroup": {
+    "when": "A view or formatting setting switches at once, from a handful of short options.",
+    "notWhen": "It is a form answer that must be given; use RadioGroup, which cannot be switched off by a second press.",
+    "pairsWith": "The content it changes, placed directly below or beside it."
+  },
+  "AlertDialog": {
+    "when": "An action destroys or changes something and the user must decide before it runs.",
+    "notWhen": "The action can be undone, or there is only information to show; say it in the page.",
+    "pairsWith": "Button as its trigger."
+  },
+  "Banner": {
+    "when": "The top of a landing page needs one large statement, over a colour, picture or video.",
+    "notWhen": "It is a further band down the page or a notice about something that happened; use Section for a band.",
+    "pairsWith": "Heading, Text and a Cluster of Button inside it."
+  }
+}

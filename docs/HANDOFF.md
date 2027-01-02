@@ -1,16 +1,14 @@
 # Handoff
 
-Updated: S81, commit 8b70583
+Updated: S82, commit 975b1b4
 
 ## Now
 
-S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` is shipped, D-201, D-202) and release prep for tokens 0.1.0, elements 0.1.0, ui 1.2.0. Nothing is published.
+S82 is committed on `s82-guidance`, not pushed: guidance for the 26 `ui` components is in the manifest under `ds.react`, and a component without it fails the check (D-203).
 
 ## Next
 
-1. M25 review is in its own PR (`s81-m25-review`): all nine findings are fixed in S81.
-2. Maintainer: merge, `gh workflow run e2e.yml --ref main`, then add trusted publishers and the `tokens-v*`, `elements-v*` tag rules, and release tokens, elements, ui (runbook, "Releasing").
-3. S82, which starts with the M26 kickoff check.
+S83: command line. Read: spec 5.2, `packages/elements/custom-elements-manifest.config.mjs`, `packages/elements/guidance/react.json`.
 
 ## Do not repeat
 
@@ -29,11 +27,12 @@ S81 is done, in an open PR: React wrappers generated into `ui` (only `Badge` is 
 
 ## Open
 
+- Push `s82-guidance` and open its PR (`/close-session`); read the lines in `react.json`.
+- The PR also edits the S83 and S86 prompts (M26 kickoff check).
 - `ui` does not ship `Tooltip` until `@lit-labs/ssr` takes `parse5` 8.1.1 or later (D-202).
-- Theme files on `main` hold the same content as ui 1.1.0 in another order (since S74c).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
 - S63 looked undeployed on 2026-12-18. Deploy, then run the site e2e against it.
 
 ## Proof
 
-- 2027-01-02: audit, `pnpm check`, `check:consumers` 95 of 95, `check:rsc` and `clean-install.sh` passed. Site e2e not run.
+- 2027-01-02: `pnpm check` passed. A planted element and `ui` export without guidance failed it.

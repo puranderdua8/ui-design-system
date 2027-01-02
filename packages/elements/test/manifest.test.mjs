@@ -1,7 +1,7 @@
 // The built package: what the manifest says, and that a server can import it.
 // Run after `pnpm build`.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 const read = (path) =>
@@ -17,21 +17,47 @@ const names = (list = []) => list.map((item) => item.name ?? "");
 const properties = (element) =>
   names(element.members.filter((m) => m.kind === "field" && !m.static));
 
+const LINES = ["when", "notWhen", "pairsWith"];
+const lacking = (name, guidance) =>
+  LINES.filter((key) => !/^[^\n]*\S[^\n]*$/.test(guidance?.[key] ?? "")).map(
+    (key) => `${name} lacks ${key}`,
+  );
+
+// The lists come from the sources, so a new component cannot be left out.
+const source = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
+const defined = readdirSync(new URL("../src", import.meta.url))
+  .filter((file) => file.endsWith(".ts"))
+  .flatMap((file) => [
+    ...source(`../src/${file}`).matchAll(/^define\("(ds-[\w-]+)"/gm),
+  ])
+  .map((match) => match[1]);
+
+// One component per module that `ui` exports values from, named after the
+// file: `alert-dialog` is AlertDialog, and its parts need no lines of their own.
+const index = source("../../ui/src/index.ts");
+const components = [
+  ...index.matchAll(/^export \{[^}]*\} from "\.\/components\/([\w-]+)";/gm),
+].map((match) => match[1].replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase()));
+
 test("every element has its kind and three lines of guidance", () => {
-  assert.deepEqual(Object.keys(elements).sort(), [
-    "ds-badge",
-    "ds-button",
-    "ds-field",
-    "ds-input",
-    "ds-stack",
-    "ds-text",
-    "ds-tooltip",
-  ]);
-  for (const [tag, { ds }] of Object.entries(elements)) {
+  assert.deepEqual(Object.keys(elements).sort(), defined.sort());
+  assert.deepEqual(
+    Object.entries(elements).flatMap(([tag, { ds }]) => lacking(tag, ds)),
+    [],
+  );
+  for (const [tag, { ds }] of Object.entries(elements))
     assert.match(ds.kind, /^(style|enhancer|shadow)$/, tag);
-    for (const key of ["when", "notWhen", "pairsWith"])
-      assert.ok(ds[key], `${tag} lacks ${key}`);
-  }
+});
+
+test("every React component has three lines of guidance", () => {
+  assert.doesNotMatch(index, /export \*/, "name each export of ui");
+  const guidance = manifest.ds?.react ?? {};
+  assert.deepEqual(
+    components.flatMap((name) => lacking(name, guidance[name])),
+    [],
+  );
+  // No entry for a component that is gone.
+  assert.deepEqual(Object.keys(guidance).sort(), [...components].sort());
 });
 
 test("ds-button lists its attributes, properties and slot", () => {

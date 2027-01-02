@@ -1,5 +1,9 @@
 // Writes dist/custom-elements.json (spec 5.1). Our own facts sit under `ds` on
-// each element: its kind and three lines of guidance, from JSDoc tags.
+// each element: its kind and three lines of guidance, from JSDoc tags. The
+// React components of `ui` have no source here, so their lines come from
+// guidance/react.json and sit under the manifest's own `ds.react`.
+import react from "./guidance/react.json" with { type: "json" };
+
 const TAGS = {
   dsKind: "kind",
   dsWhen: "when",
@@ -37,6 +41,7 @@ const dsFields = {
       Object.values(value).forEach(walk);
     };
     walk(customElementsManifest);
+    customElementsManifest.ds = { react };
   },
 };
 
