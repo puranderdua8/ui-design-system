@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `@puranderdua/elements`: `npx @puranderdua/elements check [paths]` finds what breaks the system in JSX, TSX and HTML files: raw colours and arbitrary values, unknown `ds-*` tags, attributes and values, raw controls, icon-only controls without a name, layout animation and raw `z-index`. A `ds-allow <rule>: <reason>` comment on the line above is an exception. The package now depends on `@babel/parser` and `parse5`.
+
 - `@puranderdua/elements`: a command line, `npx @puranderdua/elements`, with `find`, `show`, `tokens`, `template` (lists none yet) and `init`. It needs Node 22 or later. The manifest gains an example, search words and keyboard notes for each component, and `ds.react.Badge`; an attribute's type lists its values instead of naming a type.
 - `@puranderdua/elements`: `custom-elements.json` gains `ds.react`, three lines of guidance (`when`, `notWhen`, `pairsWith`) for each React component of `ui`.
 

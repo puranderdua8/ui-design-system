@@ -76,10 +76,13 @@ For people and coding agents. It answers from the installed version, without the
 npx @puranderdua/elements find "choose a country from a long list"
 npx @puranderdua/elements show Select
 npx @puranderdua/elements tokens surface
+npx @puranderdua/elements check src
 npx @puranderdua/elements init
 ```
 
 `show` answers with React when the project has `react` and `@puranderdua/ui` has the component, otherwise with HTML (`--framework` overrides). `init` writes a short block into `AGENTS.md` and `CLAUDE.md`. `--json` is for scripts.
+
+`check` reads `.jsx`, `.tsx`, `.js` and `.html` files and exits 1 on a finding. It reports raw colours, arbitrary values and default palette classes; `ds-*` tags, attributes and values that do not exist; a raw `<button>` or `<input>` without its component; an icon-only control without a name; animation of width, height, top or left; and raw `z-index`. React props are left to TypeScript. To keep a line, say why on the line above: `ds-allow raw-value: next/og has no site CSS`.
 
 ## The two builds
 

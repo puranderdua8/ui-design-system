@@ -47,11 +47,13 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "build": "node ../../scripts/build-elements.mjs && cem analyze --config custom-elements-manifest.config.mjs && node ../../scripts/build-element-types.mjs",
-    "test:browsers": "node --test test/manifest.test.mjs test/cli.test.mjs &&playwright test"
+    "test:browsers": "node --test test/manifest.test.mjs test/cli.test.mjs test/check.test.mjs && playwright test"
   },
   "dependencies": {
+    "@babel/parser": "7.29.9",
     "@puranderdua/tokens": "workspace:*",
-    "lit": "3.3.3"
+    "lit": "3.3.3",
+    "parse5": "8.1.1"
   },
   "devDependencies": {
     "@custom-elements-manifest/analyzer": "0.11.0",

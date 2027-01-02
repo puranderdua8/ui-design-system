@@ -1,14 +1,14 @@
 # Handoff
 
-Updated: S83, commit 7f8a16e
+Updated: S84, commit 6daeb6a
 
 ## Now
 
-S83 is done, in an open PR (`s83-command-line`): `npx @puranderdua/elements` has `find`, `show`, `tokens`, `template` and `init` (`packages/elements/cli/`, D-204).
+S84 is done, in an open PR (`s84-checker`): `npx @puranderdua/elements check` has the six rules for JSX and HTML (`packages/elements/cli/`, D-205).
 
 ## Next
 
-S84: the checker. Read: spec 5.3, `packages/elements/cli/main.mjs` and `facts.mjs`, `packages/elements/test/cli.test.mjs`.
+S85: builder skills. Read: spec 5.4, `packages/elements/cli/commands.mjs` and `init.mjs`, `packages/elements/README.md`.
 
 ## Do not repeat
 
@@ -28,7 +28,7 @@ S84: the checker. Read: spec 5.3, `packages/elements/cli/main.mjs` and `facts.mj
 
 ## Open
 
-- Maintainer: merge the S83 PR.
+- Maintainer: merge the S84 PR.
 - `show` does not look at the installed `ui` version, so an app before 1.2.0 is still shown `Badge`.
 - `ui` does not ship `Tooltip` until `@lit-labs/ssr` takes `parse5` 8.1.1 or later (D-202).
 - S86 scores the saved runs (one per prompt, D-181) where the git-ignored `evals/baseline-1.0/` exists.
@@ -36,4 +36,5 @@ S84: the checker. Read: spec 5.3, `packages/elements/cli/main.mjs` and `facts.mj
 
 ## Proof
 
-- 2027-01-02: `pnpm check` passed; `check:consumers` 95 of 95, with four command answers per app.
+- 2027-01-02: `pnpm check` passed; `check:consumers` 95 of 95, with five command answers per app.
+- `check apps/site`: no findings in 64 files, 0.16 s.

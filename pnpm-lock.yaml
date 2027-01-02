@@ -167,12 +167,18 @@ importers:
 
   packages/elements:
     dependencies:
+      '@babel/parser':
+        specifier: 7.29.9
+        version: 7.29.9
       '@puranderdua/tokens':
         specifier: workspace:*
         version: link:../tokens
       lit:
         specifier: 3.3.3
         version: 3.3.3
+      parse5:
+        specifier: 8.1.1
+        version: 8.1.1
     devDependencies:
       '@custom-elements-manifest/analyzer':
         specifier: 0.11.0

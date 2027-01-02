@@ -210,6 +210,7 @@ Read this, then open only the sections you need. _Superseded_ means no longer in
 - D-202 ui 1.2.0 ships `Badge` only; `Tooltip` waits for Lit's server renderer to take a patched `parse5`
 - D-203 React guidance lives in a side file in `elements` and under `ds.react` in the manifest
 - D-204 The command line: plain Node in `elements`; the manifest carries examples and search words
+- D-205 The checker: Babel and parse5 in `elements`, readers apart from rules, and what stays unflagged
 
 ### D-001
 
@@ -1398,3 +1399,9 @@ Guidance for the React components (S82) is in `packages/elements/guidance/react.
 The command line (S83). (1) It is plain `.mjs` in `packages/elements/cli/`, not built, so it needs no Node types in the browser package; it needs Node 22. (2) Each component's example, search words and keyboard notes are in the manifest: JSDoc tags for elements, `react.json` for React. The React examples are type-checked in `packages/ui/src/examples.test.ts`. (3) `ds.react` now also holds wrappers that `ui` exports (`Badge`), amending D-203; an entry there is what "`ui` ships it" means. (4) A React answer has one example and points to the package types; it has no prop table. (5) `init` leaves a `CLAUDE.md` that imports `@AGENTS.md` alone.
 
 **Why:** the command must answer from the installed files alone; a hand-written prop table would drift before the M31 port replaces it with the elements' own attributes.
+
+### D-205
+
+The checker (S84). (1) `elements` depends on `@babel/parser` 7.29.9 and `parse5` 8.1.1, loaded only by `check` (the maintainer's choice, over reading JSX with the app's TypeScript). (2) A reader turns a file into tags, attributes, strings and comments with lines; the rules see only that, so a new file type is one reader. (3) Rule 2 checks `ds-*` tags only: the manifest lists no React props, and TypeScript checks them. (4) Rule 3 flags a raw tag only where a component for it exists, so `<table>` is quiet until there is one. (5) Arbitrary values that read a variable, CSS system colours (`GrayText`) and custom-property definitions pass. (6) An exception is `ds-allow <rule>: <reason>` in a comment ending on the line above; without a reason it does not count.
+
+**Why:** a finding with no fix, or one on correct code, teaches people and agents to ignore the checker.

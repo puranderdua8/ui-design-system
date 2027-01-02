@@ -94,6 +94,8 @@ function checkCommand(app, react) {
     [["find", "pick one from a long list"], "Select"],
     [["tokens", "surface"], "--ds-surface-canvas"],
     [["template"], "No templates yet"],
+    // S84: the parsers come with the package, and the app has no false alarm.
+    [["check"], "No findings in"],
   ];
   for (const [args, text] of expected) {
     const command = ["--no-install", "@puranderdua/elements", ...args];

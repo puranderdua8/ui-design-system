@@ -6,7 +6,7 @@
 
 - **Release:** 3, **elements for every framework** (D-165 to D-174), since S64. Plan: `docs/PLAN.md` (S64 to S139). Design: `docs/release-3-spec.md`. Release 2, the Builder, is archived in `docs/plans/release-2.md`; Release 1 (package 1.0.0) in `docs/plans/release-1.md`; Release 0 in `docs/plans/release-0.md`.
 - **Current milestone:** **M26 AI layer** (S82 to S87). M23 to M25 are done.
-- **Next session:** S84. See `docs/HANDOFF.md`.
+- **Next session:** S85. See `docs/HANDOFF.md`.
 - **Blockers:** none. **Maintainer to-dos:** (1) `@puranderdua/ui@1.0.0` is on npm; the site is pinned to it as of S44 (deploy it, D-094). (2) After merging S37, deploy and check the Vercel dashboard (S37 "Done when"). (3) Read `docs/research/usability-test-kit.md` and recruit six people (2 makers, 2 designers, 2 marketers) for T0.
 - **Left open from Release 2:** S63 is merged (#110) but looked undeployed on 2026-12-18 (the live `/playground` answered 200); T0 and T1 have since run (reported by the maintainer on 2026-12-24); T1 found no problems, so S62 is closed. S64 started before these, against D-174, at the maintainer's request.
 
@@ -141,7 +141,7 @@ Specified up to launch (D-142). T0 and T1 are the maintainer's usability rounds.
 | S81 React wrappers, first elements release                                   | M25       | ☑      |
 | S82 Guidance for every component                                             | M26       | ☑      |
 | S83 Command line                                                             | M26       | ☑      |
-| S84 The checker                                                              | M26       | ☐      |
+| S84 The checker                                                              | M26       | ☑      |
 | S85 Builder skills                                                           | M26       | ☐      |
 | S86 Eval runner                                                              | M26       | ☐      |
 | S87 elements 0.2.0 release prep                                              | M26       | ☐      |
@@ -1355,7 +1355,17 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - After the PR: CI failed "Build leaves the tree clean" because `cli/main.mjs` was committed without its executable bit, which `pnpm install` sets on a `bin` file. Committed as 100755.
 - Next: S84.
 
+### S84: The checker — 2027-01-02, 18:19 to 18:32 IST
+
+- Done: `elements check [paths]` with the six rules (`cli/check.mjs`, `rules.mjs`, `read-jsx.mjs`, `read-html.mjs`), `@babel/parser` and `parse5` as dependencies (D-205), and a line in the `init` block. Reasoned exceptions on the three literal colours of the site's social image; the plain consumer app's raw `<input>` is now in `<ds-input>`.
+- Verified: `pnpm check` passed; `check:consumers` 95 of 95, and both apps got five answers from the packed tarball, `check` among them. One planted fault per rule and file type is caught (12 tests). `check apps/site`: no findings in 64 files, 0.16 s.
+- Not verified: CI on GitHub at the time of writing. No screenshots of the consumer app's wrapped input. The checker has run on no project outside this repo.
+- Next: S85.
+
 ## Parking lot (out of scope, later)
+
+- S84: `check packages/ui/src apps/docs/src` still reports raw controls in tests and in `wrappers/input.tsx`, `z-50` in a test and an arbitrary grid in a story; S86's "every template" bar does not cover them.
+- S84: rule 2 does not check the props or imports of `@puranderdua/ui`; rule 5 does not read `element.animate()` or `.css` files.
 
 - S83: `show` does not read the installed `ui` version; an app before 1.2.0 is still shown `Badge`.
 
