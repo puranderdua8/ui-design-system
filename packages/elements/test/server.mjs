@@ -26,6 +26,7 @@ const tokens = join(here, "../../tokens/src/generated");
 const roots = {
   "/one/": out,
   "/two/": two,
+  "/dist/": join(here, "../dist"),
   "/tokens/": tokens,
   "/npm/es-module-shims/": shims,
   "/npm/": store,

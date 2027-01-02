@@ -1,6 +1,16 @@
 # @puranderdua/ui
 
-Token-driven React components: `Text`, `Heading`, `Button`, `Link` and the layout set (`Container`, `Grid`, `Stack`, `Cluster`, `Section`, `Split`, `Sidebar`) and the form set (`Label`, `Field`, `Fieldset`, `Input`, `Checkbox`, `RadioGroup`, `RadioCard`, `Select`, `Slider`, `ToggleGroup`) and the overlay `AlertDialog` and the display set (`Card`, `Tabs`, `Banner`). React 19 and Tailwind CSS v4 only.
+Token-driven React components: `Text`, `Heading`, `Button`, `Link` and the layout set (`Container`, `Grid`, `Stack`, `Cluster`, `Section`, `Split`, `Sidebar`) and the form set (`Label`, `Field`, `Fieldset`, `Input`, `Checkbox`, `RadioGroup`, `RadioCard`, `Select`, `Slider`, `ToggleGroup`) and the overlay `AlertDialog` and the display set (`Card`, `Tabs`, `Banner`), and from 1.2.0 `Badge`. React 19 and Tailwind CSS v4 only.
+
+## Badge
+
+It wraps the `ds-badge` web component of `@puranderdua/elements`. `foundations.css` already styles it.
+
+```tsx
+<Badge variant="success">Paid</Badge>
+```
+
+Variants: `neutral` (default), `accent`, `success`, `warning`, `info`, `danger`. The words carry the meaning, not the colour. A Server Component can render it.
 
 ## Install
 

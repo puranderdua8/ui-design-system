@@ -2,8 +2,13 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Button, buttonVariants } from "./button";
+import { Button as WrappedButton } from "../wrappers/button";
 
-describe("Button", () => {
+// The behaviour both Buttons owe, until the wrapper takes the name (M31).
+describe.each([
+  ["Button", Button],
+  ["wrapped Button", WrappedButton],
+])("%s", (_name, Button) => {
   it("defaults to type=button, primary, md", () => {
     render(<Button>Go</Button>);
     const el = screen.getByRole("button", { name: "Go" });
@@ -41,6 +46,39 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
+  it("merges className last", () => {
+    render(<Button className="w-full">Go</Button>);
+    expect(screen.getByRole("button").className).toContain("w-full");
+  });
+
+  it("asChild renders the child, with the button's data and no default type", () => {
+    render(
+      <Button asChild>
+        <a href="/x">Link</a>
+      </Button>,
+    );
+    const el = screen.getByRole("link", { name: "Link" });
+    expect(el.getAttribute("data-slot")).toBe("button");
+    expect(el.hasAttribute("type")).toBe(false);
+  });
+
+  it("forwards a callback ref typed to the button", () => {
+    let node: HTMLButtonElement | null = null;
+    render(
+      <Button
+        ref={(el: HTMLButtonElement | null) => {
+          node = el;
+        }}
+      >
+        Go
+      </Button>,
+    );
+    expect(node).toBe(screen.getByRole("button"));
+  });
+});
+
+// Classes: a wrapper has none, `styles.css` gives it the look by tag.
+describe("Button styles", () => {
   it("has the focus-visible ring recipe", () => {
     render(<Button>Go</Button>);
     expect(screen.getByRole("button").className).toContain("ds-focus-ring");
@@ -64,34 +102,12 @@ describe("Button", () => {
     expect(all).not.toMatch(/(brand|neutral)-\d/);
   });
 
-  it("merges className last", () => {
-    render(<Button className="w-full">Go</Button>);
-    expect(screen.getByRole("button").className).toContain("w-full");
-  });
-
-  it("asChild renders the child, keeps styles, no default type", () => {
+  it("gives an asChild link the variant's classes", () => {
     render(
       <Button asChild>
         <a href="/x">Link</a>
       </Button>,
     );
-    const el = screen.getByRole("link", { name: "Link" });
-    expect(el.getAttribute("data-slot")).toBe("button");
-    expect(el.hasAttribute("type")).toBe(false);
-    expect(el.className).toContain("bg-ds-primary");
-  });
-
-  it("forwards a callback ref typed to the button", () => {
-    let node: HTMLButtonElement | null = null;
-    render(
-      <Button
-        ref={(el: HTMLButtonElement | null) => {
-          node = el;
-        }}
-      >
-        Go
-      </Button>,
-    );
-    expect(node).toBe(screen.getByRole("button"));
+    expect(screen.getByRole("link").className).toContain("bg-ds-primary");
   });
 });

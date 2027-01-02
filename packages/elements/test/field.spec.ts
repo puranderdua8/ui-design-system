@@ -94,6 +94,25 @@ test("follows an error that is hidden, emptied, removed and added", async ({
   await withError("Too long.");
 });
 
+test("leaves an aria-invalid the author wrote", async ({ page }) => {
+  const control = page.locator("#f-city input");
+  const field = page.locator("#f-city");
+  await control.evaluate((el) => el.setAttribute("aria-invalid", "true"));
+  await field.evaluate((el) =>
+    el.insertAdjacentHTML("beforeend", `<p slot="error">Wrong.</p>`),
+  );
+  await expect(control).toHaveAccessibleDescription("Wrong.");
+  await field.locator("[slot=error]").evaluate((el) => (el.textContent = ""));
+  await expect(control).toHaveAccessibleDescription("");
+  await expect(control).toHaveAttribute("aria-invalid", "true");
+});
+
+test("a textarea's text is clear of its border", async ({ page }) => {
+  const note = box(page, "Note");
+  await expect(note).toHaveCSS("padding-top", "8px");
+  await expect(note).toHaveCSS("padding-bottom", "8px");
+});
+
 test("works around a plain select and textarea", async ({ page }) => {
   const plan = page.getByRole("combobox", { name: "Plan" });
   await expect(plan).toHaveAccessibleDescription("You can change it later.");

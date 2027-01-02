@@ -56,6 +56,87 @@ test("button: a property set before the element is defined is kept", async ({
   expect(attribute).toBe("secondary");
 });
 
+// React, Vue and Angular clear a prop by setting the property to undefined or null.
+test("a property set to undefined or null removes its attribute", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const left = await page.evaluate(() => {
+    const props = {
+      "ds-button": ["variant", "size"],
+      "ds-input": ["size"],
+      "ds-stack": ["gap", "align"],
+      "ds-text": ["variant"],
+      "ds-badge": ["variant"],
+    };
+    return Object.entries(props).flatMap(([tag, names]) =>
+      names.flatMap((name) =>
+        [undefined, null].flatMap((empty) => {
+          const el = document.createElement(tag);
+          el.setAttribute(name, "x");
+          (el as unknown as Record<string, unknown>)[name] = empty;
+          return el.hasAttribute(name) ? [`${tag}.${name}=${empty}`] : [];
+        }),
+      ),
+    );
+  });
+  expect(left).toEqual([]);
+});
+
+// The attribute types give a boolean as "", and React 19 sets that as a property.
+test('a boolean property set to "" is on, and undefined turns it off', async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const seen = await page.evaluate(async () => {
+    const result: string[] = [];
+    for (const [tag, name] of [
+      ["ds-button", "loading"],
+      ["ds-tooltip", "open"],
+    ] as const) {
+      const el = document.createElement(tag);
+      document.body.append(el);
+      const props = el as unknown as Record<string, unknown>;
+      for (const value of ["", undefined, undefined, true, null]) {
+        props[name] = value;
+        await new Promise((done) => setTimeout(done));
+        result.push(`${tag} ${String(value)}: ${el.hasAttribute(name)}`);
+      }
+      el.remove();
+    }
+    return result;
+  });
+  const expected = ["ds-button", "ds-tooltip"].flatMap((tag) => [
+    `${tag} : true`,
+    `${tag} undefined: false`,
+    `${tag} undefined: false`,
+    `${tag} true: true`,
+    `${tag} null: false`,
+  ]);
+  expect(seen).toEqual(expected);
+});
+
+test("hidden hides every element", async ({ page }) => {
+  await page.goto("/default.html");
+  const response = await page.request.get("/dist/custom-elements.json");
+  const manifest = (await response.json()) as {
+    modules: { declarations: { tagName?: string }[] }[];
+  };
+  const tags = manifest.modules
+    .flatMap((m) => m.declarations)
+    .flatMap((d) => d.tagName ?? []);
+  expect(tags.length).toBeGreaterThan(5);
+  const shown = await page.evaluate((all) => {
+    return all.filter((tag) => {
+      const el = document.createElement(tag);
+      el.hidden = true;
+      document.body.append(el);
+      return getComputedStyle(el).display !== "none";
+    });
+  }, tags);
+  expect(shown).toEqual([]);
+});
+
 test("tooltip: opens on focus, closes on Escape, and says so", async ({
   page,
 }) => {
@@ -108,6 +189,33 @@ test("tooltip: the pointer can move onto it, and it sits by its control", async 
   await expect(panel).toBeVisible();
   await page.mouse.move(0, 0);
   await expect(panel).toBeHidden();
+});
+
+test("tooltip: closes when the pointer leaves a clicked control", async ({
+  page,
+}) => {
+  await page.goto("/default.html");
+  const trigger = page.locator("#plain button");
+  const panel = page.locator("#plain .panel");
+  await trigger.hover();
+  await expect(panel).toBeVisible();
+  await trigger.click();
+  await page.mouse.move(0, 0);
+  await expect(panel).toBeHidden();
+});
+
+test("tooltip: an open one follows its control on scroll", async ({ page }) => {
+  await page.goto("/default.html");
+  await page.evaluate(() => (document.body.style.paddingBottom = "2000px"));
+  await page.locator("#plain").evaluate((el) => el.setAttribute("open", ""));
+  const trigger = page.locator("#plain button");
+  const panel = page.locator("#plain .panel");
+  await expect(panel).toBeVisible();
+  const gap = async () =>
+    (await panel.boundingBox())!.y - (await trigger.boundingBox())!.y;
+  const before = await gap();
+  await page.evaluate(() => scrollTo(0, 20));
+  await expect.poll(gap).toBeCloseTo(before, 0);
 });
 
 test("tooltip: the control is described; an authored id is kept", async ({

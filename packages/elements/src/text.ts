@@ -25,7 +25,7 @@ export class DsText extends DsStyle {
     return (this.getAttribute("variant") as DsTextVariant) ?? "body";
   }
   set variant(value: DsTextVariant) {
-    this.setAttribute("variant", value);
+    this.reflect("variant", value);
   }
 }
 

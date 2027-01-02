@@ -2,6 +2,10 @@
   display: inline-block;
 }
 
+:host([hidden]) {
+  display: none;
+}
+
 /* An overlay takes the raised roles wherever it sits (spec 4.2). */
 .panel {
   position: fixed;

@@ -5,6 +5,10 @@
     display: inline-block;
   }
 
+  ds-tooltip[hidden]:not(:defined) {
+    display: none;
+  }
+
   ds-tooltip:not(:defined) > [slot="content"] {
     display: none;
   }

@@ -10,6 +10,10 @@
     flex-shrink: 0;
   }
 
+  ds-button[hidden] {
+    display: none;
+  }
+
   ds-button[size="xs"] {
     --_height: var(--ds-control-xs-height);
     --_padding: var(--ds-control-xs-padding-x);

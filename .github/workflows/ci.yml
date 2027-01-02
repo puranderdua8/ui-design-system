@@ -55,6 +55,8 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Lint reads types from the built packages the ui wrappers import.
+      - run: pnpm --filter @puranderdua/elements... build
       - run: pnpm lint
       - run: pnpm check:handoff
 

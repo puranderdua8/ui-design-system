@@ -23,7 +23,7 @@ export class DsBadge extends DsStyle {
     return (this.getAttribute("variant") as DsBadgeVariant) ?? "neutral";
   }
   set variant(value: DsBadgeVariant) {
-    this.setAttribute("variant", value);
+    this.reflect("variant", value);
   }
 }
 

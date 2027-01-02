@@ -1,4 +1,5 @@
 import { html, type PropertyValues } from "lit";
+import { isOn } from "./internal/boolean.js";
 import { define } from "./internal/define.js";
 import { DsShadow } from "./internal/shadow.js";
 import sheet from "./tooltip.css" with { type: "css" };
@@ -35,9 +36,17 @@ export class DsTooltip extends DsShadow {
     placement: { reflect: true },
   };
 
-  declare open: boolean;
   declare placement: DsTooltipPlacement;
+  #open = false;
   #timer?: ReturnType<typeof setTimeout>;
+
+  // Lit reflects this accessor; it only normalises what is set (`isOn`).
+  get open(): boolean {
+    return this.#open;
+  }
+  set open(value: boolean) {
+    this.#open = isOn(value);
+  }
 
   constructor() {
     super();
@@ -49,7 +58,8 @@ export class DsTooltip extends DsShadow {
     this.addEventListener?.("pointerleave", () => {
       clearTimeout(this.#timer);
       this.#timer = setTimeout(() => {
-        if (!this.matches(":focus-within")) this.#set(false);
+        // Focus from a click does not hold it open.
+        if (!this.querySelector(":focus-visible")) this.#set(false);
       }, HIDE_DELAY);
     });
     this.addEventListener?.("focusin", (event) => {
@@ -67,8 +77,19 @@ export class DsTooltip extends DsShadow {
   override disconnectedCallback() {
     super.disconnectedCallback();
     clearTimeout(this.#timer);
-    document.removeEventListener("keydown", this.#onKey, true);
+    this.#listen(false);
   }
+
+  // While it is open.
+  #listen(open: boolean) {
+    const change = open ? "addEventListener" : "removeEventListener";
+    document[change]("keydown", this.#onKey as EventListener, true);
+    // Capture: a scroll inside any container moves the control too.
+    window[change]("scroll", this.#onScroll, true);
+  }
+
+  #onScroll = () =>
+    this.#place(this.renderRoot.querySelector<HTMLElement>(".panel")!);
 
   #set(open: boolean) {
     clearTimeout(this.#timer);
@@ -126,10 +147,8 @@ export class DsTooltip extends DsShadow {
     if (!changed.has("open") && !changed.has("placement")) return;
     const panel = this.renderRoot.querySelector<HTMLElement>(".panel")!;
     panel.togglePopover(this.open);
-    if (this.open) {
-      this.#place(panel);
-      document.addEventListener("keydown", this.#onKey, true);
-    } else document.removeEventListener("keydown", this.#onKey, true);
+    if (this.open) this.#place(panel);
+    this.#listen(this.open);
   }
 
   override render() {
