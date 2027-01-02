@@ -1352,6 +1352,7 @@ Started 18:55, ended 19:12. Fixed M24-01 to M24-05 (`docs/audits/2026-12-22-m24-
 - Done: `packages/elements/cli/` (`find`, `show`, `tokens`, `template`, `init`; `--json`, `--framework`), a `bin` entry, and an example, search words and keyboard notes for every component (D-204).
 - Verified: `pnpm check` passed; `check:consumers` 95 of 95, and both apps got four answers from the packed tarball. A planted fault in React detection failed the Next app's command check. Tests hold every answer to 60 lines, twelve searches, and a second `init`.
 - Not verified: CI on GitHub at the time of writing. The search words and the twelve searches have one author, so they say little about other people's wording. No coding agent has used the command yet.
+- After the PR: CI failed "Build leaves the tree clean" because `cli/main.mjs` was committed without its executable bit, which `pnpm install` sets on a `bin` file. Committed as 100755.
 - Next: S84.
 
 ## Parking lot (out of scope, later)
